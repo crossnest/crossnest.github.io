@@ -1,0 +1,401 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CrossNest: design-first power analysis for crossed and nested linear mixed models.">
+  <meta name="author" content="CrossNest Project">
+  <meta name="theme-color" content="#f7f9fc">
+  <title>1 fixed × 2 random · CrossNest</title>
+  <link rel="icon" type="image/svg+xml" href="/static/crossnest/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/static/crossnest/img/icon-32.png">
+  <link rel="shortcut icon" href="/static/crossnest/img/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/static/crossnest/img/icon-180.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/docs.css">
+  <link rel="stylesheet" href="/static/css/personal.css">
+  <link rel="stylesheet" href="/static/crossnest/css/standalone.css?v=20261129-uni01">
+  <link rel="stylesheet" href="/static/crossnest/css/calculator-shared.css?v=20261129-step1-02">
+  <script src="/static/crossnest/js/chart-axis.js?v=20261129-nice-ticks01"></script>
+  <script src="/static/crossnest/js/crossnest_common_design.js?v=20261129-js-refactor01"></script>
+  <script src="/static/crossnest/js/crossnest_1F.js?v=20261129-js-refactor01"></script>
+  <script src="/static/crossnest/js/crossnest_2F.js?v=20261129-js-refactor01"></script>
+  <script src="/static/crossnest/js/crossnest_3F.js?v=20261129-js-refactor01"></script>
+  <script src="/static/crossnest/js/rss-unified.js?v=20261129-rss01"></script>
+  <script src="/static/crossnest/js/crossnest_1R.js?v=20261129-js-refactor01"></script>
+  <script src="/static/crossnest/js/crossnest_2R.js?v=20261129-js-refactor01"></script>
+  <script src="/static/crossnest/js/crossnest_3R.js?v=20261129-js-refactor01"></script>
+</head>
+<body class="d-flex flex-column min-vh-100 crossnest-standalone">
+  <header class="crossnest-site-header" role="banner">
+    <div class="crossnest-site-nav">
+      <a class="crossnest-site-brand" href="/" aria-label="CrossNest home">
+        <img class="cn-brand-icon" src="/static/crossnest/img/favicon.svg" alt="" width="36" height="36">
+        <span class="cn-brand-name">CrossNest <span class="cn-brand-caption">Design &amp; power planning</span></span>
+      </a>
+      <nav class="crossnest-site-links" aria-label="Main navigation">
+        <details class="cn-nav-dropdown" id="cn-calculator-menu">
+          <summary aria-label="Open the nine CrossNest calculators">Calculators <span aria-hidden="true">⌄</span></summary>
+          <div class="cn-nav-menu" aria-label="Choose a design">
+            <a class="cn-nav-menu-home" href="/">Choose a design on the home page</a>
+            <div class="cn-nav-menu-grid">
+              <section><h2>One fixed factor</h2>
+                <a href="/one_fixed_one_random.html">1 fixed × 1 random</a>
+                <a href="/one_fixed_two_random.html">1 fixed × 2 random</a>
+                <a href="/one_fixed_three_random.html">1 fixed × 3 random</a>
+              </section>
+              <section><h2>Two fixed factors</h2>
+                <a href="/two_fixed_one_random.html">2 fixed × 1 random</a>
+                <a href="/two_fixed_two_random.html">2 fixed × 2 random</a>
+                <a href="/two_fixed_three_random.html">2 fixed × 3 random</a>
+              </section>
+              <section><h2>Three fixed factors</h2>
+                <a href="/three_fixed_one_random.html">3 fixed × 1 random</a>
+                <a href="/three_fixed_two_random.html">3 fixed × 2 random</a>
+                <a href="/three_fixed_three_random.html">3 fixed × 3 random</a>
+              </section>
+            </div>
+          </div>
+        </details>
+        <a href="/about.html">About</a>
+        <a href="https://github.com/crossnest/crossnest" target="_blank" rel="noopener noreferrer">Source code</a>
+      </nav>
+    </div>
+  </header>
+  
+<link rel="stylesheet" href="/static/crossnest/css/df-mode.css?v=20261126-df01">
+<link rel="stylesheet" href="/static/crossnest/css/r-code-highlight.css?v=20261129-step7b">
+<link rel="stylesheet" href="/static/crossnest/css/simr-options.css?v=20261126-25">
+<link rel="stylesheet" href="/static/crossnest/css/simr-script-mode.css?v=20261127-simple01">
+<link rel="stylesheet" href="/static/crossnest/css/observation-counts.css?v=20261127-rotation-workload01">
+<link rel="stylesheet" href="/static/crossnest/css/crossnest_one_fixed_two_random.css">
+<link rel="stylesheet" href="/static/crossnest/css/allocation.css?v=20261127-01">
+<link rel="stylesheet" href="/static/crossnest/css/ui-consistency.css?v=20261126-u01">
+<link rel="stylesheet" href="/static/crossnest/css/release-consistency.css?v=20261127-01">
+<main class="cn12 software-page container-xxl" lang="en" id="crossnest-1x2">
+
+
+<header class="cn-calculator-intro" aria-label="Calculator title">
+  <div class="eyebrow">CrossNest</div>
+  <h1 id="pageTitle">One fixed factor · Two random factors</h1>
+</header>
+
+
+  
+<section class="panel cn-step1 cn-step1-2r" aria-labelledby="cn-step1-title">
+  <div class="cn-step1-heading"><h2 id="cn-step1-title"><span class="cn-step1-number">1</span> How are the two random factors related?</h2><span class="cn-step1-tag">Start here</span></div>
+  <div class="cn-step1-choices" id="familyOptions" role="radiogroup" aria-label="Random-factor structure">
+    <label class="cn-step1-choice"><input type="radio" name="family" value="crossed" checked><strong>Fully crossed</strong><span class="cn-step1-code">P × Q</span><small>Each P unit is crossed with each Q unit.</small></label>
+    <label class="cn-step1-choice"><input type="radio" name="family" value="pinq"><strong>P nested in Q</strong><span class="cn-step1-code">P : Q</span><small>Distinct P units inside each Q unit.</small></label>
+    <label class="cn-step1-choice"><input type="radio" name="family" value="qinp"><strong>Q nested in P</strong><span class="cn-step1-code">Q : P</span><small>Distinct Q units inside each P unit.</small></label>
+  </div>
+  <div class="cn-step1-names">
+    <div class="cn-step1-name-field"><label class="fieldLabel" for="nameP">Random factor P</label><div class="nameitem"><span class="factorletter">P</span><input type="text" id="nameP" value="Participants" maxlength="80" autocomplete="off"></div></div>
+    <div class="cn-step1-name-field"><label class="fieldLabel" for="nameQ">Random factor Q</label><div class="nameitem"><span class="factorletter">Q</span><input type="text" id="nameQ" value="Targets" maxlength="80" autocomplete="off"></div></div>
+  </div>
+  <p class="cn-step1-legacy-message" id="familyHint" hidden>Each P unit is crossed with each Q unit.</p>
+  
+<p class="cn-step1-hint cn-step1-shared-banner" id="cnStep1SharedBanner" aria-live="polite">
+  Participants and Targets are crossed. The same sampled units may be combined, subject to fixed-factor allocation.
+  
+</p>
+
+</section>
+
+
+  <div class="pairedStage stage-2 cn-design-layout">
+    <div class="stageLeft">
+<section class="panel cn-step2 cn-step2-1f" aria-labelledby="cn-step2-title">
+ <div class="cn-step2-heading"><h2 id="cn-step2-title"><span class="cn-step2-number">2</span> At what level does each fixed predictor vary?</h2><span class="cn-step2-tag" id="validChip">4 options per predictor</span></div>
+ <p class="cn-step2-help">Nested (N) means constant within a random unit; crossed (C) means a predictor can vary within that unit. Only compatible allocations can be selected.</p>
+ 
+ <div class="cn-step2-cards" id="cnFixedCards">
+  <div class="cn-step2-card fixedCard" data-factor="A">
+   <div class="cn-step2-card-title"><span class="cn-step2-letter">A</span> Fixed predictor A</div>
+   <div class="cn-step2-fields">
+    <div class="cn-step2-field"><label for="fixedName">Predictor name</label><input id="fixedName" type="text" maxlength="38" value="Priming"></div>
+    <div class="cn-step2-field"><label for="fixedMinusName">− level</label><input id="fixedMinusName" type="text" maxlength="50" value="A−"></div>
+    <div class="cn-step2-field"><label for="fixedPlusName">+ level</label><input id="fixedPlusName" type="text" maxlength="50" value="A+"></div>
+   </div>
+   <div class="cn-step2-allocation"><label for="allocation">Level / N–C allocation</label><select id="allocation"></select></div>
+   <div class="cn-step2-chips miniCodes" id="allocationChips"></div><div class="cn-step2-detail allocHint" id="allocationHint"></div>
+  </div>
+ </div>
+ 
+</section>
+
+
+<section class="panel cn-operation-panel cn-step3 cn-step3-2r" id="cnStep3" aria-labelledby="cn-step3-title">
+ <div class="cn-step3-heading"><h2 id="cn-step3-title"><span class="cn-step3-number">3</span> Rotations &amp; repetitions</h2><span class="cn-step3-tag">Design operation</span></div>
+ <p class="cn-step3-help">Select a complete design, independent repetitions, or rotational treatment assignment across compatible crossed random units. Rotation is not presentation-order counterbalancing.</p>
+ <div class="cn-allocation" id="cnAllocationControl" aria-label="Rotations &amp; repetitions">
+  <div class="cn-allocation-heading">
+    <h3>Rotations &amp; repetitions</h3><span class="cn-allocation-tag">Design operation</span>
+  </div>
+  <div class="cn-allocation-grid" id="cnAllocationModes" role="radiogroup" aria-label="Rotations &amp; repetitions mode">
+    <label class="cn-alloc-choice"><input type="radio" name="operation" value="complete" checked><span><strong>Complete balanced design</strong><small class="cn-alloc-code">Complete</small><small>One balanced set of eligible random units</small></span></label>
+    <label class="cn-alloc-choice"><input type="radio" name="operation" value="replicate"><span><strong>Independent repetitions</strong><small class="cn-alloc-code">R( )</small><small>Separate random-unit samples in each block</small></span></label>
+    <label class="cn-alloc-choice"><input type="radio" name="operation" value="cb"><span><strong>Rotation design</strong><small class="cn-alloc-code">Rotation( )</small><small>Distribute conditions across compatible random-unit combinations</small></span></label>
+    <label class="cn-alloc-choice"><input type="radio" name="operation" value="replicate-cb"><span><strong>Rotations + repetitions</strong><small class="cn-alloc-code">R(Rotation( ))</small><small>Independent samples with the rotated assignment</small></span></label>
+  </div>
+  <div class="cn-allocation-extra">
+    <div class="cn-allocation-control" id="cnAllocationRepBox" hidden>
+      <label for="replicationCount">Independent blocks, b</label>
+      <input id="replicationCount" type="number" min="2" max="1000" step="1" value="3">
+      <small>New random units in every block, not repeated measurements of the same units.</small>
+    </div>
+    <div class="cn-allocation-control" id="cnAllocationSchemeBox" hidden>
+      <label for="balanceScheme">Rotation assignment</label>
+      <select id="balanceScheme"></select>
+      <small id="balanceSchemeHelp">Rotation uses observed treatment incidence; analytical z power is exploratory when finite-sample df are unavailable.</small>
+    </div>
+    <div class="cn-allocation-control" id="cnRotationFactorsBox" hidden>
+      <label for="cnRotationFactors">Fixed predictor(s) to rotate jointly</label>
+      <select id="cnRotationFactors"></select>
+      <small id="cnRotationFactorHelp">Only predictors with a compatible N/C allocation are offered.</small>
+    </div>
+  </div>
+  <p class="cn-allocation-note" id="cnAllocationNote" role="status">All eligible random-unit combinations are included.</p>
+  
+</div>
+
+</section>
+</div>
+    <div class="stageRight cn-design-right">
+
+<section class="panel cn-schematic cn-rss" data-rss-r="2" aria-label="Random-structure schematic">
+ <div class="cn-schematic-heading"><h2>Random-structure schematic</h2><span class="cn-schematic-tag" id="schematicBadge">Illustrative</span></div>
+ 
+ <div class="cn-schematic-code" id="designCode">CC | P × Q</div>
+  <div class="cn-schematic-tabs tabset schematicModeTabs" role="tablist" aria-label="Fixed predictor overlay"><button type="button" class="tab active" data-overlay="none" aria-selected="true">No fixed predictor</button><button type="button" class="tab" data-overlay="A" aria-selected="false">A · Priming</button></div>
+  <p class="cn-rss-legacy" id="schematicExplanation" hidden></p>
+  <div class="cn-schematic-canvas randomSchematic" id="schematic"></div>
+  <div class="cn-rss-legacy" id="schematicLegend" hidden></div>
+  <p class="cn-rss-legacy" id="schemaNote" hidden></p>
+ 
+ <p class="cn-rss-description" data-rss-note aria-live="polite">Illustrative random units; not the planned sample sizes. Select a fixed predictor to see its allocation.</p>
+ <div class="cn-rss-visible-legend" data-rss-legend aria-label="Schematic color legend"><span><i class="cn-rss-swatch observed"></i>Observed</span><span><i class="cn-rss-swatch absent"></i>Not observed</span></div>
+</section>
+
+</div>
+  </div>
+
+  
+<div class="cn-step4 cn-step4-1f" data-fixed-count="1">
+ <section class="panel cn-step4-left stageLeft">
+   <div class="cn-step4-heading"><h2><span class="cn-step4-number">4</span> Expected outcomes for the factorial design</h2>
+     <div class="cn-step4-tabs" role="tablist" aria-label="Mean input mode">
+       <button type="button" class="tab active" data-mean-mode="cells" aria-selected="true">Cell means</button><button type="button" class="tab" data-mean-mode="effects" aria-selected="false">Factorial effects</button>
+       
+     </div></div>
+   
+<div id="meanCells" class="meansTwo cn-step4-mean-cells"><div class="inputWrap"><label for="meanMinus">Condition A−</label><input id="meanMinus" type="number" step="any" value="97"></div><div class="inputWrap"><label for="meanPlus">Condition A+</label><input id="meanPlus" type="number" step="any" value="103"></div></div>
+<div id="meanEffects" class="effectGrid" hidden><div class="inputWrap"><label for="grandMean">Grand mean μ</label><input id="grandMean" type="number" step="any" value="100"></div><div class="inputWrap"><label for="meanDiff">Raw effect A, δA</label><input id="meanDiff" type="number" step="any" value="6"></div></div>
+   
+   <p class="cn-step4-explainer">Use expected outcomes in their original units. The raw mean difference equals 2βA under −1/+1 coding.</p>
+ </section>
+ <section class="panel cn-step4-right stageRight"><div class="cn-step4-heading"><h2>Expected outcome preview</h2><div class="cn-step4-tabs" role="tablist" aria-label="Graph style"><button type="button" class="tab active" data-chart="line" aria-selected="true">Lines</button><button type="button" class="tab" data-chart="bar" aria-selected="false">Bars</button></div></div>
+   <div id="meanGraph" class="cn-step4-graph"></div>
+   <p class="cn-step4-graph-note">Illustrative expected means, not computed power.</p>
+ </section>
+</div>
+
+
+
+<div class="cn-step5 cn-step5-2R cn-step5-special12" id="cnStep5" data-cn-step="5" data-random-factors="2" data-engine="special12">
+  <div class="cn-step5-left stageLeft">
+    <section class="panel cn-step5-panel" aria-labelledby="cnStep5Heading">
+      <div class="cn-step5-header">
+        <h2 id="cnStep5Heading"><span class="cn-step5-number">5</span>Random-effect specification</h2>
+        <div class="cn-step5-tabs" role="tablist" aria-label="Random effect specification">
+          
+          <button class="tab active cn-step5-tab" type="button" data-param-tab="variance" data-cn-step5-tab="variance" role="tab" aria-selected="true">Variances</button>
+          <button class="tab cn-step5-tab" type="button" data-param-tab="correlation" data-cn-step5-tab="correlation" role="tab" aria-selected="false">Correlations</button>
+          
+        </div>
+      </div>
+      <p class="cn-step5-help">Specify random-effect variances and correlations by source. Inapplicable slopes are dimmed but retain their editable values when the design changes.</p>
+      
+        <div id="variancePanel" class="cn-step5-sources"><div id="varianceRows"></div></div>
+        <div id="correlationPanel" class="cn-step5-correlations" hidden><p class="small">Correlations range from −1 to +1; the covariance matrix must be positive semidefinite.</p><div id="correlationRows"></div></div>
+      
+      <div class="cn-step5-residual">
+        <label for="residualVar">Residual variance, σ²(E)</label>
+        <input type="number" id="residualVar" min="0" step="any" value="400">
+      </div>
+    </section>
+  </div>
+  <div class="cn-step5-right stageRight">
+    <section class="panel cn-step5-panel" aria-labelledby="cnStep5StructureHeading">
+      <div class="cn-step5-header">
+        <h2 id="cnStep5StructureHeading">Selected random-factor structure</h2>
+        <span class="chip cn-step5-code" id="familyBadge">Crossed</span>
+        
+      </div>
+      <div id="cnStep5UnifiedSummary" class="cn-step5-unified-summary" aria-label="Random-effect sources"></div>
+      <div class="cn-step5-structure-content cn-step5-engine-summary" hidden>
+        
+          <div class="cn-step5-formula" id="familyFormula">Participants × Targets</div>
+          <p class="small cn-step5-description" id="familyDescription"></p>
+          <div id="sourceOverview" class="cn-step5-source-summary"></div>
+          
+          <div class="cn-step5-hidden-metrics" hidden><span id="sourceCount"></span><span id="slopeCount"></span><span id="unitSummary"></span></div>
+        
+      </div>
+      
+<section class="cn-variance-composition" id="cnVarianceComposition" aria-label="Population variance by source">
+  <div class="cn-vc-heading"><h3>Population variance by source</h3><span class="cn-vc-chip">Percent of total</span></div>
+  <p class="cn-vc-explanation">Average marginal response variance across the balanced treatment conditions, including the residual. This is <strong>not</strong> the variance of a planned contrast or a percentage of statistical power.</p>
+  <div class="cn-vc-stack" id="cnVarianceStack" role="img" aria-label="Variance share by random-effect source"></div>
+  <div class="cn-vc-rows" id="cnVarianceLegend" aria-live="polite"></div>
+  <p class="cn-vc-note" id="cnVarianceNote"></p>
+</section>
+
+      
+        <details class="cn-step5-advanced" id="advanced"><summary>Advanced details · where do dimmed variances go?</summary><div class="cn-step5-advanced-body"><p class="small">When a predictor is constant within a grouping unit, its slope may not be separately identifiable from that unit's intercept. The conditional variance also depends on covariances.</p><div class="cn-step5-alias-table"><table class="aliases" id="aliasTable"></table></div></div></details>
+      
+    </section>
+  </div>
+</div>
+
+
+  
+
+<div id="cnStep6" class="cn-step6" data-cn-step6 data-random="2" data-fixed="1" data-engine="special12">
+
+<div class="pairedStage stage-5">
+    <div class="stageLeft"><section class="panel"><div class="sectiontop"><h2><span class="counter">6</span>Plan a power analysis</h2><span class="chip">Population variance</span></div>
+      <div class="configGrid"><div><label for="calcMode">Calculate</label><select id="calcMode"><option value="power">Statistical power</option><option value="p">Required P units</option><option value="q">Required Q units</option><option value="trials">Required trials</option><option value="effect">Minimum detectable difference</option></select></div><div><label for="alpha">Significance level α</label><input id="alpha" type="number" min="0.0001" max="0.5" step="0.001" value="0.05"></div><div><label for="targetPower">Desired power</label><input id="targetPower" type="number" min="0.05" max="0.999" step="0.01" value="0.8"></div><div><label for="alphaDivisor">Pairwise divisor k₂</label><input id="alphaDivisor" type="number" min="1" max="100" step="1" value="2"></div><div><label for="alphaDivisor4">Four-test divisor k₄</label><input id="alphaDivisor4" type="number" min="1" max="100" step="1" value="4"></div></div>
+      <div class="sizeGrid"><div><label for="nP" id="nPLabel">Participants (P)</label><input id="nP" type="number" min="2" step="1" value="40"></div><div><label for="nQ" id="nQLabel">Targets (Q)</label><input id="nQ" type="number" min="2" step="1" value="20"></div><div><label for="nTrials">Trials per observed cell (m)</label><input id="nTrials" type="number" min="1" step="1" value="2"></div><div id="bPlanBox" hidden><label for="nBlocks">Independent blocks (b)</label><input id="nBlocks" type="number" min="2" step="1" value="3"></div></div>
+      <div class="purpose"><strong>Analytical power:</strong> Exact known-covariance contrast variance, expected-MS Welch–Satterthwaite degrees of freedom (where supported). Check balanced-unit counts and validate with the R Monte Carlo script.</div>
+      <div class="twoActions"><button class="btnSubtle" type="button" id="cn12Calculate">Calculate selected goal</button> <span id="cn12Solver" class="small" role="status"></span><button class="btnSubtle" type="button" id="copySummary">Copy design summary</button><span class="small" id="copySummaryStatus" role="status"></span></div>
+      <details class="savedDesign" id="savedDesignDetails">
+        <summary>Load saved design <span class="savedDesignHint">Paste a previously copied summary · No files or account needed</span></summary>
+        <p class="small">Copy design summary includes readable settings and a restorable data block. Keep the entire text in your notes; later, paste it below and select <strong>Load design</strong>. This stays on your device—no information is uploaded.</p>
+        <label class="fieldLabel" for="savedDesignText">Copied CrossNest design summary</label>
+        <textarea id="savedDesignText" rows="6" spellcheck="false" placeholder="Paste a complete CrossNest design summary here, including the CROSSNEST_STATE_V1_BEGIN / END block."></textarea>
+        <div class="twoActions"><button class="btnSubtle" type="button" id="loadSavedDesign">Load design</button><span class="small" id="loadSavedDesignStatus" role="status" aria-live="polite"></span></div>
+      </details>
+    </section></div>
+    <div class="stageRight"><section class="panel"><div class="sectiontop"><h2>Planned fixed-effect result</h2><span class="chip">Analytical preview</span></div>
+      <section class="cn-obs-panel" id="cnObservationSummary" aria-label="Observation workload for the planned design">
+  <h3 class="cn-obs-heading">Observation workload</h3>
+  <div data-cn-obs-content><p>Calculating observations…</p></div>
+  <p class="cn-obs-note" data-cn-obs-note>Counts use the proposed sample sizes in Section 5.</p>
+</section>
+
+      <div class="resultFlag"><strong id="contrastTitle">Condition A+ − A−</strong><div class="small" style="margin-top:4px">Two-sided test of the raw condition difference.</div></div>
+      <div class="summaryGrid" style="margin-top:9px"><div class="summaryCard"><strong id="deltaPreview">30</strong><small>Expected difference</small></div><div class="summaryCard"><strong id="alphaPreview">0.050</strong><small>α</small></div><div class="summaryCard"><strong id="adjustedAlphaPreview">0.025</strong><small>α/k</small></div></div>
+      <div style="overflow:auto;margin-top:12px"><table class="resultsTable"><thead><tr><th>Contrast</th><th>Expected δ</th><th>SE</th><th>df</th><th>Power α</th><th>Power α/2</th><th>Power α/4</th></tr></thead><tbody><tr><td><strong>A main effect</strong></td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr></tbody></table></div>
+      <p class="small" style="margin-top:11px"><span id="cn12PowerNote">Calculating…</span> *Degrees of freedom are approximate for crossed/nested random-factor designs. The α/k column is optional, not a recommendation to adjust a single prespecified test.</p>
+    </section></div>
+  </div>
+
+</div>
+
+
+  
+<section class="cn-step7 panel mcSection mc" id="monte-carlo-section" aria-labelledby="cnStep7Heading" data-engine="special12" data-random-units="2">
+  <div class="cn-step7-head"><h2 id="cnStep7Heading"><span class="cn-step7-number">7</span>Monte Carlo power simulation</h2><span class="cn-step7-chip">Copy R code · No browser simulation</span></div>
+  
+<p class="small cn-mc-intro">Monte Carlo simulation evaluates the planned fitted mixed model, including nonconvergence, singular fits, and unsuccessful tests. It complements analytical power calculations but does not guarantee accuracy: results still depend on the assumed population model, fitted model, test procedure, and number of simulations. Validate your final design with the exported R script.</p>
+
+  <div class="cn-step7-columns mcColumns">
+    <div class="cn-step7-settings mcLeft cn33MCSettings">
+      <h3>Simulation settings</h3>
+      <div id="mcDesignCode" class="cn-step7-design-code"></div>
+      <div class="cn-step7-options">
+        
+        <div><label for="mcNSim">Simulated datasets</label><input id="mcNSim" type="number" min="1" step="100" value="1000"></div>
+        <div><label for="mcSeed">Random seed</label><input id="mcSeed" type="number" value="12345"></div>
+        
+        <div><label for="cnMCAlpha">Significance level α (synchronized with Section 6)</label><input id="cnMCAlpha" type="number" min="0.000001" max="0.5" step="any" value="0.05" aria-label="Significance level, synchronized with Section 6"></div>
+      </div>
+      <div class="cn-step7-controls" hidden aria-hidden="true">
+        
+        <select id="mcScope"><option value="target">Selected</option><option value="all" selected>All</option></select>
+        <select id="mcTest"><option value="t">Satterthwaite t</option></select>
+        <input id="mcCI" type="hidden" value="0.95">
+        
+      </div>
+      <div class="cn-step7-sample-heading"><h3>Adjusted random units<span id="cnStep7RepeatSuffix" hidden> and repetitions</span></h3>
+        
+        <button id="resetMcSizes" type="button" class="cn-step7-reset">Use sizes from Section 6</button>
+        
+      </div>
+      <div class="cn-step7-count-grid">
+        
+        <div><label for="mcNP" id="mcPLabel">Participants (P)</label><input id="mcNP" type="number" min="2" value="40"></div>
+        <div><label for="mcNQ" id="mcQLabel">Targets (Q)</label><input id="mcNQ" type="number" min="2" value="20"></div>
+        <div><label for="mcM">Trials per observed cell (m)</label><input id="mcM" type="number" min="1" value="2"></div>
+        <div class="cn-step7-block" id="mcBlocksBox"><label for="mcB">Independent blocks (b)</label><input id="mcB" type="number" min="2" value="3"></div>
+        
+      </div>
+      
+      
+    </div>
+    <div class="cn-step7-code">
+      <div class="cn-step7-code-heading"><h3>R simulation code</h3>
+        <button id="copyMc" type="button" class="cn-step7-copy">Copy simulation code</button></div>
+      <textarea id="mcCode" class="mcCodeEditor" readonly spellcheck="false" aria-label="Generated R simulation code"></textarea>
+       <span id="mcStatus" role="status"></span>
+      
+    </div>
+  </div>
+</section>
+
+
+  
+
+</main>
+<script src="/static/crossnest/js/stat-math.js"></script>
+<script src="/static/crossnest/js/observation-counts.js?v=20261127-rotation-workload01"></script>
+<script src="/static/crossnest/js/crossnest-power.js?v=20261127-01"></script>
+<script src="/static/crossnest/js/simr-readable.js?v=20261127-01"></script>
+<script src="/static/crossnest/js/crossnest-rotation.js?v=20261127-rotation02"></script>
+<script src="/static/crossnest/js/crossnest-rotation-r.js?v=20261127-readable01"></script>
+<script src="/static/crossnest/js/crossnest-native-simple-r.js?v=20261127-native-progress25"></script>
+<script src="/static/crossnest/js/crossnest-native-full-r.js?v=20261127-native-full01"></script>
+<script src="/static/crossnest/js/allocation.js?v=20261127-01"></script>
+<script src="/static/crossnest/js/crossnest_one_fixed_two_random.js?v=20261129-step6-02"></script>
+<script src="/static/crossnest/js/simr-options-ui.js?v=20261129-layout03"></script>
+<script src="/static/crossnest/js/simr-script-mode.js?v=20261127-simple01"></script>
+<script src="/static/crossnest/js/r-code-highlight.js?v=20261129-step7b"></script>
+<script src="/static/crossnest/js/ui-consistency.js?v=20261126-u01"></script>
+<script src="/static/crossnest/js/df-mode.js?v=20261127-01"></script>
+<script src="/static/crossnest/js/df-inspector-other.js?v=20261127-01"></script>
+<link rel="stylesheet" href="/static/crossnest/css/crossnest-parallel.css?v=20261129-01">
+<script src="/static/crossnest/js/crossnest-parallel-r.js?v=20261129-01"></script>
+<script src="/static/crossnest/js/crossnest-parallel-ui.js?v=20261129-01"></script>
+<link rel="stylesheet" href="/static/crossnest/css/step6-tables-unified.css?v=20261129-tables01">
+<script src="/static/crossnest/js/step6-tables-unified.js?v=20261129-tables01"></script>
+<link rel="stylesheet" href="/static/crossnest/css/step7-unified.css?v=20261129-step7b">
+<script src="/static/crossnest/js/step7-unified.js?v=20261129-step7b"></script>
+
+  
+  <link rel="stylesheet" href="/static/crossnest/css/step1-unified.css?v=20261129-shared02">
+  <link rel="stylesheet" href="/static/crossnest/css/step2-unified.css?v=20261129-align04">
+  <link rel="stylesheet" href="/static/crossnest/css/schematic-unified.css?v=20261129-shared02">
+  <link rel="stylesheet" href="/static/crossnest/css/rss-unified.css?v=20261129-rss01">
+  <link rel="stylesheet" href="/static/crossnest/css/step3-unified.css?v=20261129-shared03">
+  <link rel="stylesheet" href="/static/crossnest/css/step4-unified.css?v=20261129-shared03">
+  <link rel="stylesheet" href="/static/crossnest/css/step34-visual-contract.css?v=20261129-step34-canonical01">
+  <link rel="stylesheet" href="/static/crossnest/css/step5-unified.css?v=20261129-step5-01">
+  <link rel="stylesheet" href="/static/crossnest/css/step6-unified.css?v=20261129-step6-02">
+  <footer class="cn-site-bottom" aria-label="CrossNest site footer">
+    <div class="cn-site-footer-inner">
+      <div class="cn-site-footer-primary">
+        <span class="cn-dev-badge">Development version</span>
+        <span><strong>CrossNest v0.1</strong> · Released 29 November 2026</span>
+      </div>
+      <a href="/about.html">About CrossNest</a>
+    </div>
+  </footer>
+  <script src="/static/crossnest/js/site-nav.js?v=20261129-nav02"></script>
+  <script src="/static/crossnest/js/variance-composition.js?v=20261129-uni01"></script>
+  <script src="/static/crossnest/js/calculator-unify.js?v=20261129-uni01"></script>
+  <script src="/static/crossnest/js/step5-unified.js?v=20261129-step5-01"></script>
+  <script src="/static/crossnest/js/step6-unified.js?v=20261129-step6-02"></script>
+</body>
+</html>

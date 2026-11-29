@@ -1,0 +1,31 @@
+/* One results-table and EMS-comparison design system; loads AFTER legacy CSS. */
+#cnStep6 .cn6-main-fields .cn6-field[hidden]{display:none!important}
+#cnStep6 .cn6-right table.cn6-results-table{min-width:560px!important;border-collapse:separate!important;border-spacing:0!important;width:100%!important;background:#fff!important;font-variant-numeric:tabular-nums!important}
+#cnStep6 .cn6-right table.cn6-results-table thead th{position:sticky!important;top:0!important;z-index:2!important;background:#eaf1fa!important;color:#3e607f!important;font-size:11px!important;font-weight:750!important;padding:11px 9px!important;white-space:nowrap!important;border-bottom:1px solid #d7e4f3!important;text-align:right!important}
+#cnStep6 .cn6-right table.cn6-results-table thead th:first-child{text-align:left!important;min-width:155px!important}
+#cnStep6 .cn6-right table.cn6-results-table .cn6-data-row{background:#fff!important}
+#cnStep6 .cn6-right table.cn6-results-table .cn6-data-row.cn6-selected-row{background:#eaf3ff!important}
+#cnStep6 .cn6-right table.cn6-results-table .cn6-data-row:hover{background:#f1f7fe!important}
+#cnStep6 .cn6-right table.cn6-results-table .cn6-data-row td{font-size:11px!important;font-weight:450!important;line-height:1.4!important;color:#35516e!important;padding:10px 9px!important;border-bottom:1px solid #edf1f6!important;text-align:right!important;white-space:nowrap!important}
+#cnStep6 .cn6-right table.cn6-results-table .cn6-data-row td:first-child{text-align:left!important;white-space:normal!important}
+#cnStep6 .cn6-right table.cn6-results-table .cn6-data-row td:first-child strong,
+#cnStep6 .cn6-right table.cn6-results-table .cn6-data-row td:first-child button{font-weight:500!important;color:inherit!important;font-size:11px!important;line-height:1.4!important}
+#cnStep6 .cn6-right table.cn6-results-table .cn6-data-row td:first-child small{display:none!important}
+#cnStep6 .cn6-right table.cn6-results-table .cn6-data-row.cn6-selected-row td:first-child{border-left:3px solid #3280d2!important;padding-left:6px!important;color:#245d99!important}
+#cnStep6 .cn6-right table.cn6-results-table .cn6-group-row th{position:static!important;z-index:1!important;text-align:left!important;padding:9px 11px!important;font-size:11px!important;letter-spacing:.15px!important;font-weight:800!important;color:#285d91!important;background:#f4f8fd!important;border-bottom:1px solid #dfe9f5!important}
+#cnStep6 .cn6-right table.cn6-results-table .cn6-group-row{cursor:default!important}
+#cnStep6 .cn6-right table.cn6-results-table .cn6-data-row[hidden]{display:none!important}
+/* Side-by-side df cards followed by a quiet, compact, horizontally scrollable table. */
+#cnStep6 .cn6-df-area .cn-df-table-scroll,
+#cnStep6 .cn6-df-comparison .cn33DfTableScroll{margin:12px 0 8px!important;overflow-x:auto!important;overflow-y:auto!important;max-width:100%!important;max-height:300px!important;border:1px solid #dce7f3!important;border-radius:10px!important;background:white!important}
+#cnStep6 .cn6-df-area .cn-df-table-scroll table,
+#cnStep6 .cn6-df-comparison .cn33DfTable{min-width:520px!important;width:100%!important;border:0!important;border-collapse:collapse!important;background:white!important;font:11px/1.45 inherit!important;font-variant-numeric:tabular-nums!important}
+#cnStep6 .cn6-df-comparison .cn33DfTable{min-width:600px!important}
+#cnStep6 .cn6-df-area .cn-df-table-scroll th,
+#cnStep6 .cn6-df-comparison .cn33DfTable th{background:#eaf2fc!important;color:#345a80!important;font-size:11px!important;font-weight:750!important;letter-spacing:0!important;padding:11px 10px!important;white-space:nowrap!important;border-bottom:1px solid #d9e6f4!important;text-align:right!important}
+#cnStep6 .cn6-df-area .cn-df-table-scroll td,
+#cnStep6 .cn6-df-comparison .cn33DfTable td{font-size:11px!important;color:#476480!important;padding:9px 10px!important;white-space:nowrap!important;border-bottom:1px solid #edf1f6!important;text-align:right!important}
+#cnStep6 .cn6-df-area .cn-df-table-scroll tr:nth-child(even),
+#cnStep6 .cn6-df-comparison .cn33DfTable tr:nth-child(even){background:#f9fbfe!important}
+#cnStep6 .cn6-df-area .cn-df-table-scroll th:first-child,#cnStep6 .cn6-df-area .cn-df-table-scroll td:first-child,
+#cnStep6 .cn6-df-comparison .cn33DfTable th:first-child,#cnStep6 .cn6-df-comparison .cn33DfTable td:first-child{text-align:left!important;font-weight:650!important}

@@ -1,0 +1,10 @@
+/* CrossNest v0.1 (27 November 2026) - consistent script-mode selector. */
+.cn-script-mode{display:flex;flex-direction:column;gap:5px;margin:10px 0 12px;padding:10px 12px;background:#f1f6fd;border:1px solid #dce6f4;border-radius:9px;min-width:0}
+.cn-script-mode label{font-weight:700;font-size:12px;color:#234768}
+.cn-script-mode select{display:block;width:100%;max-width:100%;min-height:36px;border:1px solid #cbdced;background:#fff;color:#153450;border-radius:7px;padding:7px;font:inherit;font-size:13px}
+.cn-script-mode .cn-script-mode-note{font-size:12px;line-height:1.45;color:#51708c;margin:2px 0 0}
+#mcScope:disabled{opacity:.62;cursor:not-allowed;background:#f4f6fa}
+.cn-script-downloads{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:5px}
+.cn-script-downloads button{font:inherit;font-size:12px;font-weight:600;padding:8px 12px;border-radius:7px;border:1px solid #a9c3dd;background:#e5f0ff;color:#174d85;cursor:pointer}
+.cn-script-downloads button.secondary{background:#fff;border-color:#c6d6e8;color:#355a78}
+.cn-script-bundle-note{font-size:12px;color:#456782;line-height:1.45;margin:4px 0 0}

@@ -1,0 +1,27 @@
+/* CrossNest shared allocation UI, used by all nine calculators. */
+.cn-allocation{background:#f6f9fe;border:1px solid #dbe6f3;border-radius:13px;padding:15px 16px;margin-top:16px;color:#19344d;font:14px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.cn-allocation *{box-sizing:border-box}
+.cn-allocation [hidden]{display:none!important}
+.cn-allocation-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 11px}
+.cn-allocation-heading h3{font-size:15px!important;font-weight:800;margin:0!important;color:#19344d!important}
+.cn-allocation-tag{background:#edf3fb;border:1px solid #d8e4f1;border-radius:8px;color:#64809a;font-size:11px;padding:5px 8px;white-space:nowrap}
+.cn-allocation-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.cn-alloc-choice{position:relative;display:flex;align-items:flex-start;gap:9px;min-width:0;min-height:113px;border:1px solid #d8e3ef;border-radius:11px;padding:12px 11px;background:#fff;color:#20364f;cursor:pointer;line-height:1.35;overflow-wrap:anywhere}
+.cn-alloc-choice input{flex:0 0 auto;width:17px;height:17px;margin:1px 0 0;accent-color:#286fc5;cursor:pointer}
+.cn-alloc-choice span{min-width:0;display:flex;flex-direction:column;gap:4px}
+.cn-alloc-choice strong{font-size:12.5px;line-height:1.35;font-weight:750;color:#1e344c}
+.cn-alloc-choice small{display:block;font-size:11px;line-height:1.37;color:#657d96}
+.cn-alloc-choice small.cn-alloc-code{font:700 11.5px/1.3 ui-monospace,SFMono-Regular,Consolas,monospace;color:#2869ac}
+.cn-alloc-choice:has(input:checked){border-color:#397fe3;background:#edf5ff;box-shadow:0 0 0 2px #a6c8f5}
+.cn-alloc-choice:has(input:disabled){opacity:.50;cursor:not-allowed;border-style:dashed}
+.cn-alloc-choice:has(input:disabled) input{cursor:not-allowed}
+.cn-alloc-choice:focus-within{outline:2px solid #5c93dc;outline-offset:2px}
+.cn-allocation-extra{display:flex;flex-wrap:wrap;gap:12px;margin-top:11px}
+.cn-allocation-extra:empty{display:none}
+.cn-allocation-control{display:grid;gap:4px;min-width:min(100%,260px);max-width:440px}
+.cn-allocation-control label{font-size:11px!important;font-weight:750;color:#4b6988}
+.cn-allocation-control input,.cn-allocation-control select{display:block;width:100%;max-width:440px;min-height:38px;padding:7px 10px;background:#fff;border:1px solid #cad7e5;border-radius:8px;color:#19344d;font:inherit}
+.cn-allocation-control small{font-size:11px;color:#687f97;line-height:1.4}
+.cn-allocation-note{font-size:11.5px!important;color:#5d7792!important;margin:11px 0 0!important;line-height:1.45}
+@media(max-width:1030px){.cn-allocation-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:570px){.cn-allocation{padding:12px}.cn-allocation-grid{grid-template-columns:1fr}.cn-alloc-choice{min-height:0}.cn-allocation-tag{display:none}}

@@ -1,0 +1,32 @@
+/* CrossNest v0.1: explanatory df inspector in Section 6 of the 3×3 page. */
+.mm3 .cn33DfSelector{margin-top:16px;margin-bottom:15px}
+.mm3 .cn33DfPanel{margin:14px 0 16px;background:#f5f9fe;border:1px solid #dbe7f6;border-radius:13px;padding:14px}
+.mm3 .cn33DfPanelHead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px;color:#1f3d60}
+.mm3 .cn33DfCards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.mm3 .cn33DfCard{display:flex;flex-direction:column;gap:4px;background:#fff;border:1px solid #dce5f1;border-radius:10px;padding:11px 12px;min-width:0}
+.mm3 .cn33DfCard.selected{border-color:#377ac7;box-shadow:inset 0 0 0 1px #377ac7;background:#eef5ff}
+.mm3 .cn33DfMethod{font-size:13px;font-weight:700;color:#25466a}
+.mm3 .cn33DfMethod small{font-size:10px;color:#6a819d;font-weight:500}
+.mm3 .cn33DfCard strong{font-size:21px;line-height:1.2;color:#205a9d;font-variant-numeric:tabular-nums}
+.mm3 .cn33DfCard>span:last-child{font-size:12px;color:#59718c}
+.mm3 .cn33DfPanelNote{margin:9px 0 8px;color:#5f7590}
+.mm3 .cn33DfDerivation{border-top:1px solid #dce7f5;padding-top:8px}
+.mm3 .cn33DfDerivation>summary{cursor:pointer;font-weight:700;color:#2261a5;padding:6px 0;list-style-position:inside}
+.mm3 .cn33DfDerivation>summary span{font-size:11px;font-weight:400;color:#647b99;margin-left:4px}
+.mm3 .cn33DfDerivationBody{font-size:12px;line-height:1.6;color:#354e6c;padding:6px 0}
+.mm3 .cn33DfDerivationBody p{margin:8px 0}
+.mm3 .cn33DfDerivationBody code{font-size:12px;background:#e9f0f9;padding:2px 4px;border-radius:4px;white-space:normal}
+.mm3 .cn33DfComponents{display:flex;flex-wrap:wrap;gap:5px}
+.mm3 .cn33DfComponent{border:1px solid #d5e3f3;background:#fff;border-radius:7px;padding:4px 7px;font-size:11px}
+.mm3 .cn33DfComponent.zero{opacity:.65}
+.mm3 .cn33DfTableScroll{overflow:auto;max-width:100%}
+.mm3 .cn33DfTable{width:100%;border-collapse:collapse;min-width:600px;background:#fff;border:1px solid #e1e9f4;font-size:11px;font-variant-numeric:tabular-nums}
+.mm3 .cn33DfTable th,.mm3 .cn33DfTable td{text-align:right;padding:7px 6px;border-bottom:1px solid #e5edf5;white-space:nowrap}
+.mm3 .cn33DfTable th:first-child,.mm3 .cn33DfTable td:first-child{text-align:left}
+.mm3 .cn33DfTable th{background:#e9f1fb;color:#355577;font-weight:700}
+.mm3 .cn33DfTable tr:last-child td{border-bottom:0}
+.mm3 .cn33DfEquations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mm3 .cn33DfEquation{background:white;border:1px solid #dce7f4;border-radius:8px;padding:10px;font-size:12px;overflow-wrap:anywhere}
+.mm3 .cn33DfEquation strong{display:block;color:#1c568e;margin-bottom:4px}
+.mm3 .cn33DfEquation code{display:block;padding:5px}
+@media(max-width:650px){.mm3 .cn33DfEquations{grid-template-columns:1fr}.mm3 .cn33DfCards{gap:6px}.mm3 .cn33DfPanel{padding:10px}.mm3 .cn33DfMethod{font-size:12px}}

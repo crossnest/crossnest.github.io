@@ -1,0 +1,16 @@
+/* Shared visible structure, explanatory notes, and legend for 1R / 2R / 3R. */
+.crossnest-standalone .cn-rss{display:flex;flex-direction:column;gap:0;min-width:0}
+.crossnest-standalone .cn-rss > .cn-schematic-heading{order:1}
+.crossnest-standalone .cn-rss > .cn-schematic-code{order:2}
+.crossnest-standalone .cn-rss > .cn-schematic-tabs{order:3}
+.crossnest-standalone .cn-rss > .cn-rss-description{order:4;line-height:1.6;font-size:12px;color:#627f9e;margin:3px 0 12px}
+.crossnest-standalone .cn-rss > .cn-schematic-canvas{order:5}
+.crossnest-standalone .cn-rss > .cn-rss-visible-legend{order:6}
+.crossnest-standalone .cn-rss > .cn-rss-legacy{display:none!important}
+.crossnest-standalone .cn-rss-visible-legend{display:flex;gap:10px 18px;align-items:center;flex-wrap:wrap;margin-top:14px;color:#607c9a;font-size:12px}
+.crossnest-standalone .cn-rss-visible-legend span{display:inline-flex;align-items:center;gap:7px}
+.crossnest-standalone .cn-rss-swatch{width:13px;height:13px;flex:none;border-radius:4px;display:inline-block;border:1px solid #d2dfe9;background:#edf4fc}
+.crossnest-standalone .cn-rss-swatch.observed,.crossnest-standalone .cn-rss-swatch.plus{background:#e3efff;border-color:#9cc5fa}
+.crossnest-standalone .cn-rss-swatch.absent{background:#eff1f4;border-color:#dce2e8}
+.crossnest-standalone .cn-rss-swatch.both{background:#e4f6eb;border-color:#a4dfbc}
+.crossnest-standalone .cn-rss-swatch.minus{background:#fff0e6;border-color:#f6c299}

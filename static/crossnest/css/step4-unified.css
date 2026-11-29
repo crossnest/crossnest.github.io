@@ -1,0 +1,20 @@
+/* CrossNest v0.1 · Shared Step 4 for 1F/2F/3F · 29 November 2026. */
+:is(.cng,.cn12,.cn21,.mm3) .cn-step4 { display:grid !important; grid-template-columns: minmax(0,1fr) minmax(0,1fr) !important; gap:15px; align-items:start; width:100%; }
+:is(.cng,.cn12,.cn21,.mm3) .cn-step4 > .stageLeft,
+:is(.cng,.cn12,.cn21,.mm3) .cn-step4 > .stageRight,
+:is(.cng,.cn12,.cn21,.mm3) .cn-step4 > .panel { min-width:0; width:100%; }
+:is(.cng,.cn12,.cn21,.mm3) .cn-step4 > .stageLeft > .panel,
+:is(.cng,.cn12,.cn21,.mm3) .cn-step4 > .stageRight > .panel { width:100%; min-width:0; }
+:is(.cng,.cn12,.cn21,.mm3) .cn-step4 :is(.top,.sectiontop) { display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:13px; }
+:is(.cng,.cn12,.cn21,.mm3) .cn-step4 :is(.top,.sectiontop) h2 { display:flex; align-items:center; gap:9px; font-size:19px; line-height:1.35; color:#17324f; font-weight:750; margin:0; }
+:is(.cng,.cn12,.cn21,.mm3) .cn-step4 :is(.counter,.num) { width:31px; height:31px; flex:0 0 31px; border-radius:9px; background:#e8f1fe; color:#276fc3; display:inline-flex; align-items:center; justify-content:center; font-size:15px; font-weight:800; }
+:is(.cng,.cn12,.cn21,.mm3) .cn-step4 :is(.tabs,.tabset) { display:inline-flex; gap:3px; background:#f3f6fb; border:1px solid #dfe8f3; border-radius:10px; padding:4px; flex-wrap:wrap; }
+:is(.cng,.cn12,.cn21,.mm3) .cn-step4 :is(.tabs,.tabset) .tab { border:none; border-radius:8px; padding:7px 11px; background:transparent; color:#617a95; font-size:12px; font-weight:700; margin:0; }
+:is(.cng,.cn12,.cn21,.mm3) .cn-step4 :is(.tabs,.tabset) .tab.active { background:#fff; color:#276fc3; box-shadow:0 1px 4px #122a4217; }
+:is(.cng,.cn12,.cn21,.mm3) .cn-step4 input[type=number] { max-width:100%; min-width:0; box-sizing:border-box; }
+:is(.cng,.cn12,.cn21,.mm3) .cn-step4 :is(.graphOnly,.graphGrid,.graphRow) { width:100%; min-width:0; }
+:is(.cng,.cn12,.cn21,.mm3) .cn-step4 :is(#graphPanels,#interactionPlot,#meanGraph,#graphs) svg { display:block; width:100%; height:auto; max-height:none; }
+:is(.cng,.cn12,.cn21,.mm3) .cn-step4 :is(.graphLegend,.graphSub) { text-align:center; }
+:is(.cng,.cn12,.cn21,.mm3) .cn-step4 :is(.small,.tiny,.meanInfo) { line-height:1.55; }
+@media(max-width:850px) { :is(.cng,.cn12,.cn21,.mm3) .cn-step4 { grid-template-columns:1fr !important; } }
+@media(max-width:550px) { :is(.cng,.cn12,.cn21,.mm3) .cn-step4 :is(.top,.sectiontop) h2 { font-size:17px; } }

@@ -1,0 +1,5 @@
+/* CrossNest v0.1 — shared df selector */
+.cn-df-selector {margin: 12px 0 16px; padding: 13px 15px; background:#f1f6fc; border:1px solid #d6e4f4; border-radius:10px; }
+.cn-df-selector .cn-df-label {display:block; font-size:13px; font-weight:700; color:#244260; margin-bottom:6px; }
+.cn-df-selector select {display:block; width:100%; min-height:41px; padding:8px 10px; border:1px solid #cbd9e8; background:white; color:#183351; border-radius:8px; font-size:13px; }
+.cn-df-selector .cn-df-explanation {font-size:12px; color:#5c7492; line-height:1.5; margin:8px 0 0;}

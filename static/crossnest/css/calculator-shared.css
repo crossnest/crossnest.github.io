@@ -1,0 +1,131 @@
+/* CrossNest v0.1 · 29 November 2026
+ * Shared design-page visual components across all nine calculators.
+ * Keep calculation algorithms and design-specific form IDs unchanged.
+ */
+:is(.cng,.cn12,.cn21,.mm3) .cn-calculator-intro{
+  border:1px solid #dce6f2;background:#fff;border-radius:16px;
+  padding:22px clamp(16px,2.3vw,28px);margin:8px 0 16px;
+  box-sizing:border-box;
+}
+:is(.cng,.cn12,.cn21,.mm3) .cn-calculator-intro .eyebrow{
+  color:#296ab2;font-weight:800;letter-spacing:.11em;text-transform:uppercase;
+  font-size:12px;margin:0 0 8px;
+}
+:is(.cng,.cn12,.cn21,.mm3) .cn-calculator-intro h1{
+  font-size:clamp(24px,2.1vw,31px);line-height:1.25;letter-spacing:-.02em;
+  font-weight:780;color:#19344f;margin:0;
+}
+:is(.cng,.cn12,.cn21,.mm3) > .back,
+:is(.cng,.cn12,.cn21,.mm3) .nav .back{font-size:13px;color:#276dc3;}
+
+/* Section 1: coherent source-structure cards and name inputs. */
+:is(.cng,.cn12,.cn21,.mm3) :is(.structures,.structGrid) {gap:10px;}
+:is(.cng,.cn12,.cn21,.mm3) :is(.structures,.structGrid) :is(.struct,.structure){border-radius:10px;}
+:is(.cng,.cn12,.cn21,.mm3) :is(.names,.inpGrid) {gap:12px;}
+
+/* Section 2: a vertical card per predictor, as in 2F×2R. */
+.cn21 .fixedGrid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px;}
+.cn21 .fixedCard{max-width:none!important;width:100%;box-sizing:border-box;}
+.cn21 .fixedCard .conditionLevelGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+.cn12 .fixedCard{max-width:none;box-sizing:border-box;}
+.mm3 #fixedFactors{grid-template-columns:minmax(0,1fr)!important;}
+.mm3 #fixedFactors .fixedCard{width:100%;min-width:0;max-width:none;}
+:is(.cng,.cn12,.cn21,.mm3) .cn-design-left .panel,
+:is(.cng,.cn12,.cn21,.mm3) .stageLeft.panel{min-width:0;}
+
+/* Section 3 uses a single Django include for allocations across page families. */
+:is(.cng,.cn12,.cn21,.mm3) .cn-operation-panel .cn-allocation-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;}
+:is(.cng,.cn12,.cn21,.mm3) .cn-operation-panel .cn-alloc-choice{border-radius:10px;}
+
+/* Section 5: consistent parameter and source-summary presentation. */
+:is(.cng,.cn12,.cn21,.mm3) :is(.randomGroups,.rGroups,#varianceRows,#randomVariances,#rGroups) {min-width:0;}
+:is(.cng,.cn12,.cn21,.mm3) :is(.randomGroup,.sourceBox,.rGroup,.fixedCard) {border-radius:11px;}
+:is(.cng,.cn12,.cn21,.mm3) :is(.summaryRows,.termColumns,.summaryGrid,#modelOverview,#sourceOverview){min-width:0;}
+:is(.cng,.cn12,.cn21,.mm3) :is(.optional,.rightAdvanced,.mm3-advanced) summary{cursor:pointer;}
+
+/* New shared Section 5 variance-source summary, included in all 9 templates. */
+.cn-variance-composition{box-sizing:border-box;margin-top:16px;padding:15px;border:1px solid #dae5f2;border-radius:12px;background:#f8fbff;min-width:0;}
+.cn-variance-composition .cn-vc-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+.cn-variance-composition .cn-vc-heading h3{font-size:15px!important;line-height:1.4;color:#244567;margin:0!important;font-weight:800;}
+.cn-variance-composition .cn-vc-chip{font-size:10px;border-radius:8px;background:#e7f1fe;padding:5px 8px;color:#2b6ab0;white-space:nowrap;}
+.cn-variance-composition .cn-vc-explanation{font-size:12px;line-height:1.55;color:#57728e;margin:9px 0 13px;}
+.cn-variance-composition .cn-vc-stack{display:flex;overflow:hidden;width:100%;height:24px;border-radius:8px;border:1px solid #d8e3ef;background:#f0f3f7;}
+.cn-variance-composition .cn-vc-segment{display:block;height:100%;min-width:0;transition:width .18s ease;border-right:1px solid rgba(255,255,255,.55);}
+.cn-variance-composition .cn-vc-rows{display:grid;grid-template-columns:1fr;gap:2px;margin-top:13px;}
+.cn-variance-composition .cn-vc-row{display:grid;grid-template-columns:minmax(0,1fr) 85px 60px;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid #e8eff6;font-size:12px;color:#375775;}
+.cn-variance-composition .cn-vc-row:last-child{border-bottom:0;}
+.cn-variance-composition .cn-vc-label{display:flex;min-width:0;align-items:center;gap:9px;overflow-wrap:anywhere;}
+.cn-variance-composition .cn-vc-label i{width:11px;height:11px;border-radius:3px;flex:0 0 11px;}
+.cn-variance-composition .cn-vc-value,.cn-variance-composition .cn-vc-pct{text-align:right;font-variant-numeric:tabular-nums;}
+.cn-variance-composition .cn-vc-pct{color:#204e7b;}
+.cn-variance-composition .cn-vc-note{font-size:11px;color:#68829e;margin:10px 0 0;line-height:1.55;}
+
+/* Section 6: two-column, legible planner controls as in 2F×1R. */
+.cng .planGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px 13px;}
+:is(.cng,.cn12,.cn21,.mm3) .cn-target-dim{opacity:.54;}
+:is(.cng,.cn12,.cn21,.mm3) .cn-target-dim input{
+  background:#f0f4f9!important;border-color:#d9e2ec!important;color:#677d94!important;
+}
+:is(.cng,.cn12,.cn21,.mm3) .cn-target-dim label{color:#8a99a9!important;}
+:is(.cng,.cn12,.cn21,.mm3) .cn-target-dim input:focus{opacity:1!important;}
+:is(.cn12,.cn21,.mm3) :is(.resultScroll,.resultsScroll,.resultsWrap){max-width:100%;overflow-x:auto;}
+:is(.cn12,.cn21,.mm3) :is(.resultsTable,.results){font-variant-numeric:tabular-nums;}
+
+/* Section 7: align the simulation fields, options and R viewer across pages. */
+:is(.cng,.cn12,.cn21,.mm3) :is(.mcGrid,.mcUnitGrid,.sizeGrid,.mcColumns){min-width:0;}
+:is(.cng,.cn12,.cn21,.mm3) :is(.mcColumns,.mcGrid) > * {min-width:0;}
+:is(.cng,.cn12,.cn21,.mm3) .cn-sim-options{width:100%;max-width:none;min-width:0;}
+:is(.cng,.cn12,.cn21,.mm3) #mcCode{max-width:100%;box-sizing:border-box;}
+:is(.cng,.cn12,.cn21,.mm3) .mcSection .codeBox,
+:is(.cng,.cn12,.cn21,.mm3) .mcSection .cn-r-code-wrap{min-width:0;max-width:100%;}
+
+@media(max-width:900px){
+ .cng .planGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+}
+@media(max-width:620px){
+ :is(.cng,.cn12,.cn21,.mm3) .cn-calculator-intro{padding:18px 14px;}
+ .cn21 .fixedCard .conditionLevelGrid{grid-template-columns:1fr;}
+ .cn-variance-composition .cn-vc-row{grid-template-columns:minmax(0,1fr) 60px 53px;gap:5px;}
+}
+
+/* Results: Section 6 right side follows the shared 2F×3R presentation. */
+:is(.cn12,.cn21,.mm3) :is(.resultsTable,.results){border-collapse:collapse;width:100%;}
+:is(.cn12,.cn21,.mm3) :is(.resultsTable,.results) th{
+  background:#f0f5fc;color:#466681;font-size:12px;font-weight:750;
+  padding:9px 10px;border-bottom:1px solid #dce6f2;
+}
+:is(.cn12,.cn21,.mm3) :is(.resultsTable,.results) td{
+  padding:9px 10px;border-bottom:1px solid #e5edf6;color:#31506e;font-size:12px;
+}
+:is(.cn12,.cn21,.mm3) :is(.resultsTable,.results) tr:hover td{background:#f6faff;}
+:is(.cn12,.cn21,.mm3) :is(.resultPanel,.stageRight) .summaryItem{background:#f5f9fe;border:1px solid #e1ebf5;border-radius:11px;padding:12px;}
+:is(.cng,.cn12,.cn21,.mm3) .cn-mc-intro{font-size:13px;line-height:1.6;color:#58718d;margin-bottom:13px;}
+
+/* Keep About within narrow viewports without changing desktop widths. */
+.cn-about-page {box-sizing:border-box;}
+
+/* One-random-factor source now uses the same expandable group shell. */
+.cn21 .cn-source-group{margin:0 0 13px;border:1px solid #dbe6f1;border-radius:11px;overflow:hidden;background:#fff;}
+.cn21 .cn-source-group>summary{padding:12px 14px;background:#f2f7fc;color:#345d82;font-weight:800;font-size:13px;cursor:pointer;}
+.cn21 .cn-source-group>#varianceRows{padding:10px 13px 2px;}
+
+/* v0.1 Step 1 consolidation: the markup now comes from one include per random-factor count. */
+:is(.cng,.cn12,.cn21,.mm3) .cn-step1{box-sizing:border-box;min-width:0;}
+:is(.cng,.cn12,.cn21,.mm3) .cn-step1-heading{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin:0 0 17px;}
+:is(.cng,.cn12,.cn21,.mm3) .cn-step1-heading h2{display:flex;align-items:center;gap:9px;margin:0;font-size:clamp(17px,1.35vw,21px);line-height:1.35;font-weight:750;color:#203e5d;}
+:is(.cng,.cn12,.cn21,.mm3) .cn-step1-number{display:inline-grid;flex:none;place-items:center;min-width:28px;height:28px;padding:0 6px;background:#e7f0fc;color:#2766ae;border-radius:9px;font-size:14px;font-weight:800;}
+:is(.cng,.cn12,.cn21,.mm3) .cn-step1-tag{font-size:12px;font-weight:500;color:#587899;background:#f3f7fc;padding:8px 10px;border:1px solid #e1eaf4;border-radius:8px;}
+:is(.cng,.cn12,.cn21,.mm3) .cn-step1-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:0 0 17px;min-width:0;}
+:is(.cng,.cn12,.cn21,.mm3) .cn-step1-choices :is(.structureOption,.struct){display:flex;box-sizing:border-box;flex-direction:column;gap:6px;position:relative;min-width:0;margin:0;padding:13px 14px 14px;border:1px solid #dbe5f1;background:#fff;border-radius:11px;cursor:pointer;color:#2b4965;}
+:is(.cng,.cn12,.cn21,.mm3) .cn-step1-choices :is(.structureOption,.struct):has(input:checked){background:#edf5ff;border-color:#6e9be5;box-shadow:inset 0 0 0 1px #9dc5f5;}
+:is(.cng,.cn12,.cn21,.mm3) .cn-step1-choices label strong{font-size:13px;color:#244567;line-height:1.35;}
+:is(.cng,.cn12,.cn21,.mm3) .cn-step1-choices :is(.structureOption,.struct) :is(em,.code){font-size:12px;color:#2768b1;font-style:normal;font-weight:750;}
+:is(.cng,.cn12,.cn21,.mm3) .cn-step1-choices label :is(small,span:not(.code)){font-size:12px;line-height:1.45;color:#647e96;}
+:is(.cng,.cn12,.cn21,.mm3) .cn-step1-choices label input[type=radio]{accent-color:#276dc3;align-self:flex-start;}
+:is(.cng,.cn12,.cn21,.mm3) .cn-step1-names{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;min-width:0;margin:13px 0 0;}
+:is(.cng,.cn12,.cn21,.mm3) .cn-step1-names > div{min-width:0;max-width:none;}
+:is(.cng,.cn12,.cn21,.mm3) .cn-step1-names :is(input,.nameitem input){box-sizing:border-box;width:100%;min-width:0;max-width:none;height:43px;}
+:is(.cng,.cn12,.cn21,.mm3) .cn-step1-names label{font-size:12px;font-weight:700;color:#4e6d8b;margin:0 0 7px;display:block;}
+:is(.cng,.cn12,.cn21,.mm3) .cn-step1-hint{box-sizing:border-box;display:block;font-size:12px;line-height:1.6;color:#5f7b98;background:#f5f9fe;border:1px solid #e2ebf6;border-radius:9px;padding:10px 13px;margin:13px 0 0;}
+:is(.cng,.cn12,.cn21,.mm3) .cn-step1-1r .cn-step1-hidden-structure{display:none!important;}
+@media(max-width:650px){:is(.cng,.cn12,.cn21,.mm3) .cn-step1-choices{grid-template-columns:minmax(0,1fr)}:is(.cng,.cn12,.cn21,.mm3) .cn-step1-names{grid-template-columns:minmax(0,1fr)}}

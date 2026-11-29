@@ -1,0 +1,89 @@
+/* CrossNest v0.1 — canonical Step 6 across all nine configurations.
+   Loaded AFTER the legacy page CSS. The calculation engines and IDs remain unchanged. */
+#cnStep6 [hidden]{display:none!important}
+#cnStep6.cn-step6{max-width:100%;min-width:0;margin:16px 0 20px;font:inherit}
+#cnStep6 .cn6-stage{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:16px!important;align-items:start!important;max-width:100%;margin:0!important;padding:0!important}
+#cnStep6 .cn6-stage>.stageLeft,#cnStep6 .cn6-stage>.stageRight{min-width:0!important;max-width:none!important;width:auto!important;align-self:start!important;margin:0!important;padding:0!important;position:static!important;display:block!important}
+#cnStep6 .cn6-left,#cnStep6 .cn6-right{position:static!important;float:none!important;grid-column:auto!important;min-width:0!important;width:100%!important;max-width:100%!important;margin:0!important;padding:22px!important;background:#fff!important;border:1px solid #dce7f3!important;border-radius:17px!important;box-sizing:border-box!important;box-shadow:none!important;align-self:start!important;overflow:visible!important}
+#cnStep6 .cn6-heading{display:flex!important;justify-content:space-between!important;align-items:center!important;gap:12px!important;flex-wrap:wrap!important;margin:0 0 16px!important;padding:0!important;border:0!important;min-width:0}
+#cnStep6 .cn6-heading h2{display:flex!important;gap:9px!important;align-items:center!important;flex-wrap:wrap;font:750 clamp(17px,1.15vw,20px)/1.3 inherit!important;color:#18354f!important;margin:0!important;padding:0!important}
+#cnStep6 .cn6-badge{display:inline-flex;justify-content:center;align-items:center;flex:none;background:#e7f0ff;border-radius:9px;padding:6px 9px;color:#2770b9;font-size:15px;line-height:1.2}
+#cnStep6 .cn6-tag{background:#f1f6fc;border:1px solid #dce8f5;border-radius:9px;padding:7px 10px;color:#66819f;font-size:11px;line-height:1.35;white-space:nowrap}
+#cnStep6 .cn6-original-tag{display:none!important}
+#cnStep6 .cn6-df-area{display:grid;gap:10px;margin-bottom:15px}
+#cnStep6 .cn6-df-area:empty{display:none}
+#cnStep6 .cn6-df-area .cn-df-selector{margin:0!important;padding:14px!important;border:1px solid #d8e7f8!important;border-radius:11px!important;background:#f0f6ff!important;max-width:100%!important;width:100%!important;box-sizing:border-box!important}
+#cnStep6 .cn6-df-area .cn-df-selector select{width:100%;margin:7px 0 0}
+#cnStep6 .cn6-df-area .cn-df-compare{margin:0!important;max-width:100%!important}
+#cnStep6 .cn6-main-fields,#cnStep6 .cn6-size-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;min-width:0!important;align-items:end!important}
+#cnStep6 .cn6-field{min-width:0!important;margin:0!important;padding:0!important;display:flex!important;flex-direction:column!important;gap:5px!important;max-width:100%}
+#cnStep6 .cn6-field label{font-size:12px!important;font-weight:700!important;line-height:1.4!important;color:#43627e!important;margin:0!important}
+#cnStep6 .cn6-field input,#cnStep6 .cn6-field select{min-width:0!important;max-width:100%!important;width:100%!important;box-sizing:border-box!important;min-height:42px!important;height:auto!important;padding:9px 11px!important;border:1px solid #cbdced!important;border-radius:9px!important;background:#fff!important;color:#193c5c!important;font:400 13px/1.45 inherit!important;box-shadow:none!important;margin:0!important}
+#cnStep6 .cn6-field select{padding-right:26px!important}
+#cnStep6 .cn6-field input:disabled,#cnStep6 .cn6-field select:disabled,#cnStep6 .cn6-target-input input{background:#f2f5f9!important;color:#8395a7!important;border-color:#e4ebf4!important}
+#cnStep6 .cn6-field.cn6-target-input label{color:#9daec0!important}
+#cnStep6 .cn6-size-section{margin:18px 0 0!important;padding:0!important}
+#cnStep6 .cn6-section-title{font-size:14px!important;font-weight:740!important;color:#21405d!important;margin:0 0 10px!important}
+#cnStep6 .cn6-size-grid{align-items:end!important}
+#cnStep6 .cn6-size-grid .inputWrap{min-width:0!important}
+#cnStep6 .cn6-size-grid .inputWrap label{font-size:12px!important;margin:0 0 5px!important;color:#42607c!important;font-weight:700!important}
+#cnStep6 .cn6-size-grid .inputWrap input{width:100%!important;max-width:100%!important;min-width:0!important;border:1px solid #cbdced!important;border-radius:9px!important;padding:9px 11px!important;font-size:13px!important;background:#fff!important;min-height:42px!important}
+#cnStep6 .cn6-size-grid .inputWrap.cn6-target-input input{background:#f2f5f9!important;color:#8296a8!important}
+#cnStep6 .cn6-actions{display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:10px!important;margin:14px 0 0!important}
+#cnStep6 .cn6-actions .cn6-primary{background:#2870c4!important;color:#fff!important;border:1px solid #2870c4!important;border-radius:9px!important;font-size:12px!important;font-weight:750!important;padding:10px 14px!important;min-height:41px;box-shadow:none!important;width:auto!important;margin:0!important;cursor:pointer}
+#cnStep6 .cn6-actions .cn6-status{font-size:12px!important;color:#657f9d!important;line-height:1.5!important;max-width:100%!important}
+#cnStep6 .cn6-explanation{font-size:12px!important;color:#7188a2!important;line-height:1.6!important;margin:13px 0!important}
+#cnStep6 .cn6-save{display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:9px!important;margin:14px 0!important}
+#cnStep6 .cn6-save .cn6-secondary{background:#edf5ff!important;border:1px solid #cfe0f4!important;color:#2769af!important;border-radius:8px!important;font-size:12px!important;font-weight:700!important;padding:10px 13px!important;width:auto!important;min-height:38px;margin:0!important}
+#cnStep6 .cn6-left > details,#cnStep6 .cn6-left > .savedDesign,#cnStep6 .cn6-left > .cn33SavedDesign{margin:0!important;border:1px solid #dce7f3!important;border-radius:10px!important;background:#f9fbfe!important;padding:12px!important;font-size:12px!important}
+#cnStep6 .cn6-left > details summary{font-size:12px!important;color:#315e90!important;font-weight:700!important;cursor:pointer}
+#cnStep6 .cn6-left > .plannerGrid:empty,#cnStep6 .cn6-left > .configGrid:empty,#cnStep6 .cn6-left > .variableControls:empty,#cnStep6 .cn6-left > .resultInputs:empty,#cnStep6 .cn6-left > .twoActions:empty,#cnStep6 .cn6-left > .saveBar:empty,#cnStep6 .cn6-left > .stage5Counts:empty,#cnStep6 .cn6-left > .sectiontop:empty{display:none!important}
+#cnStep6 .cn6-left>.purpose,#cnStep6 .cn6-left>.small:not(.cn6-status),#cnStep6 .cn6-left>p.tiny,#cnStep6 .cn6-left>.resultInputs,#cnStep6 .cn6-left>.stage5Counts{display:none!important}
+#cnStep6 .cn6-left .cn-df-selector{display:block!important}
+#cnStep6 .cn6-overview{padding:13px 15px!important;background:#f1f7fe!important;border:1px solid #dae7f7!important;border-radius:10px!important;display:grid!important;gap:4px!important;margin:0 0 13px!important}
+#cnStep6 .cn6-overview-target{font-size:13px!important;font-weight:750!important;color:#2868a7!important;line-height:1.4!important}
+#cnStep6 .cn6-overview-note{font-size:11px!important;color:#748da7!important;line-height:1.5!important}
+#cnStep6 .cn6-engine-summary{display:none!important}
+#cnStep6 .cn6-right .cn-obs-panel{margin:0 0 15px!important;max-width:100%!important}
+#cnStep6 .cn6-right .resultFilters{display:flex!important;gap:6px!important;flex-wrap:wrap!important;margin:14px 0 10px!important}
+#cnStep6 .cn6-right .resultFilters button{background:#fff!important;color:#54789d!important;border:1px solid #d7e6f5!important;border-radius:7px!important;padding:8px 10px!important;font-size:11px!important;font-weight:650!important}
+#cnStep6 .cn6-right .resultFilters button.active{background:#e8f2ff!important;border-color:#a8cafa!important;color:#2466af!important}
+#cnStep6 .cn6-right .resultsWrap,#cnStep6 .cn6-right .resultScroll,#cnStep6 .cn6-right .resultsScroll{max-width:100%!important;min-width:0!important;overflow:auto!important;border-radius:9px!important;border:1px solid #e0e8f2!important}
+#cnStep6 .cn6-right table{font:inherit!important;width:100%!important;min-width:490px!important;border-collapse:collapse!important;background:#fff!important}
+#cnStep6 .cn6-right table th{background:#f0f5fb!important;color:#53708d!important;font-size:11px!important;font-weight:750!important;white-space:nowrap!important}
+#cnStep6 .cn6-right table td{font-size:11px!important;color:#3c5874!important;line-height:1.35!important}
+#cnStep6 .cn6-right table th,#cnStep6 .cn6-right table td{border-bottom:1px solid #e4ebf3!important;padding:9px 8px!important}
+#cnStep6 .cn6-right .cn33DfPanel{margin:14px 0!important;max-width:100%!important}
+#cnStep6 .cn6-right .resultKey,#cnStep6 .cn6-right .resultExplanation,#cnStep6 .cn6-right .resultFoot,#cnStep6 .cn6-right .tiny,#cnStep6 .cn6-right .small{font-size:11px!important;line-height:1.55!important;color:#738aa3!important}
+#cnStep6 .cn6-right .resultActions .disabledAction{display:none}
+#cnStep6 .cn6-left .stage5Counts .stage5CountGrid{display:none!important}
+@media(max-width:850px){#cnStep6 .cn6-stage{grid-template-columns:minmax(0,1fr)!important}#cnStep6 .cn6-left,#cnStep6 .cn6-right{padding:17px!important}}
+@media(max-width:460px){#cnStep6 .cn6-main-fields,#cnStep6 .cn6-size-grid{grid-template-columns:minmax(0,1fr)!important}#cnStep6 .cn6-heading{align-items:flex-start!important}#cnStep6 .cn6-heading h2{font-size:18px!important}#cnStep6 .cn6-tag{font-size:10px!important}}
+
+/* Three-random-factor df inspector appears in the same optional location. */
+#cnStep6 .cn6-df-comparison{margin:0!important;border:1px solid #dce7f3;border-radius:10px;background:#f7faff;padding:10px 12px;min-width:0}
+#cnStep6 .cn6-df-comparison>summary{color:#275e97;font-size:12px;font-weight:750;cursor:pointer}
+#cnStep6 .cn6-df-comparison #cn33DfPanel{display:block!important;margin:13px 0 0!important;max-width:100%!important;width:auto!important}
+#cnStep6 .cn6-df-comparison .cn33DfCards{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+@media(max-width:460px){#cnStep6 .cn6-df-comparison .cn33DfCards{grid-template-columns:1fr!important}}
+/* Hidden repetitions must override the shared flex field style. */
+#cnStep6 .cn6-field[hidden],#cnStep6 .cn6-size-grid [hidden]{display:none!important}
+
+#cnStep6 .cn6-right table tbody tr[hidden]{display:none!important}
+
+/* Step 6 harmonization — final presentation rules (29 November 2026). */
+#cnStep6 .cn6-left,#cnStep6 .cn6-right{padding:24px!important}
+#cnStep6 .cn6-left > .cn6-main-fields,#cnStep6 .cn6-left > .cn6-size-section,#cnStep6 .cn6-left > .cn6-actions,
+#cnStep6 .cn6-left > .cn6-save{margin-left:0!important;margin-right:0!important;min-width:0!important}
+#cnStep6 .cn6-field[hidden],#cnStep6 .cn6-size-grid .cn6-field[hidden]{display:none!important}
+#cnStep6 .cn6-right #resultFoot,#cnStep6 .cn6-right .resultFoot,
+#cnStep6 .cn6-right #cn12PowerNote,#cnStep6 .cn6-right > p.small,
+#cnStep6 .cn6-right > p.tiny,#cnStep6 .cn6-right .resultExplanation,
+#cnStep6 .cn6-right #alphaPowers{display:none!important}
+#cnStep6 .cn6-left > h3:not(.cn6-section-title){display:none!important}
+#cnStep6 .cn6-right table thead th{white-space:nowrap!important}
+@media(max-width:850px){#cnStep6 .cn6-left,#cnStep6 .cn6-right{padding:17px!important}}
+
+/* The specialized 2F×1R panel is itself .stageLeft; restore padding there. */
+#cnStep6 .cn6-stage > .stageLeft.cn6-left{padding:24px!important}
+@media(max-width:850px){#cnStep6 .cn6-stage > .stageLeft.cn6-left{padding:17px!important}}

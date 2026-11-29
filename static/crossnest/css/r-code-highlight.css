@@ -1,0 +1,85 @@
+/* CrossNest v2.6.3: ChatGPT-like R syntax highlighting with line numbers. */
+.cn-r-code-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  isolation: isolate;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.cn-r-code-wrap .cn-r-line-numbers,
+.cn-r-code-wrap .cn-r-code-highlight {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 0;
+  pointer-events: none;
+  margin: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+  white-space: pre;
+  overflow-wrap: normal;
+  tab-size: 4;
+  background: transparent;
+}
+.cn-r-code-wrap .cn-r-line-numbers {
+  left: 0;
+  width: 3.4em;
+  padding: 1rem 0.25rem 1rem 0.25rem;
+  color: #9ca3af;
+  text-align: right;
+  border-right: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(248, 250, 252, 0.9);
+}
+.cn-r-code-wrap .cn-r-code-highlight {
+  left: 0;
+  right: 0;
+  color: #111827;
+}
+.cn-r-code-wrap textarea.cn-r-code-source {
+  display: block;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding-left: calc(3.4em + 4px);
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  caret-color: #111827;
+  background: transparent !important;
+  white-space: pre;
+  overflow: auto;
+  tab-size: 4;
+}
+.cn-r-code-wrap textarea.cn-r-code-source::selection {
+  background: rgba(82, 143, 231, 0.22);
+}
+.cn-r-code-wrap .cn-r-comment { color: #6b7280; }
+.cn-r-code-wrap .cn-r-keyword { color: #7c3aed; }
+.cn-r-code-wrap .cn-r-function { color: #c2410c; }
+.cn-r-code-wrap .cn-r-string { color: #047857; }
+.cn-r-code-wrap .cn-r-number,
+.cn-r-code-wrap .cn-r-constant,
+.cn-r-code-wrap .cn-r-operator { color: #2563eb; }
+.cn-r-code-wrap .cn-r-symbol { color: #111827; }
+@media print {
+  .cn-r-code-wrap textarea.cn-r-code-source { display: none !important; }
+  .cn-r-code-wrap .cn-r-line-numbers,
+  .cn-r-code-wrap .cn-r-code-highlight { position: static; overflow: visible; }
+  .cn-r-code-wrap .cn-r-code-highlight { margin-left: 3.4em; }
+}
+
+/* 2026-11-27: reserve scrolling space after the final line; keep all three
+   synchronized layers (source / highlight / line numbers) aligned. */
+.cn-r-code-wrap textarea.cn-r-code-source {
+  padding-bottom: 110px !important;
+  overflow-y: auto;
+}
+.cn-r-code-wrap .cn-r-code-highlight {
+  /* A <pre> lacks the textarea's native end-of-text line box. */
+  padding-bottom: 140px !important;
+}
+.cn-r-code-wrap .cn-r-line-numbers {
+  padding-bottom: 110px !important;
+}

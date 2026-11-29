@@ -1,0 +1,135 @@
+/* CrossNest independent identity — keeps all calculator panel styles unchanged. */
+.crossnest-standalone{background:#f7f9fc;color:#18324c;font-family:Anuphan,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.crossnest-site-header{background:#fff;border-bottom:1px solid #dce7f3;box-shadow:0 1px 5px rgba(13,44,78,.035);position:relative;z-index:5}
+.crossnest-site-nav{max-width:1400px;margin:0 auto;min-height:58px;padding:10px clamp(14px,3vw,35px);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.crossnest-site-brand{display:flex;align-items:center;gap:9px;font-weight:800;color:#1a4e82;text-decoration:none;font-size:20px;white-space:nowrap}
+.crossnest-site-brand:hover{color:#276dc3}.cn-brand-mark{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;color:#fff;background:#276dc3;font-size:23px;font-weight:650}
+.cn-brand-caption{font-size:12px;letter-spacing:0;font-weight:550;color:#6b839a;margin-left:2px}
+.crossnest-site-links{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.crossnest-site-links a{font-size:13px;color:#355b7e;font-weight:650;text-decoration:none}.crossnest-site-links a[aria-current=page],.crossnest-site-links a:hover{color:#206ec5}
+.cn-site-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:20px clamp(16px,3vw,36px);background:#fff;border-top:1px solid #e0eaf4;font-size:12px;color:#66798e;margin-top:auto}
+.cn-site-bottom a{color:#276dc3}
+.cnpl .cn-landing-nav-links{display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-size:13px;margin-left:auto}
+.cnpl .cn-landing-nav-links a{color:#2666a5;font-weight:700;text-decoration:none}.cnpl .cn-landing-nav-links a:hover{text-decoration:underline}
+.cnpl .topline{flex-wrap:wrap;gap:10px}
+.cnFooter .credit a{color:#276dc3}
+.cn-about-page{max-width:1080px;margin:30px auto 70px;padding:0 22px;flex:1;width:100%}
+.cn-about-hero{background:linear-gradient(130deg,#143a66,#2365a7);border-radius:18px;color:#fff;padding:36px clamp(22px,5vw,54px);margin-bottom:24px}
+.cn-about-hero .cn-kicker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;opacity:.8}.cn-about-hero h1{font-size:clamp(30px,4vw,44px);font-weight:800;margin:12px 0}.cn-about-hero p{max-width:780px;font-size:15px;line-height:1.65;color:#deecf9;margin:0}
+.cn-about-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:19px}
+.cn-about-card{background:#fff;padding:25px;border:1px solid #dce7f3;border-radius:14px;box-shadow:0 4px 22px rgba(29,75,127,.04)}
+.cn-about-card h2{font-size:19px;font-weight:750;margin:0 0 14px;color:#1b4268}.cn-about-card p{line-height:1.7;font-size:14px;color:#445b71}.cn-about-card ul{font-size:14px;color:#445b71;line-height:1.9;padding-left:22px}
+.cn-link-slot{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid #dce8f5;border-radius:9px;padding:13px;margin:10px 0;background:#f7fbff;font-size:14px}
+.cn-link-slot strong{color:#2b5177}.cn-link-slot a{color:#2368bb;font-weight:700}.cn-link-placeholder{color:#8493a7;font-size:12px;font-style:italic}
+@media(max-width:750px){.cn-brand-caption{display:none}.crossnest-site-links{gap:12px}.cn-about-grid{grid-template-columns:1fr}.cn-about-hero{padding:24px}.cnpl .cn-landing-nav-links{gap:10px}}
+
+/* CrossNest's original four-tile icon and navigation shared by all 11 pages. */
+.crossnest-site-brand .cn-brand-icon{height:36px;width:36px;flex-shrink:0;display:block}
+.crossnest-site-brand .cn-brand-name{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.crossnest-site-links{position:relative;z-index:130;gap:19px}
+.crossnest-site-links> a{white-space:nowrap}
+.cn-nav-dropdown{position:relative;color:#355b7e;font-size:13px;font-weight:700}
+.cn-nav-dropdown>summary{list-style:none;display:flex;gap:6px;align-items:center;cursor:pointer;user-select:none;padding:9px 10px;border-radius:8px;border:1px solid transparent}
+.cn-nav-dropdown>summary::-webkit-details-marker{display:none}
+.cn-nav-dropdown>summary:hover,.cn-nav-dropdown[open]>summary{background:#edf5ff;border-color:#d7e5f5;color:#1e65ac}
+.cn-nav-dropdown>summary:focus-visible{outline:3px solid #a4caf5;outline-offset:2px}
+.cn-nav-dropdown[open]>summary span{transform:rotate(180deg)}
+.cn-nav-menu{position:absolute;top:calc(100% + 10px);right:0;min-width:min(710px,calc(100vw - 30px));background:white;border:1px solid #d6e4f1;border-radius:15px;box-shadow:0 16px 45px rgba(22,57,92,.17);padding:15px 17px;z-index:130}
+.cn-nav-menu-home{display:block;border-radius:8px;padding:10px 11px;background:#f0f6ff;color:#2065b0!important;font-size:13px;margin-bottom:10px}
+.cn-nav-menu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cn-nav-menu-grid section{min-width:0;padding:2px}
+.cn-nav-menu-grid h2{color:#6a829b;letter-spacing:.04em;text-transform:uppercase;font-size:11px;line-height:1.4;margin:6px 8px 8px;font-weight:800}
+.cn-nav-menu-grid a{display:block;padding:9px 8px;color:#285d93;font-size:13px;border-radius:8px;white-space:nowrap;font-weight:600;text-decoration:none}
+.cn-nav-menu-grid a:hover,.cn-nav-menu-grid a:focus-visible{background:#eaf3fe;color:#125aaa}
+.cn-site-bottom{align-items:center;min-height:66px}
+.cn-site-footer-primary{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.cn-site-bottom strong{color:#375a79}
+.cn-site-bottom a{font-size:12px;font-weight:700}
+.cn-dev-badge{display:inline-flex;align-items:center;white-space:nowrap;background:#fff4d8;color:#90651e;border:1px solid #ebcf8d;border-radius:100px;font-size:11px;font-weight:800;padding:5px 11px}
+.cn-about-card .cn-kicker{color:#527eaa;font-size:11px;text-transform:uppercase;letter-spacing:.12em;font-weight:800;margin-bottom:9px}
+.cn-about-card p+p{margin-top:10px}
+.cn-about-wide{grid-column:1/-1}
+.cn-reference-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;margin-top:17px}
+.cn-reference{padding:14px 15px;border-radius:10px;background:#f7faff;border:1px solid #e5eef8}
+.cn-reference strong{color:#315b84;font-size:13px}
+.cn-reference p{font-size:13px;margin:8px 0 9px}
+.cn-reference a{font-size:12px;font-weight:700}
+.cn-history-item{border-left:3px solid #6fa5e1;padding-left:12px}
+.cn-history-item time{margin-left:8px;color:#8498ab;font-size:12px}
+.cn-history-item p{margin:7px 0 0}
+.cn-about-return{margin:22px 3px 0;font-size:14px}
+.cn-about-return a{color:#276dc3;font-weight:700}
+@media(max-width:860px){.cn-nav-menu{right:0}.cn-reference-grid{grid-template-columns:1fr}}
+@media(max-width:650px){.crossnest-site-nav{gap:8px;flex-wrap:wrap}.crossnest-site-links{margin-left:auto}.cn-nav-menu{right:0;min-width:min(410px,calc(100vw - 24px))}.cn-nav-menu-grid{grid-template-columns:1fr}.cn-nav-menu-grid section{padding:0}.cn-nav-menu-grid h2{margin-top:9px;margin-bottom:2px}.cn-nav-menu-grid a{padding:7px 8px}.cn-link-slot{flex-wrap:wrap}}
+
+/* A viewport-anchored menu prevents clipping on narrow screens. */
+@media(max-width:650px){.cn-nav-menu{position:fixed;left:12px;right:12px;top:82px;box-sizing:border-box;width:auto;min-width:0;max-height:calc(100vh - 95px);overflow-y:auto;overflow-x:hidden}}
+
+.cn-nav-menu-grid a[aria-current=page]{background:#e6f0ff;color:#165fb5;font-weight:800}
+
+
+/* Alignment restoration (29 Nov 2026)
+   Same horizontal content rails for the site identity, the calculator
+   content area, and the footer.  A full-width footer background is kept. */
+.crossnest-site-nav,
+.cn-site-footer-inner{
+  box-sizing:border-box;
+  width:100%;
+  max-width:1550px;
+  margin-left:auto;
+  margin-right:auto;
+  padding-left:clamp(12px,2.5vw,32px);
+  padding-right:clamp(12px,2.5vw,32px);
+}
+.cn-site-bottom{
+  display:block;
+  width:100%;
+  padding:0;
+}
+.cn-site-footer-inner{
+  min-height:66px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  flex-wrap:wrap;
+  padding-top:14px;
+  padding-bottom:14px;
+}
+/* Landing and About keep their narrower reading widths, header/footer included. */
+body:has(>main.cnpl) .crossnest-site-nav,
+body:has(>main.cnpl) .cn-site-footer-inner{
+  max-width:1450px;
+  padding-left:clamp(14px,3vw,40px);
+  padding-right:clamp(14px,3vw,40px);
+}
+body:has(>main.cn-about-page) .crossnest-site-nav,
+body:has(>main.cn-about-page) .cn-site-footer-inner{
+  max-width:1124px;
+  padding-left:22px;
+  padding-right:22px;
+}
+@media(max-width:650px){
+  .cn-site-footer-inner{align-items:flex-start;gap:8px;}
+}
+/* Size restoration: the SVG's old max-height (~275px) made a large chart
+   panel surround a tiny plot. Allow its original viewBox to scale up with
+   the panel rather than changing data, axes, or chart geometry. */
+.cn21 .graphOnly svg,
+.cn12 .graphOnly svg{
+  width:100%;
+  height:auto;
+  max-height:none;
+  max-width:100%;
+}
+/* Keep both advanced simulation cards on the complete settings-column width. */
+:is(.cn21,.cn12,.cng,.mm3) .cn-sim-options{
+  box-sizing:border-box;
+  width:100%;
+  max-width:none;
+  min-width:0;
+}
+:is(.cn21,.cn12,.cng,.mm3) .mcColumns > div:first-child,
+:is(.cng,.mm3) .mcGrid > div:first-child{
+  min-width:0;
+}

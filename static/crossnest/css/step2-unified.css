@@ -1,0 +1,37 @@
+/* CrossNest v0.1 — one visual Step 2 system for every fixed-factor count. */
+.crossnest-standalone :is(.cng,.cn12,.cn21,.mm3) .cn-step2{min-width:0;box-sizing:border-box}
+.crossnest-standalone :is(.cng,.cn12,.cn21,.mm3) .cn-step2-heading{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap}
+.crossnest-standalone :is(.cng,.cn12,.cn21,.mm3) .cn-step2-heading h2{display:flex;align-items:center;gap:10px;margin:0;font-size:clamp(17px,1.4vw,21px);font-weight:750;line-height:1.4;color:#203e5d}
+.crossnest-standalone :is(.cng,.cn12,.cn21,.mm3) .cn-step2-number{display:grid;place-items:center;flex-shrink:0;width:32px;height:32px;border-radius:9px;background:#e7f0fc;color:#286ab2;font-weight:800;font-size:15px}
+.crossnest-standalone :is(.cng,.cn12,.cn21,.mm3) .cn-step2-tag{padding:7px 10px;border:1px solid #e1eaf4;border-radius:8px;background:#f4f7fb;color:#617b98;font-size:12px}
+.crossnest-standalone :is(.cng,.cn12,.cn21,.mm3) .cn-step2-help{margin:0 0 14px;color:#5f7b97;font-size:13px;line-height:1.6}
+.crossnest-standalone :is(.cng,.cn12,.cn21,.mm3) .cn-step2-cards{display:grid!important;grid-template-columns:1fr!important;gap:12px!important;margin:0!important;min-width:0!important}
+.crossnest-standalone :is(.cng,.cn12,.cn21,.mm3) .cn-step2-card{min-width:0!important;width:100%!important;max-width:none!important;box-sizing:border-box!important;display:block!important;flex:none!important;border:1px solid #dbe5f1!important;border-top:3px solid #347dc9!important;border-radius:11px!important;padding:15px!important;margin:0!important;background:#fff!important;box-shadow:none!important}
+.crossnest-standalone :is(.cng,.cn12,.cn21,.mm3) .cn-step2-card[data-factor="B"]{border-top-color:#169f90!important}
+.crossnest-standalone :is(.cng,.cn12,.cn21,.mm3) .cn-step2-card[data-factor="C"]{border-top-color:#a26cb7!important}
+.crossnest-standalone :is(.cng,.cn12,.cn21,.mm3) .cn-step2-card-title{display:flex;align-items:center;gap:9px;margin:0 0 12px!important;font-size:14px;font-weight:750;color:#1d3958}
+.crossnest-standalone :is(.cng,.cn12,.cn21,.mm3) .cn-step2-letter{display:inline-grid;place-items:center;flex:none;width:30px;height:30px;border-radius:7px;background:#347dc9;color:white;font-size:13px;font-weight:800}
+.crossnest-standalone :is(.cng,.cn12,.cn21,.mm3) .cn-step2-card[data-factor="B"] .cn-step2-letter{background:#169f90}
+.crossnest-standalone :is(.cng,.cn12,.cn21,.mm3) .cn-step2-card[data-factor="C"] .cn-step2-letter{background:#a26cb7}
+.crossnest-standalone :is(.cng,.cn12,.cn21,.mm3) .cn-step2-fields{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px!important;min-width:0!important;margin:0 0 11px!important}
+.crossnest-standalone :is(.cng,.cn12,.cn21,.mm3) .cn-step2-field{min-width:0;display:block!important;width:auto!important;margin:0!important}
+.crossnest-standalone :is(.cng,.cn12,.cn21,.mm3) .cn-step2 :is(.cn-step2-field,.cn-step2-allocation)>label{display:block!important;margin:0 0 6px!important;color:#526c86!important;font-size:12px!important;font-weight:750!important;line-height:1.45!important}
+.crossnest-standalone :is(.cng,.cn12,.cn21,.mm3) .cn-step2 :is(.cn-step2-field,.cn-step2-allocation)>:is(input,select){box-sizing:border-box!important;width:100%!important;max-width:none!important;min-width:0!important;height:41px!important;margin:0!important;padding:8px 10px!important;border:1px solid #d0deec!important;border-radius:8px!important;background:white!important;color:#284560!important;font:400 13px/1.35 inherit!important}
+.crossnest-standalone :is(.cng,.cn12,.cn21,.mm3) .cn-step2-allocation{margin:0!important}
+.crossnest-standalone :is(.cng,.cn12,.cn21,.mm3) .cn-step2-chips{display:flex!important;align-items:center;flex-wrap:wrap;gap:6px!important;margin:9px 0 0!important;padding:0!important;min-height:0!important}
+.crossnest-standalone :is(.cng,.cn12,.cn21,.mm3) .cn-step2-chips :is(.nc,.cn-step2-nc){display:inline-flex!important;width:auto!important;align-items:center;margin:0!important;border:0!important;border-radius:5px;padding:3px 6px!important;background:#edf5fd;color:#3e709e;font-size:11px;font-weight:750}
+.crossnest-standalone :is(.cng,.cn12,.cn21,.mm3) .cn-step2-chips :is(.between,.cn-step2-nested){background:#fff0e8;color:#98634f}
+.crossnest-standalone :is(.cng,.cn12,.cn21,.mm3) .cn-step2-detail{color:#627d98;font-size:12px;line-height:1.5;margin:9px 0 0}
+@media(max-width:720px){.crossnest-standalone :is(.cng,.cn12,.cn21,.mm3) .cn-step2-fields{grid-template-columns:1fr!important}}
+
+/* Keep the status chip on the heading row, even when page-specific styles assign large widths. */
+.crossnest-standalone :is(.cng,.cn12,.cn21,.mm3) .cn-step2-heading{flex-wrap:nowrap!important}
+.crossnest-standalone :is(.cng,.cn12,.cn21,.mm3) .cn-step2-heading h2{flex:1 1 auto;min-width:0}
+.crossnest-standalone :is(.cng,.cn12,.cn21,.mm3) .cn-step2-heading .cn-step2-tag{flex:0 0 auto;white-space:nowrap;margin-left:auto!important}
+@media(max-width:510px){.crossnest-standalone :is(.cng,.cn12,.cn21,.mm3) .cn-step2-heading{flex-wrap:wrap!important}}
+
+/* Uniform concise N/C badges on every engine, without extra prose in badge rows.
+   The specialized explanatory DOM stays available for its engine but is not
+   shown inside an otherwise identical Step 2 card. */
+.crossnest-standalone :is(.cng,.cn12,.cn21,.mm3) .cn-step2 .cn-step2-detail{display:none!important}
+.crossnest-standalone :is(.cng,.cn12,.cn21,.mm3) .cn-step2 .cn-step2-chips :is(.nc,.cn-step2-nc){font:750 11px/1.35 system-ui,-apple-system,Segoe UI,sans-serif!important;}

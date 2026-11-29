@@ -1,0 +1,111 @@
+/* CrossNest v0.1, 29 Nov 2026 — genuinely shared Step 1 UI across nine calculators.
+   Loaded AFTER specialized page CSS, which used to override the common include. */
+.crossnest-standalone :is(.cng,.cn12,.cn21,.mm3) .cn-step1 {
+  box-sizing:border-box;min-width:0;
+}
+.crossnest-standalone :is(.cng,.cn12,.cn21,.mm3) .cn-step1 .cn-step1-heading {
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  gap:12px;margin:0 0 18px;
+}
+.crossnest-standalone :is(.cng,.cn12,.cn21,.mm3) .cn-step1 .cn-step1-heading h2 {
+  display:flex;align-items:center;gap:10px;margin:0;padding:0;
+  font-size:clamp(17px,1.4vw,21px);font-weight:750;line-height:1.4;color:#203e5d;
+}
+.crossnest-standalone :is(.cng,.cn12,.cn21,.mm3) .cn-step1 .cn-step1-number {
+  display:inline-grid;place-items:center;flex:0 0 auto;
+  width:32px;height:32px;padding:0;min-width:32px;
+  border-radius:9px;background:#e7f0fc;color:#286ab2;font-size:15px;font-weight:800;
+}
+.crossnest-standalone :is(.cng,.cn12,.cn21,.mm3) .cn-step1 .cn-step1-tag {
+  display:inline-block;padding:8px 11px;color:#64809a;background:#f4f7fb;
+  border:1px solid #e1eaf4;border-radius:8px;font-size:12px;font-weight:500;
+}
+.crossnest-standalone :is(.cng,.cn12,.cn21,.mm3) .cn-step1 .cn-step1-choices {
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:12px!important;min-width:0;margin:0 0 17px!important;
+}
+.crossnest-standalone :is(.cng,.cn12,.cn21,.mm3) .cn-step1.cn-step1-3r .cn-step1-choices {
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
+}
+.crossnest-standalone :is(.cng,.cn12,.cn21,.mm3) .cn-step1 .cn-step1-choices .cn-step1-choice {
+  display:flex!important;flex-direction:column!important;align-items:stretch;
+  gap:7px!important;position:relative!important;box-sizing:border-box!important;
+  padding:15px 15px 14px!important;margin:0!important;min-height:126px!important;
+  width:auto!important;min-width:0!important;max-width:none!important;
+  background:#fff!important;border:1px solid #dbe5f1!important;
+  border-radius:11px!important;box-shadow:none!important;
+  color:#2b4965!important;cursor:pointer;
+}
+.crossnest-standalone :is(.cng,.cn12,.cn21,.mm3) .cn-step1 .cn-step1-choice:has(input:checked) {
+  background:#eaf3ff!important;border-color:#76a7ef!important;
+  box-shadow:inset 0 0 0 1px #a7c9f7!important;
+}
+.crossnest-standalone :is(.cng,.cn12,.cn21,.mm3) .cn-step1 .cn-step1-choice input[type=radio] {
+  display:block!important;position:absolute!important;top:13px!important;right:13px!important;
+  left:auto!important;bottom:auto!important;width:16px!important;height:16px!important;
+  margin:0!important;padding:0!important;float:none!important;
+  accent-color:#276dc3;cursor:pointer;z-index:2;
+}
+.crossnest-standalone :is(.cng,.cn12,.cn21,.mm3) .cn-step1 .cn-step1-choice strong {
+  display:block;font-size:13px!important;font-weight:750!important;line-height:1.4!important;
+  color:#244567!important;padding:0 20px 0 0!important;margin:0!important;
+}
+.crossnest-standalone :is(.cng,.cn12,.cn21,.mm3) .cn-step1 .cn-step1-choice .cn-step1-code {
+  display:block;font:750 13px/1.4 ui-monospace,Consolas,monospace!important;
+  color:#2868ab!important;padding:0!important;margin:0!important;
+}
+.crossnest-standalone :is(.cng,.cn12,.cn21,.mm3) .cn-step1 .cn-step1-choice small {
+  display:block;font-size:12px!important;line-height:1.45!important;font-weight:400!important;
+  color:#63809c!important;margin:0!important;padding:0!important;
+}
+.crossnest-standalone :is(.cng,.cn12,.cn21,.mm3) .cn-step1 .cn-step1-names {
+  display:grid!important;grid-template-columns:repeat(var(--cn-step1-columns),minmax(0,1fr))!important;
+  column-gap:14px!important;row-gap:12px!important;margin:0!important;min-width:0!important;
+}
+.crossnest-standalone :is(.cng,.cn12,.cn21,.mm3) .cn-step1-1r {--cn-step1-columns:1}
+.crossnest-standalone :is(.cng,.cn12,.cn21,.mm3) .cn-step1-2r {--cn-step1-columns:2}
+.crossnest-standalone :is(.cng,.cn12,.cn21,.mm3) .cn-step1-3r {--cn-step1-columns:3}
+.crossnest-standalone :is(.cng,.cn12,.cn21,.mm3) .cn-step1 .cn-step1-name-field {
+  min-width:0!important;width:auto!important;max-width:none!important;display:block!important;
+}
+.crossnest-standalone :is(.cng,.cn12,.cn21,.mm3) .cn-step1 .cn-step1-name-field label {
+  display:block!important;font-size:12px!important;font-weight:750!important;
+  line-height:1.4!important;color:#4b6987!important;margin:0 0 7px!important;padding:0!important;
+}
+.crossnest-standalone :is(.cng,.cn12,.cn21,.mm3) .cn-step1 .nameitem {
+  display:grid!important;grid-template-columns:34px minmax(0,1fr)!important;
+  align-items:center!important;gap:9px!important;width:100%!important;min-width:0!important;
+}
+.crossnest-standalone :is(.cng,.cn12,.cn21,.mm3) .cn-step1 .factorletter {
+  display:grid!important;place-items:center!important;box-sizing:border-box!important;
+  width:34px!important;height:40px!important;min-width:34px!important;
+  margin:0!important;padding:0!important;flex:none!important;
+  border-radius:9px!important;background:#e8f0fb!important;color:#2b6ab0!important;
+  font-size:13px!important;font-weight:800!important;line-height:1!important;
+}
+.crossnest-standalone :is(.cng,.cn12,.cn21,.mm3) .cn-step1 .nameitem input[type=text] {
+  display:block!important;box-sizing:border-box!important;position:static!important;
+  width:100%!important;max-width:none!important;min-width:0!important;
+  height:43px!important;margin:0!important;padding:9px 12px!important;
+  color:#294866!important;border:1px solid #d0deec!important;border-radius:9px!important;
+  background:#fff!important;font-size:14px!important;line-height:1.4!important;
+}
+.crossnest-standalone :is(.cng,.cn12,.cn21,.mm3) .cn-step1 .cn-step1-hint {
+  display:block!important;box-sizing:border-box!important;width:100%!important;
+  min-width:0!important;margin:15px 0 0!important;padding:11px 13px!important;
+  border:1px solid #e3ecf6!important;border-radius:9px!important;
+  background:#f4f8fd!important;font-size:12px!important;line-height:1.6!important;
+  font-weight:400!important;color:#5c7896!important;
+}
+.crossnest-standalone :is(.cng,.cn12,.cn21,.mm3) .cn-step1 .cn-step1-hidden-structure {display:none!important;}
+@media(max-width:1050px){
+ .crossnest-standalone :is(.cng,.cn12,.cn21,.mm3) .cn-step1.cn-step1-3r .cn-step1-choices {grid-template-columns:repeat(3,minmax(0,1fr))!important;}
+}
+@media(max-width:720px){
+ .crossnest-standalone :is(.cng,.cn12,.cn21,.mm3) .cn-step1 .cn-step1-names {grid-template-columns:1fr!important;}
+ .crossnest-standalone :is(.cng,.cn12,.cn21,.mm3) .cn-step1 .cn-step1-choices,
+ .crossnest-standalone :is(.cng,.cn12,.cn21,.mm3) .cn-step1.cn-step1-3r .cn-step1-choices {grid-template-columns:1fr!important;}
+ .crossnest-standalone :is(.cng,.cn12,.cn21,.mm3) .cn-step1 .cn-step1-choices .cn-step1-choice {min-height:105px!important;}
+}
+
+.crossnest-standalone :is(.cng,.cn12,.cn21,.mm3) .cn-step1 .cn-step1-legacy-message {display:none!important;}

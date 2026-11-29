@@ -1,0 +1,15 @@
+/* Shared workload card — all nine calculators */
+.cn-obs-panel{margin:14px 0 15px;padding:15px 16px;background:#f5f9ff;border:1px solid #dce7f5;border-radius:13px;color:#243d58;line-height:1.4}
+.cn-obs-heading{font-size:15px;font-weight:750;color:#1c3b5b;margin:0 0 10px}
+.cn-obs-total{display:flex;align-items:baseline;gap:12px;margin-bottom:12px;padding:3px 0 11px;border-bottom:1px solid #dbe5f2}
+.cn-obs-total strong{font-size:28px;line-height:1.05;font-variant-numeric:tabular-nums;color:#1557a6;letter-spacing:-.5px}
+.cn-obs-total span{font-weight:700;font-size:13px}
+.cn-obs-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:9px}
+.cn-obs-item{background:#fff;border:1px solid #e3eaf4;border-radius:10px;padding:10px;display:flex;align-items:center;gap:9px;min-width:0}
+.cn-obs-letter{display:flex;flex:0 0 28px;align-items:center;justify-content:center;height:28px;background:#e8f1ff;color:#1d60ab;border-radius:7px;font-size:12px;font-weight:750}
+.cn-obs-label{flex:1 1 auto;min-width:0}.cn-obs-label strong{display:block;overflow-wrap:anywhere;font-size:12px}.cn-obs-label small,.cn-obs-value small{display:block;color:#677f9b;font-size:10px;line-height:1.25;margin-top:3px}
+.cn-obs-value{flex:0 0 auto;text-align:right}.cn-obs-value strong{display:block;color:#1657a2;font-size:21px;font-variant-numeric:tabular-nums}.cn-obs-note{color:#637c98;font-size:11px;line-height:1.5;margin:10px 0 0}.cn-obs-error{color:#a93c35;margin:6px 0;font-size:12px}
+@media(max-width:660px){.cn-obs-items{grid-template-columns:1fr}.cn-obs-panel{padding:12px}}
+
+/* 27 Nov 2026: show the actually retained rotated treatment workload */
+.cn-obs-breakdown{font-size:12px;line-height:1.55;color:#496986;margin:-3px 0 12px}

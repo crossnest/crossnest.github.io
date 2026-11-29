@@ -1,0 +1,14 @@
+/* CrossNest v0.1 · Shared Step 3 for 1R/2R/3R · 29 November 2026. */
+:is(.cng,.cn12,.cn21,.mm3) .cn-step3 { min-width:0; padding:22px 23px; }
+:is(.cng,.cn12,.cn21,.mm3) .cn-step3 .cn-step3-heading { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom:12px; }
+:is(.cng,.cn12,.cn21,.mm3) .cn-step3 .cn-step3-heading h2 { display:flex; align-items:center; gap:10px; font-size:19px; line-height:1.35; font-weight:750; color:#17324f; margin:0; }
+:is(.cng,.cn12,.cn21,.mm3) .cn-step3 .cn-step3-number { flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; width:31px; height:31px; border-radius:9px; background:#e8f1fe; color:#276fc3; font-size:15px; font-weight:800; }
+:is(.cng,.cn12,.cn21,.mm3) .cn-step3 .cn-step3-tag { font-size:12px; font-weight:600; color:#647e9c; padding:7px 10px; background:#f2f6fb; border:1px solid #e1eaf5; border-radius:8px; }
+:is(.cng,.cn12,.cn21,.mm3) .cn-step3 .cn-step3-help { color:#687f9a; font-size:13px; line-height:1.6; margin:0 0 15px; }
+:is(.cng,.cn12,.cn21,.mm3) .cn-step3 .cn-allocation-heading { display:none; }
+:is(.cng,.cn12,.cn21,.mm3) .cn-step3 .cn-allocation-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+:is(.cng,.cn12,.cn21,.mm3) .cn-step3 .cn-alloc-choice { min-width:0; margin:0; display:flex; align-items:flex-start; gap:10px; border-radius:12px; min-height:98px; }
+:is(.cng,.cn12,.cn21,.mm3) .cn-step3 .cn-alloc-choice input { flex:0 0 auto; }
+:is(.cng,.cn12,.cn21,.mm3) .cn-step3 .cn-allocation-extra { margin-top:12px; }
+:is(.cng,.cn12,.cn21,.mm3) .cn-step3 .cn-allocation-note { font-size:12px; line-height:1.5; }
+@media(max-width:660px){ :is(.cng,.cn12,.cn21,.mm3) .cn-step3 { padding:16px 14px; } :is(.cng,.cn12,.cn21,.mm3) .cn-step3 .cn-allocation-grid { grid-template-columns:1fr; } }

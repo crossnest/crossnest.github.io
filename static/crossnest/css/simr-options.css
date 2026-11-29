@@ -1,0 +1,12 @@
+.cn-sim-options { background:#f8fbff; border:1px solid #cfdfec; border-radius:12px; padding:16px; margin:16px 0; color:#173047; font-size:14px; }
+.cn-sim-options h2,.cn-sim-options h3 { margin:0 0 8px; font-size:19px; color:#1a3857; }
+.cn-sim-options p { margin:6px 0 14px; color:#61758d; line-height:1.55; }
+.cn-sim-option {display:block; margin:9px 0; color:#244363; cursor:pointer;}
+.cn-sim-option input {margin-right:8px; width:16px; height:16px; vertical-align:middle;}
+.cn-sim-option-grid {margin:10px 0; padding:10px 15px; border-top:1px solid #dee8f2;}
+.cn-sim-fieldset {border:1px solid #dce7f2; border-radius:8px; padding:8px 14px; margin:9px 0; min-width:0;}
+.cn-sim-fieldset legend {padding:0 6px; color:#14559c; font-weight:650;}
+.cn-sim-note {font-size:12px;}
+.cn-sim-seven {max-width:100%;}
+.cn-seven-number {display:inline-grid; place-items:center; width:26px; height:26px; border-radius:7px; margin-right:8px; background:#e7effa; color:#175dab;}
+.cn-sim-option select {margin:5px; padding:6px; border:1px solid #bbcee0; border-radius:6px;}

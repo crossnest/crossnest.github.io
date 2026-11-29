@@ -1,0 +1,59 @@
+/* CrossNest v0.1 — single visible Step 7 design across all nine calculators.
+   Loaded last to override legacy .mcSection, .mm3 and .cng layouts. */
+.cn-step7{display:block!important;box-sizing:border-box;width:100%;min-width:0;height:auto!important;min-height:0!important;max-height:none!important;padding:22px 24px!important;margin:18px 0!important;border:1px solid #dbe6f3!important;border-radius:17px!important;background:#fff!important;color:#1e3854!important;overflow:visible!important}
+.cn-step7 *{box-sizing:border-box}
+.cn-step7-head,.cn-step7-code-heading,.cn-step7-sample-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.cn-step7-head{margin:0 0 10px!important}
+.cn-step7-head h2{font-size:21px!important;font-weight:700!important;color:#1b3652!important;letter-spacing:0!important;margin:0!important;display:flex;align-items:center;gap:10px}
+.cn-step7-number{display:inline-flex;align-items:center;justify-content:center;border-radius:9px;background:#e8f1ff;color:#2268bd;font-size:16px;width:30px;height:30px;font-weight:800}
+.cn-step7-chip{font-size:12px;font-weight:500;color:#91632a;background:#fff5e8;border:1px solid #f7e0bd;padding:8px 10px;border-radius:8px}
+.cn-step7 .cn-mc-intro{margin:8px 0 18px!important;line-height:1.55;color:#627e9b;font-size:13px}
+.cn-step7-columns{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:start!important;gap:20px!important;margin:0!important;min-height:0!important;max-height:none!important}
+.cn-step7-settings,.cn-step7-code{min-width:0!important;width:100%!important;max-width:none!important;margin:0!important;padding:16px!important;border-radius:13px!important;border:1px solid #dce6f2!important;background:#fff!important;height:auto!important;max-height:none!important;position:static!important;box-shadow:none!important}
+.cn-step7-settings h3,.cn-step7-code h3{font-size:17px!important;margin:0 0 13px!important;font-weight:700!important;color:#203b57!important;line-height:1.35}
+.cn-step7 .cn-step7-design-code{background:#eef5fe;border:1px solid #d9e6f7;padding:12px 14px;color:#2864a5;font-weight:700;border-radius:9px;min-height:40px;margin-bottom:14px;white-space:normal}
+.cn-step7-options,.cn-step7-count-grid,.cn-step7-generic-counts{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;margin-bottom:14px!important}
+.cn-step7-generic-counts{display:contents!important}
+.cn-step7-options>div,.cn-step7-count-grid>div,.cn-step7-generic-counts>div{min-width:0}
+.cn-step7 label{font-size:12px!important;font-weight:700!important;color:#416181!important;display:block!important;margin:0 0 6px!important;line-height:1.3!important}
+.cn-step7 input[type=number],.cn-step7 input[type=text],.cn-step7 select{width:100%!important;max-width:none!important;min-width:0!important;min-height:40px!important;border:1px solid #ccdaed!important;border-radius:8px!important;padding:7px 10px!important;background:white!important;color:#203b57!important;font-size:14px!important;box-shadow:none!important}
+.cn-step7 #cnMCAlpha{background:#fff!important;color:#203b57!important;cursor:text}
+.cn-step7 .cn-step7-sample-heading{margin:12px 0 14px!important}
+.cn-step7 .cn-step7-sample-heading h3{margin:0!important}
+.cn-step7 .cn-step7-reset,.cn-step7 .cn-step7-copy{padding:9px 12px!important;background:#e9f3ff!important;color:#1c62af!important;border:1px solid #d1e2f7!important;border-radius:8px!important;font-size:13px!important;font-weight:700!important;cursor:pointer!important}
+.cn-step7 .cn-step7-code-heading{margin-bottom:11px!important}
+.cn-step7 .cn-step7-code-heading h3{margin:0!important}
+.cn-step7 .cn-step7-code textarea,.cn-step7 textarea.mcCodeEditor,.cn-step7 #mcCode,.cn-step7 #mcRPreview{width:100%!important;display:block!important;min-width:0!important;height:520px!important;min-height:520px!important;max-height:none!important;overflow:auto!important;resize:vertical!important;border:1px solid #d3dfec!important;border-radius:10px!important;background:#fbfdff!important;font-family:"Courier New",Courier,monospace!important;font-size:12px!important;line-height:1.6!important;color:#284560!important;padding:16px!important;white-space:pre!important}
+.cn-step7 .cn-step7-controls,.cn-step7 .cn-step7-controls[hidden],.cn-step7 .cn-step7-engine-hidden{display:none!important}
+.cn-step7 .cn-step7-block[hidden],.cn-step7 .cn-step7-block.cn-step7-inactive{display:none!important}
+.cn-step7 .cn-script-mode{margin-top:12px!important;margin-bottom:12px!important}
+.cn-step7 .cn-script-mode-note,.cn-step7 .cn-parallel-note,.cn-step7 .cn-script-bundle-note,.cn-step7 .cn-script-downloads{display:none!important}
+.cn-step7 .cn-parallel-controls,.cn-step7 .cn-sim-options{max-width:100%!important;width:100%!important}
+.cn-step7 .cn-parallel-controls{margin:12px 0!important}
+.cn-step7 .cn-parallel-check{display:flex!important;align-items:center;gap:8px}
+.cn-step7 .cn-parallel-check input{width:auto!important}
+.cn-step7 #mcCopyStatus,.cn-step7 #mcStatus{font-size:12px;color:#386f59;display:inline-block;margin-top:6px}
+@media(max-width:850px){.cn-step7-columns{grid-template-columns:minmax(0,1fr)!important}}
+@media(max-width:520px){.cn-step7{padding:15px!important}.cn-step7-settings,.cn-step7-code{padding:12px!important}.cn-step7-options,.cn-step7-count-grid{grid-template-columns:minmax(0,1fr)!important}.cn-step7-head h2{font-size:18px!important}}
+/* The syntax-highlight layer must remain visible beneath its transparent source textarea. */
+.cn-step7 .cn-r-code-wrap{background:#fbfdff!important;border:1px solid #d3dfec!important;border-radius:10px!important}
+.cn-step7 .cn-r-code-wrap textarea.cn-r-code-source{background:transparent!important;color:transparent!important;-webkit-text-fill-color:transparent!important;border:0!important;border-radius:0!important}
+.cn-step7 .cn-r-code-wrap .cn-r-code-highlight{color:#203b57!important;background:transparent!important;z-index:0!important}
+.cn-step7 .cn-r-code-wrap .cn-r-line-numbers{z-index:0!important}
+.cn-step7 #mcCode.cn-r-code-source,.cn-step7 #mcRPreview.cn-r-code-source{background:transparent!important;color:transparent!important;-webkit-text-fill-color:transparent!important}
+
+/* R code, token spans and line numbers use the same Courier metric in all nine designs. */
+.cn-step7 .cn-r-code-wrap,
+.cn-step7 .cn-r-code-wrap textarea,
+.cn-step7 .cn-r-code-wrap .cn-r-code-highlight,
+.cn-step7 .cn-r-code-wrap .cn-r-line-numbers,
+.cn-step7 .cn-r-code-wrap .cn-r-code-highlight span{
+  font-family:"Courier New",Courier,monospace!important;
+  font-size:12px!important;
+  letter-spacing:0!important;
+  font-variant-ligatures:none!important;
+}
+.cn-step7 .cn-r-code-wrap .cn-r-line-numbers{width:3.4em!important;padding-left:0.25rem!important;padding-right:0.25rem!important}
+.cn-step7 .cn-parallel-check{margin-bottom:20px!important}
+.cn-step7 .cn-parallel-row{margin-top:12px!important}
+.cn-step7 #cnStep7RepeatSuffix[hidden]{display:none!important}

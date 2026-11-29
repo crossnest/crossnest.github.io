@@ -1,0 +1,68 @@
+/* CrossNest Power landing page: self-contained, scoped */
+.cnpl{--ink:#172c43;--muted:#62768c;--light:#8b9caf;--line:#dce6f0;--blue:#2469c3;--pale:#eff6ff;--bg:#f5f8fc;--card:#fff;--teal:#187b72;--warning:#a26a29;max-width:1450px;margin:0 auto;padding:24px clamp(14px,3vw,40px) 60px;font:15px/1.55 system-ui,-apple-system,'Segoe UI',Arial,sans-serif;color:var(--ink)}
+.cnpl *, .cnpl *::before,.cnpl *::after{box-sizing:border-box}.cnpl [hidden]{display:none!important}.cnpl h1,.cnpl h2,.cnpl h3,.cnpl p{margin:0}.cnpl h1{font-size:clamp(34px,4.4vw,58px);line-height:1.07;letter-spacing:-2px}.cnpl h2{font-size:22px;line-height:1.25;letter-spacing:-.55px}.cnpl h3{font-size:15px}.cnpl button,.cnpl a{font:inherit}.cnpl button{cursor:pointer}.cnpl a{color:var(--blue)}.cnpl a:focus-visible,.cnpl button:focus-visible{outline:3px solid #8abaf2;outline-offset:3px}.cnpl .subtle{color:var(--muted)}.cnpl .small{font-size:13px}.cnpl .tiny{font-size:11.5px}.cnpl .caps{font-size:11px;letter-spacing:1.5px;font-weight:800;color:#47729d;text-transform:uppercase}.cnpl .pill{border-radius:100px;padding:5px 10px;background:#f0f5fb;border:1px solid #d8e4f1;font-size:11px;font-weight:750;color:#526b83;white-space:nowrap}
+.cnpl .topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}.cnpl .logo{display:inline-flex;align-items:center;gap:9px;font-size:17px;font-weight:800;letter-spacing:-.6px;color:var(--ink)}.cnpl .symbol{display:grid;grid-template-columns:repeat(2,9px);gap:3px;transform:rotate(-10deg);padding-right:3px}.cnpl .symbol span{display:block;width:9px;height:9px;border-radius:3px;background:#256fc9}.cnpl .symbol span:nth-child(2){background:#83b8e8}.cnpl .symbol span:nth-child(3){background:#2da59b}.cnpl .symbol span:nth-child(4){background:#b1dfd6}
+.cnpl .hero{border:1px solid var(--line);border-radius:22px;background:linear-gradient(130deg,#fff 0%,#fff 45%,#f2f7ff 100%);padding:clamp(22px,3vw,42px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(320px,.8fr);gap:clamp(20px,3vw,52px);align-items:start;box-shadow:0 4px 24px #1a528009}.cnpl .intro{padding:8px 0}.cnpl .intro h1{margin:17px 0}.cnpl .intro h1 em{color:#246dba;font-style:normal}.cnpl .introLead{font-size:17px;color:#4c657e;max-width:620px}.cnpl .heroTags{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.cnpl .heroTags span{background:white;border:1px solid #dce7f3;border-radius:8px;font-size:12px;color:#4c6882;padding:7px 10px}.cnpl .explainer{border-left:3px solid #76a5d2;padding-left:13px;font-size:13px;line-height:1.65;color:#5d748b;max-width:610px}
+.cnpl .setup{border:1px solid #d7e5f4;border-radius:16px;background:#fff;padding:21px 22px;box-shadow:0 6px 26px #1c52800c}.cnpl .setupHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:18px}.cnpl .setupHead h2{font-size:19px}.cnpl .factorLine+.cnpl .factorLine{border-top:1px solid #edf2f8;padding-top:16px;margin-top:17px}.cnpl .factorLine .lineLabel{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;font-weight:750;font-size:14px;margin-bottom:10px}.cnpl .lineLabel small{font-weight:400;font-size:11px;color:#8596a8;max-width:165px;text-align:right}.cnpl .choiceGroup{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.cnpl .numChoice{height:58px;background:#f7f9fc;color:#526c86;border:1px solid #dce5ef;border-radius:11px;font-size:21px;font-weight:800;transition:background .15s,border-color .15s}.cnpl .numChoice[aria-pressed=true]{background:#eaf3ff;color:#145aaf;border-color:#4484d5;box-shadow:inset 0 0 0 1px #5c95db}.cnpl .numChoice span{display:block;font-size:10px;font-weight:700;letter-spacing:.2px;line-height:1.1;margin-top:-2px}.cnpl .selectionSummary{display:flex;gap:11px;align-items:center;justify-content:space-between;border-top:1px solid #e9eff6;padding-top:17px;margin-top:17px}.cnpl .selectionSummary strong{display:block;font-size:19px;line-height:1.3}.cnpl .selectionSummary small{display:block;color:#6b8196;font-size:11.5px}.cnpl .statusLine{border-radius:9px;padding:9px 11px;background:#f6f9fd;font-size:12px;color:#61778d;min-height:40px;margin-top:14px}.cnpl .statusLine.ready{background:#eef8f5;color:#286d5e}.cnpl .primary{appearance:none;background:#2469bf;border:1px solid #2469bf;border-radius:10px;color:#fff!important;text-decoration:none;font-weight:800;font-size:14px;padding:11px 14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:43px}.cnpl .primary:hover{background:#1855a0}.cnpl .primary:disabled{background:#e9edf3;border-color:#e1e6ed;color:#8594a5!important;cursor:not-allowed}.cnpl .goRow{display:flex;align-items:center;gap:9px;margin-top:13px;flex-wrap:wrap}.cnpl .ghost{border:1px solid #dce7f2;background:#fff;border-radius:9px;color:#376895;padding:10px 12px;font-weight:750;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}.cnpl .ghost:hover{background:#f4f8fe}.cnpl .currentRoute{font-size:11.5px;color:#7e90a2}
+.cnpl .development{display:grid;grid-template-columns:auto 1fr;gap:13px;border:1px solid #eadbc7;background:#fffdf9;padding:16px 18px;margin-top:18px;border-radius:12px}.cnpl .warningIcon{font-size:19px;color:#a56d2f}.cnpl .development strong{font-size:14px}.cnpl .development p{color:#786953;font-size:12.5px;margin-top:3px}.cnpl .development a{color:#7c572a}
+.cnpl .section{margin-top:33px}.cnpl .sectionHeader{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:15px}.cnpl .sectionHeader p{max-width:690px;color:#687d91;font-size:13px}
+.cnpl .aboutGrid{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:14px}
+.cnpl .aboutCard{background:#fff;border:1px solid #dde8f2;border-radius:14px;padding:21px 23px;min-width:0}
+.cnpl .aboutCard h2{margin:7px 0 12px;font-size:20px}
+.cnpl .aboutCard p{font-size:13.5px;line-height:1.75;color:#536e86}
+.cnpl .aboutCard p+p{margin-top:10px}
+.cnpl .assumptionLead{font-size:13.5px;font-weight:800;color:#315d89!important;margin-bottom:9px!important}
+.cnpl .credit{font-size:12px;color:#72849a;line-height:1.6}
+.cnpl .credit strong{color:#4b6a85}
+.cnpl .disclosure{font-size:12px;color:#788a9d;line-height:1.65;margin-top:10px}
+@media(max-width:850px){.cnpl .aboutGrid{grid-template-columns:1fr}}
+.cnpl .methodGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.cnpl .methodCard{border:1px solid #e0e9f1;border-radius:13px;background:#fff;padding:19px 20px}.cnpl .methodNumber{display:grid;place-items:center;width:31px;height:31px;border-radius:9px;color:#2b6aab;background:#eaf3ff;font-weight:900;margin-bottom:12px}.cnpl .methodCard h3{margin-bottom:5px;font-size:14px}.cnpl .methodCard p{font-size:12.5px;color:#667b90;line-height:1.6}
+.cnpl .references{border:1px solid #e0e8f1;background:#fff;border-radius:14px;padding:22px 24px}.cnpl .referenceGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:17px}.cnpl .referenceItem{padding-left:12px;border-left:2px solid #d7e7f8}.cnpl .referenceItem strong{font-size:12px;display:block}.cnpl .referenceItem p{margin:6px 0;color:#6b7d90;font-size:12px}.cnpl .referenceItem a{font-size:12px;line-height:1.5;text-underline-offset:3px}.cnpl .footer{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-top:26px;border-top:1px solid #e0e8f0;padding-top:16px;font-size:12px;color:#8a98a7}
+@media(max-width:980px){.cnpl .hero{grid-template-columns:1fr}
+.cnpl .aboutGrid{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:14px}
+.cnpl .aboutCard{background:#fff;border:1px solid #dde8f2;border-radius:14px;padding:21px 23px;min-width:0}
+.cnpl .aboutCard h2{margin:7px 0 12px;font-size:20px}
+.cnpl .aboutCard p{font-size:13.5px;line-height:1.75;color:#536e86}
+.cnpl .aboutCard p+p{margin-top:10px}
+.cnpl .assumptionLead{font-size:13.5px;font-weight:800;color:#315d89!important;margin-bottom:9px!important}
+.cnpl .credit{font-size:12px;color:#72849a;line-height:1.6}
+.cnpl .credit strong{color:#4b6a85}
+.cnpl .disclosure{font-size:12px;color:#788a9d;line-height:1.65;margin-top:10px}
+@media(max-width:850px){.cnpl .aboutGrid{grid-template-columns:1fr}}
+.cnpl .methodGrid{grid-template-columns:1fr 1fr}.cnpl .referenceGrid{grid-template-columns:1fr 1fr}}
+@media(max-width:650px){.cnpl{padding:12px 10px 35px}.cnpl .hero{padding:19px 16px}.cnpl h1{font-size:36px;letter-spacing:-1.5px}.cnpl .introLead{font-size:15px}.cnpl .setup{padding:17px 15px}.cnpl .methodGrid,.cnpl .referenceGrid{grid-template-columns:1fr}.cnpl .references{padding:19px}.cnpl .development{padding:14px}.cnpl .goRow .primary{width:100%}}
+@media(prefers-reduced-motion:reduce){.cnpl *{transition:none!important}}
+
+/* Shared CrossNest footer — same copy and appearance across all pages. */
+.cnpl .cnFooter{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;flex-wrap:wrap;margin-top:27px;border-top:1px solid #e0e8f0;padding:18px 3px 5px;font:12px/1.65 system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:#8497a9}
+.cnpl .cnFooter strong{color:#345a7e}
+.cnpl .cnFooter .credit{flex:2;min-width:270px;max-width:670px}
+.cnpl .cnFooter .footerStatus{flex:1;min-width:225px;text-align:right}
+@media(max-width:650px){.cnpl .cnFooter .footerStatus{text-align:left}}
+
+/* CrossNest v0.1 release history and version labels. */
+.cnpl .cnReleaseHistory { margin-top: 27px; }
+.cnpl .cnReleaseHistory details { background: #fafcff; border: 1px solid #dae5f1; border-radius: 11px; overflow: hidden; }
+.cnpl .cnReleaseHistory summary { cursor: pointer; padding: 12px 15px; font-size: 13px; font-weight: 750; color: #476787; }
+.cnpl .cnReleaseHistory summary:focus-visible { outline: 3px solid #8abaf2; outline-offset: -3px; }
+.cnpl .cnReleaseHistoryCurrent { float: right; color: #7b8ea3; font-size: 12px; font-weight: 500; margin-left: 12px; }
+.cnpl .cnReleaseHistoryBody { border-top: 1px solid #e7eef5; padding: 13px 16px; font-size: 13px; color: #596e82; }
+.cnpl .cnReleaseHistoryBody time { margin-left: 6px; }
+.cnpl .cnReleaseLine { margin-bottom: 5px; color: #516f8b; }
+@media(max-width: 650px) { .cnpl .cnReleaseHistoryCurrent { float: none; display: block; margin: 2px 0 0; } }
+
+/* Five-stage design-first workflow; two smaller final cards on desktop. */
+.cnpl .methodGrid{grid-template-columns:repeat(6,minmax(0,1fr))}
+.cnpl .methodGrid .methodCard{grid-column:span 2}
+.cnpl .methodGrid .methodCard:nth-child(4){grid-column:2/span 2}
+.cnpl .methodGrid .methodCard:nth-child(5){grid-column:4/span 2}
+@media(max-width:900px){.cnpl .methodGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.cnpl .methodGrid .methodCard,.cnpl .methodGrid .methodCard:nth-child(4),.cnpl .methodGrid .methodCard:nth-child(5){grid-column:auto}}
+@media(max-width:580px){.cnpl .methodGrid{grid-template-columns:1fr}}
+
+/* More breathing room between factor-count selectors. */
+.cnpl .setup .factorLine + .factorLine{border-top:1px solid #e6edf6;padding-top:25px;margin-top:25px;}
+/* Six stages form a balanced 3 × 2 arrangement, rather than orphaned centered cards. */
+@media(min-width:901px){
+ .cnpl .methodGrid{grid-template-columns:repeat(3,minmax(0,1fr));}
+ .cnpl .methodGrid .methodCard,.cnpl .methodGrid .methodCard:nth-child(4),.cnpl .methodGrid .methodCard:nth-child(5){grid-column:auto;}
+}

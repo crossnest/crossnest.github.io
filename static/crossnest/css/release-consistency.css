@@ -1,0 +1,88 @@
+/* CrossNest v0.1 · 27 November 2026 — seven-step UX across separate calculators. */
+:is(.cng,.cn12,.cn21) .cn-design-layout {
+  display:grid;
+  grid-template-columns:minmax(0,1.03fr) minmax(0,.97fr);
+  gap:14px;
+  align-items:stretch;
+  margin-top:14px;
+}
+:is(.cng,.cn12,.cn21) .cn-design-layout > .cn-design-left {
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:14px;
+  min-width:0;
+}
+:is(.cng,.cn12,.cn21) .cn-design-layout > .cn-design-right {
+  position:relative;
+  top:auto;
+  align-self:stretch;
+  min-width:0;
+}
+:is(.cng,.cn12,.cn21) .cn-design-layout > .cn-design-right > .panel {
+  position:sticky;
+  top:12px;
+  width:100%;
+}
+:is(.cng,.cn12,.cn21) .cn-operation-panel .cn-allocation-heading {display:none}
+:is(.cng,.cn12,.cn21) .cn-operation-panel .cn-allocation {margin-top:10px}
+:is(.cng,.cn12,.cn21) .cn-operation-panel .cn-allocation-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+:is(.cng,.cn12,.cn21) .cn-operation-panel .cn-alloc-choice {min-width:0}
+:is(.cng,.cn12,.cn21) .cn-operation-panel .cn-alloc-choice input {width:16px!important;min-width:16px!important;flex:0 0 16px!important}
+:is(.cng,.cn12,.cn21) .cn-operation-panel .cn-allocation-note {font-size:12px;line-height:1.55}
+/* Section 7's right-hand code viewer follows within the simulation section only. */
+.cng #monteCarlo .mcGrid {align-items:stretch}
+.cng #monteCarlo .mcGrid > div:nth-child(2),
+.cn12 .mcSection .mcRight,
+.cn21 .mcSection .mcColumns > div:last-child {position:sticky;top:12px;align-self:start;min-width:0;}
+:is(.cng,.cn12,.cn21) #mcCode {height:min(63vh,540px);min-height:340px;max-height:64vh;resize:vertical;}
+:is(.cng,.cn12,.cn21) #cnModelComparison7 {margin-top:16px;}
+:is(.cng,.cn12,.cn21) #cnModelComparison7 h3 {font-size:16px;margin-bottom:8px;}
+:is(.cng,.cn12,.cn21) .cn-sim-options h3 {font-size:16px;}
+/* Same reduced/full comparison language and presentation as Section 6 in the 3×3 page. */
+.cn-df-compare {background:#f8fbff;border:1px solid #dce7f2;border-radius:11px;padding:12px;margin:12px 0;}
+.cn-df-compare summary {cursor:pointer;font-weight:750;color:#235e9b;font-size:12px;}
+.cn-df-compare .cn-df-cards {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:13px 0;}
+.cn-df-compare .cn-df-card {background:white;border:1px solid #dae6f2;border-radius:9px;padding:11px;min-width:0;}
+.cn-df-compare .cn-df-card.active {border-color:#4b93e8;background:#f0f7ff;}
+.cn-df-compare .cn-df-card strong {display:block;color:#245f9c;font-size:13px;}
+.cn-df-compare .cn-df-card b {display:block;font-size:18px;margin:3px 0;color:#143754;}
+.cn-df-compare .cn-df-card span {font-size:12px;color:#536f8a;}
+.cn-df-compare .cn-df-note {font-size:12px;line-height:1.55;color:#526d87;margin:10px 0;}
+.cn-df-compare .cn-df-table-scroll {overflow-x:auto;max-height:240px;overflow-y:auto;}
+.cn-df-compare table {width:100%;border-collapse:collapse;font-size:11px;text-align:right;}
+.cn-df-compare th,.cn-df-compare td {border-bottom:1px solid #e1e9f2;padding:7px 6px;white-space:nowrap;}
+.cn-df-compare th:first-child,.cn-df-compare td:first-child {text-align:left;}
+.cn-df-compare code {font-size:11px;white-space:normal;}
+@media (max-width:1000px) {
+ :is(.cng,.cn12,.cn21) .cn-design-layout {grid-template-columns:1fr;}
+ :is(.cng,.cn12,.cn21) .cn-design-layout > .cn-design-right > .panel,
+ .cng #monteCarlo .mcGrid > div:nth-child(2),
+ .cn12 .mcSection .mcRight,
+ .cn21 .mcSection .mcColumns > div:last-child {position:static;top:auto;}
+}
+@media (max-width:540px) {
+ :is(.cng,.cn12,.cn21) .cn-operation-panel .cn-allocation-grid {grid-template-columns:1fr;}
+ .cn-df-compare .cn-df-cards {grid-template-columns:1fr;}
+}
+/* Narrow screens: never let intrinsic field or code/table widths widen the whole page. */
+@media (max-width:650px) {
+  .cng .planGrid {grid-template-columns:repeat(2,minmax(0,1fr));}
+  .cng .mcGrid,
+  .cng .cn-design-layout {grid-template-columns:minmax(0,1fr);}
+  .cng .planGrid > *,
+  .cng .mcGrid > *,
+  .cng .codeBox,
+  .cng .resultsWrap,
+  .cng #cnSimOptions,
+  .cng #cnModelComparison7,
+  .cng .cn-df-compare,
+  .cng .top {min-width:0;max-width:100%;}
+}
+@media (max-width:650px) {
+  .cn12 .mcColumns {grid-template-columns:minmax(0,1fr);}
+  .cn12 .mcLeft,.cn12 .mcRight,.cn12 .mcGrid,.cn12 .mcField,.cn12 .sizeGrid,
+  .cn12 #cnSimOptions,.cn12 #cnModelComparison7,.cn12 .cn-r-code-wrap {min-width:0;max-width:100%;}
+  .cn12 .mcGrid {grid-template-columns:minmax(0,1fr);}
+  .cn12 .resultsScroll {max-width:100%;overflow-x:auto;}
+}
