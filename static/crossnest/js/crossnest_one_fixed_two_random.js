@@ -120,10 +120,10 @@ function updateFamily(){
 }
 function drawMeans(){
  const mn=state.means.minus,mx=state.means.plus;
- $('meanMinus').value=mn;$('meanPlus').value=mx;
+ if(document.activeElement!==$('meanMinus'))$('meanMinus').value=mn;if(document.activeElement!==$('meanPlus'))$('meanPlus').value=mx;
  const minusLabel=document.querySelector('label[for="meanMinus"]');if(minusLabel)minusLabel.textContent=state.fixedName+': '+state.levelNames.minus;
  const plusLabel=document.querySelector('label[for="meanPlus"]');if(plusLabel)plusLabel.textContent=state.fixedName+': '+state.levelNames.plus;
- $('grandMean').value=+((mn+mx)/2).toFixed(5);$('meanDiff').value=+(mx-mn).toFixed(5);
+ if(document.activeElement!==$('grandMean'))$('grandMean').value=+((mn+mx)/2).toFixed(5);if(document.activeElement!==$('meanDiff'))$('meanDiff').value=+(mx-mn).toFixed(5);
  $('deltaPreview').textContent=+(mx-mn).toFixed(4);
  const label=state.fixedName;
  $('contrastTitle').textContent=`${label} A+ − A−`;
@@ -134,8 +134,8 @@ function drawMeans(){
  for(const val of axis.ticks){const yy=y(val);svg+=`<line x1="55" y1="${yy}" x2="368" y2="${yy}" stroke="#e8eff6"/><text x="46" y="${yy+3}" text-anchor="end" fill="#768da3" font-size="10">${axis.format(val)}</text>`;}
  if(state.chart==='line')svg+=`<path d="M${x1},${y(mn)} L${x2},${y(mx)}" stroke="#2875cd" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="${x1}" cy="${y(mn)}" r="6" fill="#2875cd"/><circle cx="${x2}" cy="${y(mx)}" r="6" fill="#cf8140"/>`;
  else for(const [x,v,c] of [[x1,mn,'#2875cd'],[x2,mx,'#cf8140']])svg+=`<rect x="${x-24}" y="${Math.min(y(v),y(0))}" width="48" height="${Math.abs(y(0)-y(v))}" fill="${c}" rx="5"/>`;
- svg+=`<text x="${x1}" y="229" text-anchor="middle" fill="#56748f" font-size="12">A−</text><text x="${x2}" y="229" text-anchor="middle" fill="#56748f" font-size="12">A+</text><text x="198" y="21" text-anchor="middle" fill="#3a6689" font-size="12" font-weight="700">δ = ${+((mx-mn).toFixed(2))}</text></svg>`;
- $('meanGraph').innerHTML=svg; drawResults(); updateMcCode();
+ svg+=`<text x="${x1}" y="229" text-anchor="middle" fill="#56748f" font-size="12">${safe(state.levelNames.minus)}</text><text x="${x2}" y="229" text-anchor="middle" fill="#56748f" font-size="12">${safe(state.levelNames.plus)}</text><text x="198" y="21" text-anchor="middle" fill="#3a6689" font-size="12" font-weight="700">δ = ${+((mx-mn).toFixed(2))}</text></svg>`;
+ $('meanGraph').innerHTML=svg+`<div class="cn4-axis-title">${safe(state.fixedName)} (horizontal axis)</div>`; drawResults(); updateMcCode();
 }
 function slopeActive(src){
  if(isCB()&&state.family==='crossed'&&state.allocation==='CC'&&src.id==='PQ')return false;

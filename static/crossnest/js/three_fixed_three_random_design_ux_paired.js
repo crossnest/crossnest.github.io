@@ -492,6 +492,7 @@ function renderMeans(){
  for(const c of [-1,1]){
   const panel=document.createElement('div');panel.className='meanPanel';
   const title=document.createElement('h3');title.textContent=`${fixedNames.C} · ${fixedLevels.C[c===1?'plus':'minus']}`;panel.appendChild(title);
+  const axisKey=document.createElement('div');axisKey.className='cn4-axis-key';axisKey.textContent=`${fixedNames.A} (columns) · ${fixedNames.B} (rows)`;panel.appendChild(axisKey);
   const grid=document.createElement('div');grid.className='meanGrid';
   grid.innerHTML=`<span></span><span class="colhead">${esc(fixedLevels.A.minus)}</span><span class="colhead">${esc(fixedLevels.A.plus)}</span>`;
   for(const b of [-1,1]){
@@ -532,9 +533,9 @@ function drawCharts(){
       const xx=x(a)+(b===-1?-25:3);el('rect',{x:xx,y:Math.min(y(v),y(0)),width:21,height:Math.abs(y(0)-y(v)),fill:color,rx:2});
     }
   }
-  div.appendChild(svg);box.appendChild(div);
+  div.appendChild(svg);const axisName=document.createElement('div');axisName.className='cn4-axis-title';axisName.textContent=fixedNames.A+' (horizontal axis)';div.appendChild(axisName);box.appendChild(div);
  }
- const legend=$('cn33GraphLegend');if(legend)legend.innerHTML=`<span><i class="lineKey" style="background:#2771c7"></i>${esc(fixedLevels.B.minus)}</span><span><i class="lineKey" style="background:#cf8140"></i>${esc(fixedLevels.B.plus)}</span>`;
+ const legend=$('cn33GraphLegend');if(legend)legend.innerHTML=`<span><i class="lineKey" style="background:#2771c7"></i>${esc(fixedNames.B)}: ${esc(fixedLevels.B.minus)}</span><span><i class="lineKey" style="background:#cf8140"></i>${esc(fixedNames.B)}: ${esc(fixedLevels.B.plus)}</span>`;
 }
 function renderContrast(){const sel=$('planContrast'),prev=sel.value;sel.replaceChildren();const addGroup=(label,list)=>{const g=document.createElement('optgroup');g.label=label;for(const [value,text] of list){const o=document.createElement('option');o.value=value;o.textContent=text;g.appendChild(o);}sel.appendChild(g);};addGroup('Main effects',[['A','A main effect'],['B','B main effect'],['C','C main effect']]);addGroup('Factorial interactions',[['AB','A × B'],['AC','A × C'],['BC','B × C'],['ABC','A × B × C']]);const simple2=[];for(const [ab,conditioning] of [['AB','C'],['AC','B'],['BC','A']])for(const sign of ['−','+'])simple2.push([`${ab}|${conditioning}${sign}`,`${ab} at ${conditioning}${sign}`]);addGroup('Simple two-way interactions',simple2);const simple=[];for(const v of fixed){const others=fixed.filter(x=>x!==v);for(const s1 of ['−','+'])for(const s2 of ['−','+'])simple.push([`${v}|${others[0]}${s1},${others[1]}${s2}`,`${v} at ${others[0]}${s1}, ${others[1]}${s2}`]);}addGroup('Simple effects',simple);sel.value=prev||'ABC';if(!sel.value)sel.value='ABC';}
 

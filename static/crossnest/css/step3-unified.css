@@ -12,3 +12,10 @@
 :is(.cng,.cn12,.cn21,.mm3) .cn-step3 .cn-allocation-extra { margin-top:12px; }
 :is(.cng,.cn12,.cn21,.mm3) .cn-step3 .cn-allocation-note { font-size:12px; line-height:1.5; }
 @media(max-width:660px){ :is(.cng,.cn12,.cn21,.mm3) .cn-step3 { padding:16px 14px; } :is(.cng,.cn12,.cn21,.mm3) .cn-step3 .cn-allocation-grid { grid-template-columns:1fr; } }
+
+/* A single random factor has no independent allocation operation. */
+.cn1r-compat-controls[hidden] { display:none!important; }
+:is(.cng,.cn21) .cn-step3-na { padding-bottom:15px; }
+:is(.cng,.cn21) .cn-step3-na .cn-step3-heading { margin-bottom:7px; }
+:is(.cng,.cn21) .cn-step3-na .cn-step3-tag { background:#f2f6fb; color:#607991; }
+:is(.cng,.cn21) .cn-step3-na .cn-step3-help { margin:0; }

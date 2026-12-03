@@ -92,6 +92,7 @@ function drawSchematic(){
 }
 
 function updateMeanLabels(){
+ const key=$('cn4MeanAxes'); if(key)key.textContent=`${state.fixedNames.A} (columns) · ${state.fixedNames.B} (rows)`;
  const axes=root.querySelectorAll('.cn-step4-mean-table .cn-step4-axis-a');
  if(axes.length===2){axes[0].textContent=state.levelNames.A.minus;axes[1].textContent=state.levelNames.A.plus;}
  const rows=root.querySelectorAll('.cn-step4-mean-table .cn-step4-axis-b');
@@ -107,7 +108,7 @@ function updateMeanLabels(){
   const label=root.querySelector('label[for="mean'+k+'"]');if(label)label.textContent=(k==='AB'?'Interaction ':'Main effect ')+name+`, δ${k}`;
  }
 }
-function syncMeans(){updateMeanLabels();const coef=calcCoeffs();for(const k of ['mu','A','B','AB'])$('mean'+k).value=Number(coef[k].toFixed(6));for(const k of ['mm','mp','pm','pp'])$('cell'+k).value=Number(state.means[k].toFixed(6));drawChart();updateResults();updateMc();}
+function syncMeans(){updateMeanLabels();const coef=calcCoeffs();const put=(id,value)=>{const el=$(id);if(el!==document.activeElement)el.value=Number(value.toFixed(6));};for(const k of ['mu','A','B','AB'])put('mean'+k,coef[k]);for(const k of ['mm','mp','pm','pp'])put('cell'+k,state.means[k]);drawChart();updateResults();updateMc();}
 function drawChart(){
  const axis=window.CrossNestChartAxis.ticks(Object.values(state.means),state.chart),{lo,hi}=axis;
  const x=a=>a===-1?94:262,y=v=>224-(v-lo)/(hi-lo)*194;
@@ -118,8 +119,8 @@ function drawChart(){
   svg+=`<path d="M ${x(-1)} ${y(v1)} L ${x(1)} ${y(v2)}" stroke="${col}" stroke-width="3.2" fill="none" stroke-linecap="round"/>`;
   for(const [a,v] of [[-1,v1],[1,v2]])svg+=`<circle cx="${x(a)}" cy="${y(v)}" r="5" fill="${col}" stroke="white" stroke-width="1.3"/>`;
  }else for(const [a,v] of [[-1,v1],[1,v2]]){const xx=x(a)+(b<0?-25:1);svg+=`<rect x="${xx}" y="${Math.min(y(v),y(0))}" width="22" height="${Math.abs(y(v)-y(0))}" fill="${col}" rx="3"/>`;}}
- svg+='</svg>';$('interactionPlot').innerHTML=svg;
- $('legendB').innerHTML=`<span><i style="background:#2a75c6"></i>${esc(state.levelNames.B.minus)}</span><span><i style="background:#cf8342"></i>${esc(state.levelNames.B.plus)}</span>`;
+ svg+='</svg>';$('interactionPlot').innerHTML=svg+`<div class="cn4-axis-title">${esc(state.fixedNames.A)} (horizontal axis)</div>`;
+ $('legendB').innerHTML=`<span><i style="background:#2a75c6"></i>${esc(state.fixedNames.B)}: ${esc(state.levelNames.B.minus)}</span><span><i style="background:#cf8342"></i>${esc(state.fixedNames.B)}: ${esc(state.levelNames.B.plus)}</span>`;
 }
 function slopeActive(ef){return ef==='0'||ef.split('').every(ch=>state.alloc[ch]==='C');}
 function randomUI(){const target=$('varianceRows');target.innerHTML=''; for(let i=0;i<coefNames.length;i++){
@@ -277,7 +278,17 @@ function loadSummary(raw){const s=String(raw);if(s.length>100000)throw Error('Su
  if(z.levelNames!==undefined&&!['A','B'].every(f=>['minus','plus'].every(k=>typeof z.levelNames?.[f]?.[k]==='string'&&z.levelNames[f][k].length<=60)))throw Error('Invalid fixed-factor level names.');
  if(['cb','replicate-cb'].includes(z.operation)&&z.alloc.A!=='C'&&z.alloc.B!=='C')throw Error('Rotation requires at least two crossed random factors.');
  // All checks above finish before any mutation.
- Object.assign(state,z);window.CrossNestDfMode?.set(z.dfMode,false);state.levelNames=z.levelNames||{A:{minus:'A−',plus:'A+'},B:{minus:'B−',plus:'B+'}};state.mc={...state.mc,...z.mc};applyStateToUI();
+ Object.assign(state,z);window.CrossNestDfMode?.set(z.dfMode,false);state.levelNames=z.levelNames||{A:{minus:'A−',plus:'A+'},B:{minus:'B−',plus:'B+'}};state.mc={...state.mc,...z.mc};
+ // Legacy independent blocks are equivalent to more independent P units.
+ // Keep b=2 as an unused saved preference because the legacy schema validates b>=2.
+ if(['replicate','replicate-cb'].includes(state.operation)){
+   const plannedBlocks=Math.max(1,Number(state.b)||1);
+   const simulatedBlocks=Math.max(1,Number(state.mc.b)||plannedBlocks);
+   state.p*=plannedBlocks;
+   state.mc.p*=simulatedBlocks;
+ }
+ state.operation='complete';state.b=2;state.mc.b=1;state.mc.overrideB=false;
+ applyStateToUI();
 }
 function applyStateToUI(){for(const [id,value] of [['randomName',state.name],['fixedNameA',state.fixedNames.A],['fixedNameB',state.fixedNames.B],['aMinusName',state.levelNames.A.minus],['aPlusName',state.levelNames.A.plus],['bMinusName',state.levelNames.B.minus],['bPlusName',state.levelNames.B.plus],['levelA',state.alloc.A],['levelB',state.alloc.B],['unitCount',state.p],['trialsCount',state.m],['replicationCount',state.b],['alpha',state.alpha],['divisor2',state.divisor2],['divisor4',state.divisor4],['targetTest',state.target],['targetRule',state.targetRule],['desired',state.desired],['calcMode',state.mode],['residualVar',state.residual],['mcNSim',state.mc.nsim],['mcSeed',state.mc.seed],['mcTest',state.mc.test],['mcCI',state.mc.ci],['mcScope',state.mc.scope],['mcP',state.mc.p],['mcM',state.mc.m],['mcB',state.mc.b]])if($(id))$(id).value=value;
  const op=root.querySelector(`input[name="operation"][value="${state.operation}"]`);if(op)op.checked=true;
