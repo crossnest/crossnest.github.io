@@ -52,3 +52,26 @@
 #cnStep5 .cn-step5-unified-row{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 12px;background:#f4f8fc;border:1px solid #e3ebf4;border-radius:9px;font-size:12px;color:#47617b;min-width:0}
 #cnStep5 .cn-step5-unified-row strong{color:#2c6cad;background:#e8f2ff;border-radius:6px;padding:3px 7px;flex:none;font-size:11px}
 #cnStep5 .cn-step5-engine-summary[hidden]{display:none !important}
+
+/* Dec 2026: shared editable correlation matrix for every fixed/random design. */
+#cnStep5 .cn-step5-correlations {display:none!important;} /* original engine controls remain mounted for binding */
+#cnStep5 .cn5-matrix-ui{min-width:0;margin-top:8px;}
+#cnStep5 .cn5-matrix-toolbar{display:flex;align-items:center;gap:12px;margin:0 0 12px;flex-wrap:wrap;}
+#cnStep5 .cn5-matrix-toolbar label{font-size:12px;color:#466887;font-weight:700;margin:0;}
+#cnStep5 .cn5-matrix-toolbar select{padding:9px 12px;min-height:38px;max-width:100%;flex:1 1 150px;}
+#cnStep5 .cn5-matrix-scroll{max-width:100%;overflow:auto;border:1px solid #dfe8f2;border-radius:10px;background:white;}
+#cnStep5 .cn5-matrix-table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:12px;min-width:max-content;margin:0;}
+#cnStep5 .cn5-matrix-table th,#cnStep5 .cn5-matrix-table td{padding:8px 7px;text-align:center;vertical-align:middle;border-bottom:1px solid #e8eef5;border-right:1px solid #e8eef5;min-width:74px;}
+#cnStep5 .cn5-matrix-table th{font-size:11px;font-weight:750;background:#f2f7fd;color:#466688;white-space:nowrap;}
+#cnStep5 .cn5-matrix-table th:first-child{position:sticky;left:0;z-index:1;min-width:84px;background:#f2f7fd;border-right:1px solid #d8e5f2;}
+#cnStep5 .cn5-matrix-table td{background:white;color:#355674;}
+#cnStep5 .cn5-matrix-table td.cn5-diagonal{background:#eaf5f0;color:#247258;font-weight:750;}
+#cnStep5 .cn5-matrix-table td.cn5-upper{background:#f7f9fc;color:#a5b5c6;}
+#cnStep5 .cn5-matrix-table td.cn5-inactive{background:#f9fafc;}
+#cnStep5 .cn5-matrix-table td.cn5-inactive input{opacity:.55;}
+#cnStep5 .cn5-matrix-table input[type="number"]{display:block;width:100%;min-width:56px;max-width:100%;height:35px;padding:5px 6px!important;text-align:center;font-variant-numeric:tabular-nums;border:1px solid #d1dfef;border-radius:7px;background:#fff;color:#23435f;margin:0;}
+#cnStep5 .cn5-matrix-table input[type="number"]:focus{outline:2px solid #80b5ef;outline-offset:1px;}
+#cnStep5 .cn5-matrix-table input[aria-invalid="true"]{border-color:#cf5555;}
+#cnStep5 .cn5-matrix-note{font-size:11px;line-height:1.5;color:#71869e;margin:10px 0 0!important;}
+#cnStep5 .cn5-matrix-scroll:focus{outline:2px solid #a6c9f2;outline-offset:2px;}
+@media(max-width:550px){#cnStep5 .cn5-matrix-table th,#cnStep5 .cn5-matrix-table td{padding:6px 5px;min-width:68px;}}

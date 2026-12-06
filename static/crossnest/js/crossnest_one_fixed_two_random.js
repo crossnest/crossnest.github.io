@@ -115,7 +115,12 @@ function updateFamily(){
  $('familyHint').textContent=explainFamily();$('familyBadge').textContent=state.family==='crossed'?'Crossed':'Nested';$('familyFormula').textContent=formula();$('familyDescription').textContent=explainFamily();
  $('bPlanBox').hidden=!isRep();$('mcBlocksBox').hidden=!isRep();
  state.b=Math.max(2,Number($('replicationCount').value)||3);$('replicationCount').value=state.b;
- $('nPLabel').textContent=`${state.names.P} (P) · total`;$('nQLabel').textContent=`${state.names.Q} (Q) · total`;$('mcPLabel').textContent=`${state.names.P} (P) · total`;$('mcQLabel').textContent=`${state.names.Q} (Q) · total`;
+ const pSuffix=state.family==='pinq'?` · per ${state.names.Q}`:' · total';
+ const qSuffix=state.family==='qinp'?` · per ${state.names.P}`:' · total';
+ $('nPLabel').textContent=`${state.names.P} (P)${pSuffix}`;
+ $('nQLabel').textContent=`${state.names.Q} (Q)${qSuffix}`;
+ $('mcPLabel').textContent=`${state.names.P} (P)${pSuffix}`;
+ $('mcQLabel').textContent=`${state.names.Q} (Q)${qSuffix}`;
  updateAllocation();updateWarning();drawSchematic();drawSources();drawOverview();drawResults();updateMcCode();
 }
 function drawMeans(){
@@ -179,7 +184,8 @@ function drawOverview(){
 function sizeCounts(nP=state.counts.p,nQ=state.counts.q,m=state.counts.m,b=state.counts.b){
  const useB=isRep()?Math.max(2,b):1;
  if(state.family==='crossed')return useB*nP*nQ*m*(state.allocation==='NN'?0.5:(state.allocation==='CC'&&!isCB()?2:1));
- return useB*(state.family==='pinq'?nP:nQ)*m*(state.allocation==='CC'&&!isCB()?2:1);
+ // Nested design: the child count is per parent, so the total is nP × nQ.
+ return useB*nP*nQ*m*(state.allocation==='CC'&&!isCB()?2:1);
 }
 function checkSizeConstraints(){
  const p=state.counts.p,q=state.counts.q;let issues=[];
@@ -187,13 +193,13 @@ function checkSizeConstraints(){
    if(state.allocation[0]==='N'&&p%2!==0)issues.push('P must be divisible by 2.');
    if(state.allocation[1]==='N'&&q%2!==0)issues.push('Q must be divisible by 2.');
  }else if(state.family==='pinq'){
-   if(p%q!==0)issues.push('P total should be divisible by Q total (P units nested within Q).');
+   if(state.allocation==='NC'&&p%2!==0)issues.push('P units per Q must be divisible by 2 for NC allocation.');
    if(state.allocation==='NN'&&q%2!==0)issues.push('Q units need equal numbers in both conditions.');
-   if(state.allocation==='NC'&&p/q<2)issues.push('At least two P units per Q are needed for within-Q treatment allocation.');
+   if(state.allocation==='NC'&&p<2)issues.push('At least two P units per Q are needed for within-Q treatment allocation.');
  }else{
-   if(q%p!==0)issues.push('Q total should be divisible by P total (Q units nested within P).');
+   if(state.allocation==='CN'&&q%2!==0)issues.push('Q units per P must be divisible by 2 for CN allocation.');
    if(state.allocation==='NN'&&p%2!==0)issues.push('P units need equal numbers in both conditions.');
-   if(state.allocation==='CN'&&q/p<2)issues.push('At least two Q units per P are needed for within-P treatment allocation.');
+   if(state.allocation==='CN'&&q<2)issues.push('At least two Q units per P are needed for within-P treatment allocation.');
  }
  if(issues.length)issues.unshift('Balanced-count check:');
  return issues.join(' ');
@@ -204,7 +210,7 @@ function cnPowerConfig(useMC=false){
   return {id:s.id,members:s.members,cov:[[v0,rho*Math.sqrt(v0*va)],[rho*Math.sqrt(v0*va),va]]};
  });
  return {f:1,r:2,family:state.family==='crossed'?'PQ':state.family==='pinq'?'P:Q':'Q:P',
- allocations:{A:state.allocation},operation:state.operation,rotationAxes:'PQ',rotationFactors:'A',counts:{P:state.family==='pinq'?(n.p/n.q):n.p,Q:state.family==='qinp'?(n.q/n.p):n.q,m:n.m},blocks:isRep()?n.b:1,
+ allocations:{A:state.allocation},operation:state.operation,rotationAxes:'PQ',rotationFactors:'A',counts:{P:n.p,Q:n.q,m:n.m},blocks:isRep()?n.b:1,
  means:{'-1':state.means.minus,'1':state.means.plus},sources,
  residual:Number($('residualVar').value),alpha:Number($('alpha').value),k2:2,k4:4,
  nsim:Number($('mcNSim').value),seed:Number($('mcSeed').value),ci:Number($('mcCI').value),
@@ -219,7 +225,7 @@ function drawResults(){
  const table=document.querySelector('.resultsTable tbody');
  try{const v=CrossNestPower.evaluate(CrossNestPower.prepare(cnPowerConfig()),'A');
  table.innerHTML=`<tr><td><strong>A main effect</strong></td><td>${v.delta.toFixed(3)}</td><td>${v.SE.toFixed(3)}</td><td>${v.df===null?'z':v.df.toFixed(1)+'*'}</td><td>${(v.power*100).toFixed(1)}%</td><td>${(v.powers[1]*100).toFixed(1)}%</td><td>${(v.powers[2]*100).toFixed(1)}%</td></tr>`;
- $('cn12PowerNote').textContent=`Exact assumed-model SE, ${v.dfType}; ${v.nObs} observations. ${isCB()?'Rotation power is '+(v.df===null?'exploratory known-covariance z, not fitted-model power.':'an exact aggregate-test calculation; fitted-model power may differ.'):'Displayed df approximation applies to nonrotated designs.'} Nested P/Q inputs are total units; child counts are divided by their parent totals.`;
+ $('cn12PowerNote').textContent=`Exact assumed-model SE, ${v.dfType}; ${v.nObs} observations. ${isCB()?(v.status==='structured-approx-t'?'Rotation power uses the original Judd–Westfall–Kenny counterbalanced Welch–Satterthwaite t approximation; fitted lmerTest power may differ.':v.df===null?'Rotation power is exploratory known-covariance z, not fitted-model power.':'Rotation power uses an exact aggregate test; fitted-model power may differ.'):'Displayed df approximation applies to nonrotated designs.'} Nested random-unit counts are specified per parent, consistent with other CrossNest calculators.`;
  $('familyDescription').textContent=explainFamily();
  }catch(e){table.innerHTML='<tr><td colspan="7">—</td></tr>';$('cn12PowerNote').textContent='Power unavailable: '+e.message;}
 }
@@ -239,11 +245,12 @@ async function copy(text,statusEl){
  try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(text);statusEl.textContent='Copied';return;}}catch(e){}
  try{const t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();statusEl.textContent='Copied';}catch(e){statusEl.textContent='Copy unavailable in this browser';}
 }
-const SAVE_BEGIN='CROSSNEST_STATE_V1_BEGIN',SAVE_END='CROSSNEST_STATE_V1_END';
+const SAVE_BEGIN='CROSSNEST_STATE_V2_BEGIN',SAVE_END='CROSSNEST_STATE_V2_END';
+const LEGACY_SAVE_BEGIN='CROSSNEST_STATE_V1_BEGIN',LEGACY_SAVE_END='CROSSNEST_STATE_V1_END';
 const allowedRandomSources=new Set(['P','Q','PQ','P(Q)','Q(P)']);
 function createSavedDesign(){
  return {
-  format:'CrossNest design state',version:1,dimensions:{fixed:1,random:2},
+  format:'CrossNest design state',version:2,dimensions:{fixed:1,random:2},
   design:{family:state.family,operation:state.operation,allocation:state.allocation,names:{...state.names},fixedName:state.fixedName,levelNames:{...state.levelNames},blocks:state.b},
   outcomes:{minus:state.means.minus,plus:state.means.plus},
   random:{variances:{...state.variances},correlations:{...state.correlations},residualVariance:Number($('residualVar').value)},
@@ -254,7 +261,7 @@ function createSavedDesign(){
 }
 function validateSavedDesign(data){
  const fail=m=>{throw new Error('Invalid saved design: '+m);};
- if(!data||typeof data!=='object'||Array.isArray(data)||data.format!=='CrossNest design state'||data.version!==1||data.dimensions?.fixed!==1||data.dimensions?.random!==2)fail('the text is not a CrossNest 1×2 version 1 save.');
+ if(!data||typeof data!=='object'||Array.isArray(data)||data.format!=='CrossNest design state'||data.version!==2||data.dimensions?.fixed!==1||data.dimensions?.random!==2)fail('the text is not a CrossNest 1×2 version 2 save.');
  const {design:d,outcomes:o,random:r,analysis:a,simulation:mc,display:v}=data;
  if(!d||!o||!r||!a||!mc||!v)fail('one or more settings sections are missing.');
  if(!Object.prototype.hasOwnProperty.call(codes,d.family))fail('unknown random-factor structure.');
@@ -284,8 +291,8 @@ function formatSavedDesign(data){
  const lines=[
   'CrossNest — 1 fixed, 2 random',
   'Design: '+designCode(),
-  `P: ${data.design.names.P} (${data.analysis.counts.p} units)`,
-  `Q: ${data.design.names.Q} (${data.analysis.counts.q} units)`,
+  `P: ${data.design.names.P} (${data.analysis.counts.p} ${data.design.family==='pinq'?'per Q':'total'}${data.design.family==='pinq'?`; ${data.analysis.counts.p*data.analysis.counts.q} total`:''})`,
+  `Q: ${data.design.names.Q} (${data.analysis.counts.q} ${data.design.family==='qinp'?'per P':'total'}${data.design.family==='qinp'?`; ${data.analysis.counts.p*data.analysis.counts.q} total`:''})`,
   `Fixed A: ${data.design.fixedName}, ${data.design.allocation} (−: ${data.design.levelNames?.minus||'A−'}; +: ${data.design.levelNames?.plus||'A+'})`,
   `M−=${data.outcomes.minus}; M+=${data.outcomes.plus}; delta=${data.outcomes.plus-data.outcomes.minus}`,
   `Trials per observed cell (m): ${data.analysis.counts.m}`,
@@ -294,21 +301,45 @@ function formatSavedDesign(data){
   ...active.map(src=>`  ${src.id} (${sourceLabel(src.id)}): σ²(intercept)=${data.random.variances[src.id+'|0']??0}; σ²(A)=${data.random.variances[src.id+'|A']??0}; ρ(intercept,A)=${data.random.correlations[src.id+'|0A']??0}`),
   `  Residual σ²(E)=${data.random.residualVariance}`,
   `Power settings: ${data.analysis.mode}; α=${data.analysis.alpha}; desired power=${data.analysis.targetPower}; α divisor=${data.analysis.alphaDivisor}`,
-  `Monte Carlo: P=${data.simulation.counts.p}, Q=${data.simulation.counts.q}, m=${data.simulation.counts.m}, b=${data.simulation.counts.b}; simulations=${data.simulation.nsim}; seed=${data.simulation.seed}; test=${data.simulation.test}`,
-  'Status: rotation uses observed incidence and exact assumed-model variance; exploratory known-covariance z unless independent aggregate t applies. Empirical fitted-model validation recommended.',
+  `Monte Carlo: P=${data.simulation.counts.p}${data.design.family==='pinq'?' per Q':''}, Q=${data.simulation.counts.q}${data.design.family==='qinp'?' per P':''}, m=${data.simulation.counts.m}, b=${isRep()?data.simulation.counts.b:1}; simulations=${data.simulation.nsim}; seed=${data.simulation.seed}; test=${data.simulation.test}`,
+  'Status: rotation uses exact assumed-model variance. Balanced one-block P×Q, m=1, uses Judd–Westfall–Kenny approximate t df when its assumptions hold; other rotations may use exploratory z or exact aggregate t. Fitted-model validation recommended.',
   '',
   'SAVE/LOAD: Keep the complete text below and paste it into “Load saved design” in CrossNest.',
   SAVE_BEGIN,JSON.stringify(data,null,2),SAVE_END
  ];
  return lines.join('\n');
 }
+function migrateLegacySavedDesign(obj){
+ // V1 used GLOBAL totals for both nested P and Q; V2 uses units per parent.
+ // Never interpret an old total as a per-parent count without conversion.
+ if(obj?.format!=='CrossNest design state'||obj.version!==1||obj.dimensions?.fixed!==1||obj.dimensions?.random!==2)return obj;
+ const copy=JSON.parse(JSON.stringify(obj)),family=copy.design?.family;
+ for(const counts of [copy.analysis?.counts,copy.simulation?.counts]){
+   if(!counts)continue; // The regular V2 validator reports malformed saves.
+   if(family==='pinq'){
+     if(!Number.isInteger(counts.p)||!Number.isInteger(counts.q)||counts.q<1||counts.p%counts.q!==0)
+       throw new Error('Cannot migrate V1 P : Q counts: total P must be divisible by total Q. Check the old saved design.');
+     counts.p/=counts.q;
+   }else if(family==='qinp'){
+     if(!Number.isInteger(counts.p)||!Number.isInteger(counts.q)||counts.p<1||counts.q%counts.p!==0)
+       throw new Error('Cannot migrate V1 Q : P counts: total Q must be divisible by total P. Check the old saved design.');
+     counts.q/=counts.p;
+   }
+ }
+ copy.version=2;
+ return copy;
+}
 function parseSavedDesign(raw){
  if(typeof raw!=='string'||raw.length>160000)throw new Error('Paste a complete CrossNest summary (maximum 160 KB).');
- const start=raw.indexOf(SAVE_BEGIN),end=raw.indexOf(SAVE_END);
- if(start<0||end<start)throw new Error('No restorable settings found. Copy a new summary from this version of CrossNest, then paste the entire text.');
- const json=raw.slice(start+SAVE_BEGIN.length,end).trim();
+ const legacy=raw.indexOf(SAVE_BEGIN)<0;
+ const begin=legacy?LEGACY_SAVE_BEGIN:SAVE_BEGIN,endMarker=legacy?LEGACY_SAVE_END:SAVE_END;
+ const start=raw.indexOf(begin),end=raw.indexOf(endMarker);
+ if(start<0||end<start)throw new Error('No restorable settings found. Paste a complete V1 or V2 CrossNest 1×2 summary.');
+ const json=raw.slice(start+begin.length,end).trim();
  let obj;try{obj=JSON.parse(json);}catch(e){throw new Error('The saved settings block is not valid JSON. Copy the entire summary again.');}
- return validateSavedDesign(obj);
+ if(legacy && obj?.version!==1)throw new Error('The V1 markers do not match the saved design version.');
+ if(!legacy && obj?.version!==2)throw new Error('The V2 markers do not match the saved design version.');
+ return validateSavedDesign(migrateLegacySavedDesign(obj));
 }
 function restoreSavedDesign(snapshot){
  // Validate fully before touching any current settings.
@@ -373,32 +404,15 @@ $('cn12Calculate').onclick=()=>{
  const w=mode==='p'?'P':mode==='q'?'Q':mode==='trials'?'m':mode==='effect'?'effect':null;
  if(!w)throw Error('Unknown mode');
  const target=Number($('targetPower').value);
- // Older 1×2 calculator deliberately asks for TOTAL P and Q units, unlike
- // the general calculator's per-parent convention. Solve in the total scale.
- let sol,displayValue,extra='';
- if((state.family==='pinq'&&w==='P')||(state.family==='qinp'&&w==='Q')){
-   // Child total = number of parents × required child units per parent.
-   sol=CrossNestPower.solve(cfg,'A',w,target,{alpha});
-   const parent=state.family==='pinq'?state.counts.q:state.counts.p;
-   displayValue=sol.value*parent;
-   extra=` (${sol.value} per parent)`;
- }else if((state.family==='pinq'&&w==='Q')||(state.family==='qinp'&&w==='P')){
-   // Parent total can vary only over divisors of the FIXED total children.
-   const childTotal=state.family==='pinq'?state.counts.p:state.counts.q;
-   for(let parents=2;parents<=Math.floor(childTotal/2);parents++){
-     if(childTotal%parents!==0)continue;
-     const counts={...cfg.counts,[w]:parents,[w==='P'?'Q':'P']:childTotal/parents};
-     try{const r=CrossNestPower.evaluate(CrossNestPower.prepare({...cfg,counts}),'A',alpha);
-         if(r.power>=target){sol={value:parents,achieved:r.power};break;}}
-     catch(e){} // Infeasible allocation / insufficient degrees of freedom.
-   }
-   if(!sol)throw Error('No balanced parent count attains the target while retaining the fixed total number of child units. Increase child units first.');
-   displayValue=sol.value;
-   extra=` (child units per parent: ${childTotal/sol.value})`;
- }else{
-   sol=CrossNestPower.solve(cfg,'A',w,target,{alpha});displayValue=sol.value;
- }
- box.textContent=w==='effect'?`Minimum |A+−A−| ≈ ${sol.value.toFixed(3)}`:`Required ${w} total: ${displayValue}${extra} (${(100*sol.achieved).toFixed(1)}% power)`;
+ // Like the generic CrossNest calculator, nested child units are specified
+ // PER PARENT. Parent and child counts can therefore be solved independently.
+ const sol=CrossNestPower.solve(cfg,'A',w,target,{alpha});
+ const suffix=w==='P'&&state.family==='pinq'?` per ${state.names.Q}`:
+              w==='Q'&&state.family==='qinp'?` per ${state.names.P}`:
+              w==='m'?' per observed cell':
+              w==='effect'?'':' total';
+ box.textContent=w==='effect'?`Minimum |A+−A−| ≈ ${sol.value.toFixed(3)}`:
+   `Required ${w==='m'?'trials':(state.names[w]||w)} (${w})${suffix}: ${sol.value} (${(100*sol.achieved).toFixed(1)}% power)`;
  }catch(e){box.textContent=e.message;}
 };
 })();

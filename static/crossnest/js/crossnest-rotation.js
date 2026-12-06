@@ -5,7 +5,8 @@
  * Exact population variance: equal-factorial-cell contrast, actual incidence,
  * random source loading quadratic forms (including random covariances).
  * Inferential status: exact aggregate block/R-unit t where justified;
- * otherwise only the explicitly exploratory known-covariance z benchmark.
+ * a restricted Judd–Westfall–Kenny balanced-checkerboard WS t approximation;
+ * otherwise the explicitly exploratory known-covariance z benchmark.
  */
 (function(root){'use strict';
 const FS=['A','B','C'], RS=['P','Q','R'];
@@ -125,7 +126,125 @@ function normalQuantile(p){
  return (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1);
 }
 const zPower=(a,nc)=>{const z=normalQuantile(1-a/2);return Math.min(1,Math.max(0,normalCDF(-z-nc)+normalCDF(nc-z)));};
-function refTest(prep){
+// Judd, Westfall & Kenny (2017), original two_factor_power/server.R,
+// "Counterbalanced" branch. This approximates a FINITE-SAMPLE TEST, not
+// the known-covariance variance, for one balanced P×Q checkerboard.
+// The original formula assumes one observation per pair, independent random
+// coefficient sources, no intercept-slope correlations, and a balanced
+// condition assignment. It should NOT be generalized to arbitrary rotations.
+function jwkCounterbalancedTest(prep,contrastVariance){
+ const {cfg,spec}=prep;
+ if(cfg.f!==1||cfg.r!==2||cfg.family!=='PQ'||cfg.allocations?.A!=='CC'||
+    spec.axes.join('')!=='PQ'||spec.rotated.join('')!=='A'||
+    cfg.blocks!==1||cfg.counts.m!==1)return null;
+ const p=cfg.counts.P,q=cfg.counts.Q;
+ if(!(p>2&&q>2&&p%2===0&&q%2===0))return null;
+ // No intercept/slope covariance in the published counterbalanced formula.
+ if(cfg.sources.some(s=>s.cov.length!==2||Math.abs(s.cov[0][1])>1e-12||
+       Math.abs(s.cov[1][0])>1e-12))return null;
+ const byId=Object.fromEntries(cfg.sources.map(s=>[s.id,s]));
+ if(cfg.sources.some(s=>!['P','Q','PQ'].includes(s.id)))return null;
+ const sP=byId.P?.cov[1][1]??0, sQ=byId.Q?.cov[1][1]??0;
+ // Each P×Q pair receives only one A level; its intercept and A slope
+ // are therefore both single-observation noise. With zero covariance they
+ // pool with the residual exactly as the original pair intercept term does.
+ const pair=byId.PQ, e=cfg.residual+(pair?.cov[0][0]??0)+(pair?.cov[1][1]??0);
+ if(!(e>0))return null;
+ // The raw A+ minus A- sampling variance is 4 times the variance of beta_A.
+ const expectedVariance=4*(e/(p*q)+sQ/q+sP/p);
+ if(Math.abs(expectedVariance-contrastVariance)>1e-8*Math.max(1,contrastVariance))return null;
+ const msE=e,msQ=e+p*sQ/2,msP=e+q*sP/2;
+ const denom=msE*msE/((p-2)*(q-2))+msQ*msQ/(q-2)+msP*msP/(p-2);
+ if(!(denom>0))return null;
+ const df=(msP+msQ-msE)**2/denom;
+ if(!(df>0&&Number.isFinite(df)))return null;
+ return {df,dfType:'Judd–Westfall–Kenny counterbalanced WS t df (approximate)',
+   status:'structured-approx-t',
+   test:'Balanced one-block P×Q checkerboard: original JWK counterbalanced Satterthwaite approximation (not exact fitted lmerTest power)',
+   meanSquares:[{name:'Pair/residual',expectedMeanSquare:msE,df:(p-2)*(q-2)},
+     {name:'Target×A',expectedMeanSquare:msQ,df:q-2},
+     {name:'Rater×A',expectedMeanSquare:msP,df:p-2}],
+   notes:['Reference df is approximate and is not the observed lmerTest REML df.']};
+}
+// Prospective full-source projected-mean-square Satterthwaite methods.
+// These are NOT the observed fitted lmerTest Satterthwaite df. In particular,
+// only the specified balanced Walsh schedules and homogeneous bottom source
+// admit the independent-mean-square calculations below. See working reference
+// C3.3, D7.5, D7.7(Q), D7.9 and Sections 6/12 for limitations.
+function projectedRotationTest(prep,id,contrastVariance){
+ const {cfg,spec,cc,meta}=prep;
+ if(cfg.blocks!==1||spec.rotated.length!==cfg.f||!spec.fs.every(f=>spec.rotated.includes(f)))return null;
+ const H=2**cfg.f, eff=meta.ee, counts=cfg.counts;
+ const contrastWeights=root.CrossNestPower.weights(id,cfg.f);
+ const c=eff.map(e=>cc.reduce((sum,cell,i)=>sum+contrastWeights[i]*signEff(cell,e,spec.fs),0));
+ if(Math.abs(c[0])>1e-9)return null;
+ const A2=c.reduce((sum,x)=>sum+x*x,0);
+ if(!(A2>0))return null;
+ const sources=Object.fromEntries(cfg.sources.map(s=>[s.id,s]));
+ const quadratic=(id,v)=>{const cov=sources[id]?.cov;if(!cov)return 0;
+  return v.reduce((sum,x,i)=>sum+x*cov[i].reduce((z,y,j)=>z+y*v[j],0),0);};
+ const conditional=(id,cell)=>{const cov=sources[id]?.cov;if(!cov)return 0;
+  const z=eff.map(e=>signEff(cell,e,spec.fs));
+  return z.reduce((sum,x,i)=>sum+x*cov[i].reduce((a,y,j)=>a+y*z[j],0),0);};
+ // For one jointly rotated factorial combination at each crossed-axis tuple,
+ // the bottom source must have the SAME variance for every treatment cell.
+ // This check admits correlated upper-level random coefficients, including
+ // correlation between factorial slopes; it does not silently assume them 0.
+ const isPure=c.filter((x,i)=>i>0&&Math.abs(x)>1e-9).length===1;
+ let axes=[], upper={}, bottom=[], divisor=1, method='';
+ if(cfg.family==='PQ'&&cfg.r===2&&spec.axes.join('')==='PQ'){
+  axes=['P','Q'];upper={P:[['P',1]],Q:[['Q',1]]};bottom=[['PQ',1]];
+  divisor=1;method='C3.3 two-axis Walsh projected-MS WS (all contrasts)';
+ } else if(cfg.family==='D1'&&cfg.r===3&&spec.axes.join('')==='PQR'&&isPure){
+  axes=['P','Q','R'];upper={P:[['P',1]],Q:[['Q',1]],R:[['R',1]],
+    PQ:[['PQ',1]],PR:[['PR',1]],QR:[['QR',1]]};bottom=[['PQR',1]];
+  method='D7.5 seven-MS WS (pure factorial contrast only)';
+ } else if(cfg.family==='D2'&&cfg.r===3&&spec.axes.join('')==='QR'&&isPure){
+  axes=['Q','R'];upper={Q:[['Q',1],['P(Q)',1/counts.P]],R:[['R',1]]};
+  bottom=[['QR',1],['P(Q)R',1/counts.P]];divisor=counts.P;
+  method='D7.7 Q×R reduced-axis three-MS WS (pure factorial contrast only)';
+ } else if(cfg.family==='D4'&&cfg.r===3&&spec.axes.join('')==='PQ'&&isPure){
+  axes=['P','Q'];upper={P:[['P',1]],Q:[['Q',1]]};
+  bottom=[['PQ',1],['R(PQ)',1/counts.R]];divisor=counts.R;
+  method='D7.9 P×Q reduced-axis three-MS WS (pure factorial contrast only)';
+ } else return null;
+ const present=new Set([...Object.values(upper).flat().map(x=>x[0]),...bottom.map(x=>x[0])]);
+ if(cfg.sources.some(s=>!present.has(s.id)))return null;
+ if(axes.some(x=>!(counts[x]>H&&counts[x]%H===0)))return null;
+ // The actual empirical incidence is already checked by prepare(), and
+ // this schedule has all predictors jointly rotated with no unrotated factors.
+ const n=axes.reduce((v,x)=>v*counts[x],1);
+ const pairVar=cc.map(cell=>bottom.reduce((sum,[id,k])=>sum+k*conditional(id,cell),cfg.residual/(divisor*counts.m)));
+ const omega=pairVar.reduce((s,x)=>s+x,0)/pairVar.length;
+ if(!(omega>0)||pairVar.some(x=>Math.abs(x-omega)>1e-8*Math.max(1,omega)))return null;
+ const s={};for(const [name,terms] of Object.entries(upper))s[name]=terms.reduce((v,[id,k])=>v+k*quadratic(id,c),0);
+ // Pure factorial uses a single Walsh character with magnitude sqrt(A2).
+ // For 2 axes, the C3.3 weighted score/test supports simple effects as well.
+ // For >=3 axes, only pure factorial (constant weight magnitude) is supported.
+ const base=A2*omega;
+ const ms=[], subsets=axes.reduce((arr,x)=>arr.concat(arr.map(v=>v+x)),['']).filter(Boolean);
+ for(const name of subsets){
+  let expected=base;
+  for(const [src,val] of Object.entries(s))if(name.split('').every(a=>src.includes(a))) {
+   // Source T is present in MS_S when S is a subset of T.
+   // Number of replicated complementary axes multiplies its covariance.
+   expected+=n/src.split('').reduce((v,a)=>v*counts[a],1)*val;
+  }
+  const df=name.split('').reduce((v,a)=>v*(counts[a]-H),1);
+  if(!(expected>0&&df>0))return null;
+  ms.push({name,expectedMeanSquare:expected,df,sign:name.length%2===1?1:-1});
+ }
+ const numerator=ms.reduce((v,x)=>v+x.sign*x.expectedMeanSquare,0);
+ const denom=ms.reduce((v,x)=>v+x.expectedMeanSquare**2/x.df,0);
+ const estimatedVariance=numerator/n;
+ if(!(numerator>0&&denom>0)||Math.abs(estimatedVariance-contrastVariance)>1e-8*Math.max(1,contrastVariance))return null;
+ const df=numerator*numerator/denom;
+ if(!(df>0&&Number.isFinite(df)))return null;
+ return {df,dfType:method+' (approximate)',status:'structured-approx-t',
+  test:'Full-source expected-MS Welch–Satterthwaite approximation for canonical balanced Walsh rotation; not fitted lmerTest df',
+  meanSquares:ms,notes:['Provisional full-source theoretical df (the reduced-source toggle is not implemented for rotations): verify Type I error and power by Monte Carlo before using in sample-size recommendations.']};
+}
+function refTest(prep,contrastVariance,id){
  const {cfg,spec}=prep,b=cfg.blocks;
  // (P×Q):R: different P and Q in every R, all factors vary within
  // each independent R. Each R gives an identically distributed Gaussian
@@ -133,6 +252,8 @@ function refTest(prep){
  if(cfg.family==='D3'&&spec.axes.length===2&&spec.axes.includes('P')&&spec.axes.includes('Q')&&spec.fs.every(f=>cfg.allocations[f]==='CCC')&&b*cfg.counts.R>=2)
   return {df:b*cfg.counts.R-1,dfType:'Exact R-unit aggregate t',status:'exact-aggregate-t',test:'Independent R-level contrast scores (not lmerTest trial-level t)'};
  if(b>=2)return {df:b-1,dfType:'Exact independent-block t',status:'exact-aggregate-t',test:'One-sample t of b independently resampled block contrasts'};
+ const jwk=jwkCounterbalancedTest(prep,contrastVariance);if(jwk)return jwk;
+ const projected=projectedRotationTest(prep,id,contrastVariance);if(projected)return projected;
  return {df:null,dfType:'Exploratory z (known covariance)',status:'exploratory-z',test:'Oracle-covariance normal test; not calibrated fitted-LMM power'};
 }
 function evaluate(prep,id,alpha){
@@ -152,17 +273,17 @@ function evaluate(prep,id,alpha){
   v+=contribution/bs;pieces.push({name:src.spec.id,variance:contribution/bs,n:groupCount,neff:weightedSquares>0?contribution*contribution/weightedSquares*bs:0});
  }
  if(!Number.isFinite(v)||v<=0)throw Error('Sampling variance is nonpositive or nonfinite; check covariance and trial inputs.');
- const SE=Math.sqrt(v),nc=Math.abs(delta)/SE,test=refTest(prep),alphas=[alpha??cfg.alpha,(alpha??cfg.alpha)/(cfg.k2||2),(alpha??cfg.alpha)/(cfg.k4||4)];
- const powerFn=a=>test.status==='exact-aggregate-t'&&root.StatMath?.power?root.StatMath.power(a,test.df,nc):zPower(a,nc);
+ const SE=Math.sqrt(v),nc=Math.abs(delta)/SE,test=refTest(prep,v,id),alphas=[alpha??cfg.alpha,(alpha??cfg.alpha)/(cfg.k2||2),(alpha??cfg.alpha)/(cfg.k4||4)];
+ const powerFn=a=>test.df!==null&&root.StatMath?.power?root.StatMath.power(a,test.df,nc):zPower(a,nc);
  const powers=alphas.map(powerFn);
- return {id,delta,SE,variance:v,df:test.df,dfType:test.dfType,power:powers[0],powers,pieces,residualVariance:resV,nObs:nrow*cfg.counts.m*bs,method:test.test,status:test.status,rotationFactors:prep.spec.rotated.slice(),rotationAxes:prep.spec.axes.slice(),notes:prep.notes.slice(),cellCounts:Array.from(nByCell),estimator:'Equal-factorial-cell estimator; exact assumed-model population variance'};
+ return {id,delta,SE,variance:v,df:test.df,dfType:test.dfType,meanSquares:test.meanSquares||[],power:powers[0],powers,pieces,residualVariance:resV,nObs:nrow*cfg.counts.m*bs,method:test.test,status:test.status,rotationFactors:prep.spec.rotated.slice(),rotationAxes:prep.spec.axes.slice(),notes:prep.notes.concat(test.notes||[]),cellCounts:Array.from(nByCell),estimator:'Equal-factorial-cell estimator; exact assumed-model population variance'};
 }
 function analyze(cfg,ids){const prep=make(cfg);return {prep,results:ids.map(id=>evaluate(prep,id))};}
 function solve(cfg,id,goal,desired,opts={}){
  if(!(desired>0&&desired<1))throw Error('Target power must be in (0,1).');
  const alpha=opts.alpha??cfg.alpha,prep=make(cfg),base=evaluate(prep,id,alpha);
  if(goal==='effect'){
-  let lo=0,hi=1;const pow=nc=>base.status==='exact-aggregate-t'&&root.StatMath?.power?root.StatMath.power(alpha,base.df,nc):zPower(alpha,nc);
+  let lo=0,hi=1;const pow=nc=>base.df!==null&&root.StatMath?.power?root.StatMath.power(alpha,base.df,nc):zPower(alpha,nc);
   while(pow(hi)<desired&&hi<1e6)hi*=2;
   for(let i=0;i<60;i++){const mid=(lo+hi)/2;if(pow(mid)<desired)lo=mid;else hi=mid;}
   return {value:base.SE*hi,achieved:pow(hi),unit:'outcome units',testStatus:base.status};

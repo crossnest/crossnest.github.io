@@ -110,7 +110,7 @@
     for(const [id,label] of [['unitCount','Participants (P)'],['trialsCount','Trials per observed cell, m'],['planB','Independent blocks, b']])slot(id,sizes,label);
   }else if(engine==='special12'){
     for(const [id,label] of [['nP','Participants (P)'],['nQ','Targets (Q)'],['nTrials','Trials per observed cell, m'],['nBlocks','Independent blocks, b']]){
-      const el=$(id);if(el)slot(id,sizes,label);
+      const el=$(id);if(el)slot(id,sizes,(id==='nP'||id==='nQ')?null:label);
     }
   }else{
     for(const [id,label] of [['planCountP',null],['planCountQ',null],['planCountR',null],['planCountM','Trials per observed cell, m']])slot(id,sizes,label);

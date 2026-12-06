@@ -200,6 +200,9 @@
  </section>
  <section class="panel cn-step4-right stageRight"><div class="cn-step4-heading"><h2>Expected outcome preview</h2><div class="cn-step4-tabs" role="tablist" aria-label="Graph style"><button type="button" class="tab active" data-chart="line" aria-selected="true">Lines</button><button type="button" class="tab" data-chart="bar" aria-selected="false">Bars</button></div></div>
    <div id="meanGraph" class="cn-step4-graph"></div>
+   
+<div id="cnStep4Legend" class="cn4-unified-legend" aria-label="Graph series legend" hidden></div>
+
    <p class="cn-step4-graph-note">Illustrative expected means, not computed power.</p>
  </section>
 </div>
@@ -223,6 +226,18 @@
         <div id="variancePanel" class="cn-step5-sources"><div id="varianceRows"></div></div>
         <div id="correlationPanel" class="cn-step5-correlations" hidden><p class="small">Correlations range from −1 to +1; the covariance matrix must be positive semidefinite.</p><div id="correlationRows"></div></div>
       
+      
+<div id="cnStep5MatrixUI" class="cn5-matrix-ui" hidden aria-label="Random-effect correlation matrix">
+  <div class="cn5-matrix-toolbar" id="cn5SourceToolbar" hidden>
+    <label for="cn5MatrixSource">Random-effect source</label>
+    <select id="cn5MatrixSource" aria-label="Random-effect source"></select>
+  </div>
+  <div class="cn5-matrix-scroll" role="region" aria-label="Random-effect correlation matrix" tabindex="0">
+    <table class="cn5-matrix-table" id="cn5MatrixTable"></table>
+  </div>
+  <p class="cn5-matrix-note">Correlations range from −1 to +1; the covariance matrix must be positive semidefinite. Dimmed entries are retained when the design changes.</p>
+</div>
+
       <div class="cn-step5-residual">
         <label for="residualVar">Residual variance, σ²(E)</label>
         <input type="number" id="residualVar" min="0" step="any" value="400">
@@ -277,7 +292,7 @@
         <summary>Load saved design <span class="savedDesignHint">Paste a previously copied summary · No files or account needed</span></summary>
         <p class="small">Copy design summary includes readable settings and a restorable data block. Keep the entire text in your notes; later, paste it below and select <strong>Load design</strong>. This stays on your device—no information is uploaded.</p>
         <label class="fieldLabel" for="savedDesignText">Copied CrossNest design summary</label>
-        <textarea id="savedDesignText" rows="6" spellcheck="false" placeholder="Paste a complete CrossNest design summary here, including the CROSSNEST_STATE_V1_BEGIN / END block."></textarea>
+        <textarea id="savedDesignText" rows="6" spellcheck="false" placeholder="Paste a complete CrossNest design summary here, including the CROSSNEST_STATE_V1_BEGIN / END or CROSSNEST_STATE_V2_BEGIN / END block."></textarea>
         <div class="twoActions"><button class="btnSubtle" type="button" id="loadSavedDesign">Load design</button><span class="small" id="loadSavedDesignStatus" role="status" aria-live="polite"></span></div>
       </details>
     </section></div>
@@ -356,12 +371,12 @@
 <script src="/static/crossnest/js/observation-counts.js?v=20261127-rotation-workload01"></script>
 <script src="/static/crossnest/js/crossnest-power.js?v=20261127-01"></script>
 <script src="/static/crossnest/js/simr-readable.js?v=20261127-01"></script>
-<script src="/static/crossnest/js/crossnest-rotation.js?v=20261127-rotation02"></script>
+<script src="/static/crossnest/js/crossnest-rotation.js?v=20261206-jwk01"></script>
 <script src="/static/crossnest/js/crossnest-rotation-r.js?v=20261127-readable01"></script>
 <script src="/static/crossnest/js/crossnest-native-simple-r.js?v=20261127-native-progress25"></script>
 <script src="/static/crossnest/js/crossnest-native-full-r.js?v=20261127-native-full01"></script>
 <script src="/static/crossnest/js/allocation.js?v=20261127-01"></script>
-<script src="/static/crossnest/js/crossnest_one_fixed_two_random.js?v=20261129-step6-02"></script>
+<script src="/static/crossnest/js/crossnest_one_fixed_two_random.js?v=20261206-perparent-v2"></script>
 <script src="/static/crossnest/js/simr-options-ui.js?v=20261129-layout03"></script>
 <script src="/static/crossnest/js/simr-script-mode.js?v=20261127-simple01"></script>
 <script src="/static/crossnest/js/r-code-highlight.js?v=20261129-step7b"></script>
@@ -382,15 +397,15 @@
   <link rel="stylesheet" href="/static/crossnest/css/schematic-unified.css?v=20261129-shared02">
   <link rel="stylesheet" href="/static/crossnest/css/rss-unified.css?v=20261129-rss01">
   <link rel="stylesheet" href="/static/crossnest/css/step3-unified.css?v=20261129-shared03">
-  <link rel="stylesheet" href="/static/crossnest/css/step4-unified.css?v=20261203-factor-names01">
+  <link rel="stylesheet" href="/static/crossnest/css/step4-unified.css?v=20261204-unified-legend01">
   <link rel="stylesheet" href="/static/crossnest/css/step34-visual-contract.css?v=20261129-step34-canonical01">
-  <link rel="stylesheet" href="/static/crossnest/css/step5-unified.css?v=20261129-step5-01">
+  <link rel="stylesheet" href="/static/crossnest/css/step5-unified.css?v=20261204-correlation-matrix01">
   <link rel="stylesheet" href="/static/crossnest/css/step6-unified.css?v=20261129-step6-02">
   <footer class="cn-site-bottom" aria-label="CrossNest site footer">
     <div class="cn-site-footer-inner">
       <div class="cn-site-footer-primary">
         <span class="cn-dev-badge">Development version</span>
-        <span><strong>CrossNest v0.1</strong> · Released 29 November 2026</span>
+        <span><strong>CrossNest v0.2</strong> · Released 3 December 2026</span>
       </div>
       <a href="/about.html">About CrossNest</a>
     </div>
@@ -399,6 +414,8 @@
   <script src="/static/crossnest/js/variance-composition.js?v=20261129-uni01"></script>
   <script src="/static/crossnest/js/calculator-unify.js?v=20261129-uni01"></script>
   <script src="/static/crossnest/js/step5-unified.js?v=20261129-step5-01"></script>
-  <script src="/static/crossnest/js/step6-unified.js?v=20261129-step6-02"></script>
+  <script src="/static/crossnest/js/step5-correlation-matrix.js?v=20261204-matrix01"></script>
+  <script src="/static/crossnest/js/step4-legend-unified.js?v=20261204-legend01"></script>
+  <script src="/static/crossnest/js/step6-unified.js?v=20261206-perparent-v2"></script>
 </body>
 </html>

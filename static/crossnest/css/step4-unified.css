@@ -35,3 +35,38 @@
 }
 .crossnest-standalone :is(.cng,.cn12,.cn21,.mm3) .cn-step4 .cn-step4-legend {overflow-wrap:anywhere;}
 .crossnest-standalone :is(.cng,.cn12,.cn21,.mm3) .cn-step4 input[type="number"] {font-variant-numeric:tabular-nums;}
+
+/* Dec 2026: common, always-visible series key for line and bar graphs. */
+.cn-step4 .cn-step4-legend:not(#cnStep4Legend){display:none!important;}
+.cn-step4 #cnStep4Legend.cn4-unified-legend{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 20px;margin:10px 0 5px;padding:0 6px;color:#527392;font-size:12px;line-height:1.5;}
+.cn-step4 #cnStep4Legend .cn4-series-item{display:inline-flex;align-items:center;gap:7px;min-width:0;overflow-wrap:anywhere;}
+.cn-step4 #cnStep4Legend .cn4-series-swatch{display:inline-block;width:23px;min-width:23px;height:4px;border-radius:3px;background:var(--cn4-series-color,#2771c7);}
+.cn-step4 #cnStep4Legend[data-chart-style="bar"] .cn4-series-swatch{width:13px;min-width:13px;height:13px;border-radius:3px;}
+.cn-step4 #cnStep4Legend[hidden]{display:none!important;}
+
+/* 05 Dec 2026: show the two C-level plots side by side.
+ * Both generic 3F engines and specialized 3F-3R use the same responsive layout.
+ * Their chart renderers use a shared y-axis computed from all eight means. */
+.crossnest-standalone :is(.cng,.mm3) .cn-step4-3f :is(#graphPanels,#graphs).cn-step4-graph-3f {
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:10px!important;
+  align-items:stretch;
+  width:100%;
+  min-width:0;
+}
+.crossnest-standalone :is(.cng,.mm3) .cn-step4-3f .cn-step4-graph-3f > :is(.graphBox,.graphUnit) {
+  box-sizing:border-box;
+  min-width:0;
+  width:100%;
+  margin:0;
+}
+.crossnest-standalone :is(.cng,.mm3) .cn-step4-3f .cn-step4-graph-3f > :is(.graphBox,.graphUnit) svg {
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:auto;
+}
+@media(max-width:610px) {
+  .crossnest-standalone :is(.cng,.mm3) .cn-step4-3f :is(#graphPanels,#graphs).cn-step4-graph-3f {grid-template-columns:minmax(0,1fr)!important;}
+}
