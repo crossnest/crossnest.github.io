@@ -244,6 +244,33 @@ function projectedRotationTest(prep,id,contrastVariance){
   test:'Full-source expected-MS Welch–Satterthwaite approximation for canonical balanced Walsh rotation; not fitted lmerTest df',
   meanSquares:ms,notes:['Provisional full-source theoretical df (the reduced-source toggle is not implemented for rotations): verify Type I error and power by Monte Carlo before using in sample-size recommendations.']};
 }
+// Pooling b independent, identically designed rotation blocks preserves the
+// one-block expected mean squares but multiplies every pooled source df by b.
+// The variance of the averaged contrast is v_1/b. Thus the prospective
+// full-source WS df is b*df_1 for the *same* pooled-source variance estimator.
+// This is not the exact one-sample t test based on b block contrast estimates.
+function pooledBlockRotationTest(prep,contrastVariance,id){
+ const b=prep.cfg.blocks;
+ if(!(Number.isInteger(b)&&b>=2))return null;
+ // The incidence in prep is already one block; only the population contrast
+ // variance passed to the one-block reference method must be restored.
+ const cfg1={...prep.cfg,blocks:1,counts:{...prep.cfg.counts,b:1},operation:'cb'};
+ const prep1={...prep,cfg:cfg1};
+ const oneBlockVariance=b*contrastVariance;
+ const one=jwkCounterbalancedTest(prep1,oneBlockVariance)||
+           projectedRotationTest(prep1,id,oneBlockVariance);
+ if(!one||one.status!=='structured-approx-t'||!(one.df>0))return null;
+ return {
+  ...one,
+  df:b*one.df,
+  dfType:'Pooled '+b+' independent blocks: '+one.dfType,
+  test:'Pooled source mean squares over '+b+' independent identically designed rotation blocks; prospective Welch–Satterthwaite t (NOT the b−1 block-only t and NOT fitted lmerTest df)',
+  meanSquares:(one.meanSquares||[]).map(ms=>({...ms,df:b*ms.df})),
+  notes:[...(one.notes||[]),
+   'Independent replication pools the same mean-square sources across blocks: contrast variance v_1/b and prospective source df b×df_1. All P/Q/R units must be newly sampled in each block.',
+   'The alternative exact one-sample t on b block estimates has b−1 df; its power is for a different, more conservative analysis.']
+ };
+}
 function refTest(prep,contrastVariance,id){
  const {cfg,spec}=prep,b=cfg.blocks;
  // (P×Q):R: different P and Q in every R, all factors vary within
@@ -251,7 +278,20 @@ function refTest(prep,contrastVariance,id){
  // contrast, so direct R-level score t has b*r-1 degrees of freedom.
  if(cfg.family==='D3'&&spec.axes.length===2&&spec.axes.includes('P')&&spec.axes.includes('Q')&&spec.fs.every(f=>cfg.allocations[f]==='CCC')&&b*cfg.counts.R>=2)
   return {df:b*cfg.counts.R-1,dfType:'Exact R-unit aggregate t',status:'exact-aggregate-t',test:'Independent R-level contrast scores (not lmerTest trial-level t)'};
- if(b>=2)return {df:b-1,dfType:'Exact independent-block t',status:'exact-aggregate-t',test:'One-sample t of b independently resampled block contrasts'};
+ // Keep the *same* inferential approach when adding independent blocks.
+ // If a defensible structured one-block WS estimator exists, pool its MS
+ // sources across all blocks; do not silently replace it with df=b−1.
+ if(b>=2){
+  const pooled=pooledBlockRotationTest(prep,contrastVariance,id);
+  if(pooled)return pooled;
+  // Without a justified pooled-source df, retain the SAME exploratory
+  // known-covariance z benchmark used for one block. Swapping silently to
+  // the b−1 block-only t would again compare different statistical tests.
+  return {df:null,dfType:'Exploratory z for replicated rotation (known covariance)',status:'exploratory-z',
+   test:'Oracle-covariance normal benchmark for b independently resampled rotation blocks; not fitted-model power',
+   notes:['No validated pooled-source df was available for this rotation/contrast, so the identical one-block exploratory z method is retained after scaling the exact population variance by 1/b.',
+    'An exact alternative is a one-sample t test of b independent block contrasts (df=b−1), but it is a different, potentially much more conservative test and is NOT the displayed power.']};
+ }
  const jwk=jwkCounterbalancedTest(prep,contrastVariance);if(jwk)return jwk;
  const projected=projectedRotationTest(prep,id,contrastVariance);if(projected)return projected;
  return {df:null,dfType:'Exploratory z (known covariance)',status:'exploratory-z',test:'Oracle-covariance normal test; not calibrated fitted-LMM power'};

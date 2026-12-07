@@ -27,6 +27,23 @@
       if(el&&el.value.trim())return el.value.trim();}
     return l;
   };
+  // Reuse the actual source identity (including nesting) in the Step 5 summary.
+  // Never substitute symbols sequentially: P, Q, and R may occur in user names.
+  function formatSourceName(id,members){
+    const n={P:factorName('P'),Q:factorName('Q'),R:factorName('R')};
+    const labels={
+      P:n.P,Q:n.Q,R:n.R,
+      PQ:`${n.P} × ${n.Q}`,PR:`${n.P} × ${n.R}`,QR:`${n.Q} × ${n.R}`,
+      PQR:`${n.P} × ${n.Q} × ${n.R}`,
+      'P(Q)':`${n.P} (${n.Q})`,'Q(P)':`${n.Q} (${n.P})`,
+      'P(Q)R':`${n.P} (${n.Q}) × ${n.R}`,
+      'P(R)':`${n.P} (${n.R})`,'Q(R)':`${n.Q} (${n.R})`,
+      'PQ(R)':`(${n.P} × ${n.Q}) within ${n.R}`,
+      'R(PQ)':`${n.R} (${n.P} × ${n.Q})`,
+      'P(Q:R)':`${n.P} (${n.Q} : ${n.R})`
+    };
+    return labels[id]??((members||[]).map(factorName).join(' × ')||id);
+  }
   let priorSummary='';
   function refreshSummary(){
     if(!summary)return;
@@ -45,7 +62,7 @@
     const rows=document.createElement('div');rows.className='cn-step5-unified-rows';
     entries.forEach(s=>{
       const row=document.createElement('div');row.className='cn-step5-unified-row';
-      const names=(s.members||s.id.split('')).map(factorName).join(' × ');
+      const names=formatSourceName(s.id,s.members);
       const text=document.createElement('span');text.textContent=names;
       const code=document.createElement('strong');code.textContent=s.id;
       row.append(text,code);rows.appendChild(row);
