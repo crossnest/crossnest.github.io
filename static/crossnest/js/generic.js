@@ -103,7 +103,8 @@ function effDefault(source,e){
  if(!unit)return 0;
  const intercept={P:100,Q:64,R:49}[unit[1]];
  if(e==='0')return intercept;
- if(e==='A' && effectApplicable(sourceList().find(s=>s.id===source.id), 'A'))return {P:25,Q:16,R:9}[unit[1]];
+ // All random slopes, including interactions, start at zero.
+ // Keep supplied values if the user edits a field or loads a saved design.
  return 0;
 }
 function varValue(source,e){const key=source+'|'+e;if(!Object.prototype.hasOwnProperty.call(state.variances,key))state.variances[key]=effDefault({id:source},e);return state.variances[key];}
@@ -185,7 +186,25 @@ function renderFactorCards(){
 }
 function levelName(code){if(!code.includes('N'))return 'Measurement-level';let nested=L.filter((l,i)=>code[i]==='N');return nested.map(l=>state.names[l]).join(' × ')+'-level';}
 function fSign(f,anchor,index,n){const i=F.indexOf(f);const masks=n>=8?[4,2,1]:n>=4?[2,1,3]:[1,1,1];const mask=masks[i]||1;let v=((index-1)&mask),parity=0;while(v){parity^=(v&1);v>>=1;}return parity?-1:1;}
-function fixedSign(f,loc,ns){const as=anchors(f);if(!as.length)return null;const signs=as.map(l=>fSign(f,l,loc[l],ns[l]||4));return signs.every(x=>x===signs[0])?signs[0]:undefined;}
+// The schematic uses globally numbered nested units, but an N-coded
+// predictor must be assigned within each parent stratum. For example, with
+// P:(Q:R), NCC alternates P1/P2 *inside every Q(R)*, not P1-P4 vs P5-P8.
+// These are preview-only index mappings; the exact power engine already
+// enumerates per-parent P/Q/R indices independently.
+function previewNestedIndex(axis,loc,ns){
+ const nestedPerParent={
+  'P:Q':{P:2},'Q:P':{Q:2},D2:{P:2},
+  D3:{P:2,Q:2},D4:{R:2},D5:{P:2,Q:2}
+ };
+ const per=nestedPerParent[state.family]?.[axis];
+ if(!per)return {index:loc[axis],size:ns[axis]||4};
+ return {index:((loc[axis]-1)%per)+1,size:per};
+}
+function fixedSign(f,loc,ns){
+ const as=anchors(f);if(!as.length)return null;
+ const signs=as.map(axis=>{const x=previewNestedIndex(axis,loc,ns);return fSign(f,axis,x.index,x.size);});
+ return signs.every(x=>x===signs[0])?signs[0]:undefined;
+}
 function cbSign(f,loc,ns){
  if(!state.rotationFactors.includes(f))return null;
  const coords=state.rotationAxes.split('').filter(x=>'PQR'.includes(x));
@@ -296,7 +315,7 @@ function drawGraph(){const b=$('graphPanels');$('graphTitle').textContent=window
  const sharedAxis=CONFIG.f===3?window.CrossNestChartAxis.ticks(Object.values(state.cells),state.chart):null;
  const panels=CONFIG.f===3?[-1,1]:[null];b.innerHTML=panels.map(c=>{const series=[-1,1].map(bb=>[-1,1].map(a=>state.cells[CONFIG.f===3?[a,bb,c].join(','):[a,bb].join(',')]));return svgPlot(c===null?state.fixedNames.A+' × '+state.fixedNames.B:state.fixedNames.C+' '+(c===1?'+':'−'),series,sharedAxis);}).join('');$('graphLegend').innerHTML=[['#2771c7',state.fixedNames.B+': '+state.levels.B.minus],['#ce8140',state.fixedNames.B+': '+state.levels.B.plus]].map(([color,txt])=>`<span><i class="lineKey" style="background:${color}"></i>${esc(txt)}</span>`).join('');
 }
-function renderRandomVariances(){const groups=$('randomVariances'),oldOpen={};groups.querySelectorAll('details').forEach(d=>oldOpen[d.dataset.group]=d.open);groups.innerHTML=L.map(l=>{const ss=sourceList().filter(s=>s.group===l);return `<details class="randomGroup" data-group="${l}" ${oldOpen[l]!==false?'open':''}><summary>${l}. ${esc(state.names[l])} · ${ss.length} source${ss.length===1?'':'s'}</summary><div class="rGroupBody">${ss.map(s=>`<div class="sourceCaption">${esc(unitName(s.id))} (${esc(s.id)})</div>${effects.map(e=>{const on=effectApplicable(s,e);return `<div class="varRow ${on?'':'inactive'}"><label for="v_${s.id.replace(/[^A-Z]/g,'')}_${e}">σ²(${esc(unitName(s.id))}${e==='0'?'':' × '+e})${on?'':' · conditional alias'}</label><input id="v_${s.id.replace(/[^A-Z]/g,'')}_${e}" type="number" min="0" step="any" data-source="${esc(s.id)}" data-effect="${e}" value="${tidy(varValue(s.id,e))}"></div>`;}).join('')}`).join('')}</div></details>`;}).join('');
+function renderRandomVariances(){const groups=$('randomVariances'),oldOpen={};groups.querySelectorAll('details').forEach(d=>oldOpen[d.dataset.group]=d.open);groups.innerHTML=L.map(l=>{const ss=sourceList().filter(s=>s.group===l);return `<details class="randomGroup" data-group="${l}" ${oldOpen[l]!==false?'open':''}><summary>${l}. ${esc(state.names[l])} · ${ss.length} source${ss.length===1?'':'s'}</summary><div class="rGroupBody">${ss.map(s=>`<div class="sourceCaption">${esc(unitName(s.id))} (${esc(s.id)})</div>${effects.map(e=>{const on=effectApplicable(s,e);return `<div class="varRow ${on?'':'inactive'}"><label for="v_${s.id.replace(/[^A-Z]/g,'')}_${e}">σ²(${esc(unitName(s.id))}${e==='0'?'':' × '+e})</label><input id="v_${s.id.replace(/[^A-Z]/g,'')}_${e}" type="number" min="0" step="any" data-source="${esc(s.id)}" data-effect="${e}" value="${tidy(varValue(s.id,e))}"></div>`;}).join('')}`).join('')}</div></details>`;}).join('');
  groups.querySelectorAll('input').forEach(inp=>inp.addEventListener('change',()=>{const v=Number(inp.value);if(Number.isFinite(v)&&v>=0){state.variances[inp.dataset.source+'|'+inp.dataset.effect]=v;renderResults();renderMcCode();}else{inp.value=varValue(inp.dataset.source,inp.dataset.effect);}}));
  $('residualVar').value=state.residual;$('residualVar').onchange=e=>{const v=Number(e.target.value);if(Number.isFinite(v)&&v>=0){state.residual=v;renderResults();renderMcCode();}else e.target.value=state.residual;};
 }

@@ -42,7 +42,9 @@ function sourceLabel(id){
 }
 function eText(e){return e==='0'?'Intercept':e.split('').join(' × ');}
 function labelVariance(src,e){return `σ²(${sourceLabel(src)}${e==='0'?'':' × '+eText(e)})`;}
-function stateValue(src,e){const k=src+'|'+e;if(!Object.prototype.hasOwnProperty.call(variances,k))variances[k]=e==='0'?(v0[src]??0):(e==='A'&&slopeApplicable(src,'A')&&/^(P|Q|R)(?:\([^)]*\))?$/.test(src)?{P:25,Q:16,R:9}[src[0]]:0);return variances[k];}
+// Show illustrative intercept variances; every random slope starts at zero.
+// Values entered by the user or restored from a design remain unchanged.
+function stateValue(src,e){const k=src+'|'+e;if(!Object.prototype.hasOwnProperty.call(variances,k))variances[k]=e==='0'?(v0[src]??0):0;return variances[k];}
 function slopeApplicable(src,e){if(e==='0')return true;const source=sources[family].find(s=>s.id===src);if(!source)return false;return e.split('').every(f=>source.members.every(l=>allocations[f][letters.indexOf(l)]==='C'));}
 function chooseClosest(code){if(valid[family].has(code))return code;const choices=[...valid[family]];return choices.reduce((best,c)=>{const distance=[...c].reduce((d,v,i)=>d+(v!==code[i]?1:0),0);const bd=[...best].reduce((d,v,i)=>d+(v!==code[i]?1:0),0);return distance<bd?c:best;},choices[0]);}
 function descriptions(){return window.CrossNestRandomUI[3].describeDetailed(family,names);}
@@ -66,7 +68,7 @@ function renderRandomGroups(){
        const label=document.createElement('label'),inp=document.createElement('input');const id='v_'+src.id.replace(/[^a-zA-Z]/g,'_')+'_'+e;
        inp.id=id;inp.type='number';inp.step='any';inp.min='0';inp.value=stateValue(src.id,e);inp.dataset.source=src.id;inp.dataset.effect=e;
        inp.addEventListener('input',()=>{if(inp.value!==''&&Number.isFinite(Number(inp.value))){variances[src.id+'|'+e]=Number(inp.value);renderAliasPreview();renderResults();renderMonteCarlo();}});
-       label.htmlFor=id;label.innerHTML=esc(labelVariance(src.id,e))+(enabled?'':`<span class="reason">${esc(aliasLabel(src.id,e))} · editable / retained</span>`);
+       label.htmlFor=id;label.innerHTML=esc(labelVariance(src.id,e));
        row.append(label,inp);body.appendChild(row);
      }
    }det.appendChild(body);box.appendChild(det);

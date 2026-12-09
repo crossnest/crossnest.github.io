@@ -14,7 +14,7 @@ const coefNames=['Intercept','A','B','A×B'];
 const pairs=[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]];
 const state={name:'Participants',fixedNames:{A:'Priming',B:'Participant group'},levelNames:{A:{minus:'A−',plus:'A+'},B:{minus:'B−',plus:'B+'}}, alloc:{A:'C',B:'N'}, operation:'complete',
   b:2,means:{mm:102,mp:98,pm:98,pp:102},meanMode:'cells',chart:'line',overlay:'none',
-  var:[100,25,0,0],corr:[0,0,0,0,0,0],residual:400,randomTab:'variance',
+  var:[100,0,0,0],corr:[0,0,0,0,0,0],residual:400,randomTab:'variance',
   p:80,m:8,alpha:.05,divisor2:2,divisor4:4,target:'AB',desired:.8,mode:'power',targetRule:'alpha',
   mc:{scope:'target',nsim:1000,seed:12345,ci:.95,test:'t',p:80,m:8,b:1, overrideP:false,overrideM:false,overrideB:false}};
 let powers=[],computing=false;

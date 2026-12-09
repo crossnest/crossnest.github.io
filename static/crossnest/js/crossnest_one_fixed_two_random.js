@@ -8,7 +8,8 @@ const sourceDefs={
  pinq:[{id:'P(Q)',group:'P',members:['P','Q']},{id:'Q',group:'Q',members:['Q']}],
  qinp:[{id:'P',group:'P',members:['P']},{id:'Q(P)',group:'Q',members:['P','Q']}]
 };
-const defaultVariance={'P|0':100,'P|A':25,'Q|0':64,'Q|A':16,'PQ|0':0,'PQ|A':0,'P(Q)|0':100,'P(Q)|A':25,'Q(P)|0':64,'Q(P)|A':16};
+// Illustrative random-intercept defaults only; every A slope starts at zero.
+const defaultVariance={'P|0':100,'P|A':0,'Q|0':64,'Q|A':0,'PQ|0':0,'PQ|A':0,'P(Q)|0':100,'P(Q)|A':0,'Q(P)|0':64,'Q(P)|A':0};
 const state={family:'crossed',names:{P:'Participants',Q:'Targets'},fixedName:'Priming',levelNames:{minus:'A−',plus:'A+'},allocation:'CC',operation:'complete',b:3,overlay:'none',meanMode:'cells',chart:'line',means:{minus:97,plus:103},variances:{...defaultVariance},correlations:{},randomTab:'variance',counts:{p:40,q:20,m:2,b:3},mcCounts:{p:40,q:20,m:2,b:3},mcOverrides:{p:false,q:false,m:false,b:false},mcTextDirty:false};
 const symbols={P:'P',Q:'Q'};
 const safe=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
