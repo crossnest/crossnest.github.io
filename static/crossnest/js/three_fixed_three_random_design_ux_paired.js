@@ -450,10 +450,7 @@ function updateOperation(){
  rotationSyncFactors();
  if(isCB()&&(schematicMode==='none'||!($('cn33RotationFactors').value||'').includes(schematicMode)))schematicMode=($('cn33RotationFactors').value||'')[0]||'none';
  $('cn33RotationFactorsBox').hidden=!isCB();
- $('cn33RotationExplanation').hidden=!isCB();
  $('balanceSchemeHelp').textContent='Eligible random-unit combinations in this nesting/crossing structure.';
- const group=$('cn33RotationFactors').value||'—';
- $('cn33RotationSummary').textContent=`Rotate ${[...group].join(' × ')} over ${sel.selectedOptions[0]?.textContent||'—'}. Required N/C allocation for every selected predictor: ${rotationRequiredAllocation[family]||'not applicable'}.`;
  $('balanceWarning').hidden=true;
  $('setMeasurement').hidden=true;
  $('structureDescription').textContent=descriptions()+(isCB()?' Rotation is calculated from the observed Walsh sign-product schedule.':'')+(isRep()?' Every block resamples random units independently.':'');
@@ -620,7 +617,7 @@ function mcUnitCountLabels(){
  const rel=mcFactorRelations[family];
  letters.forEach((l,i)=>{
    $('mcCount'+l+'Label').textContent=`${names[l]}${rel[i]}`;
-   $('planCount'+l+'Label').textContent=`${names[l]}${rel[i]}`;
+   $('planCount'+l+'Label').textContent=`${names[l]}${rel[i].replace(/ total$/, '')}`;
  });
  $('mcCountNote').textContent='';
  $('mcCountB').disabled=!isRep();

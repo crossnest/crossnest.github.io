@@ -114,7 +114,21 @@
     }
   }else{
     for(const [id,label] of [['planCountP',null],['planCountQ',null],['planCountR',null],['planCountM','Trials per observed cell, m']])slot(id,sizes,label);
-
+    if(engine==='special33'){
+      // Step 3 owns b. Step 6 offers a synchronized view of the very same count.
+      const blockField=make('div','cn6-field');
+      const blockLabel=make('label','', 'Independent blocks, b');blockLabel.htmlFor='planCountB';
+      const blockInput=make('input');blockInput.id='planCountB';blockInput.type='number';
+      blockInput.min='2';blockInput.max='25';blockInput.step='1';
+      blockInput.value=$('replicationCount')?.value||'2';
+      blockField.append(blockLabel,blockInput);sizes.appendChild(blockField);
+      blockInput.addEventListener('input',()=>{
+        const canonical=$('replicationCount');if(!canonical)return;
+        if(!Number.isFinite(blockInput.valueAsNumber)||blockInput.valueAsNumber<2||blockInput.valueAsNumber>25)return;
+        canonical.value=String(Math.round(blockInput.valueAsNumber));
+        canonical.dispatchEvent(new Event('input',{bubbles:true}));
+      });
+    }
   }
   const byEngine={
     generic:{button:'solvePower',status:'solveOutput',copy:'copySummary',saveStatus:'saveStatus',details:'loadText'},
@@ -142,9 +156,14 @@
   function syncBlocks(){
     const active=engine==='special21'
       ?!!document.querySelector('#cnAllocationControl input[name="operation"]:checked, input[name="operation"]:checked')?.value?.startsWith('replicate')
-      :engine==='special12'
+      :(engine==='special12'||engine==='special33')
         ?!!document.querySelector('#cnAllocationModes input[name="operation"]:checked')?.value?.startsWith('replicate')
         :false;
+    if(engine==='special33'){
+      const el=$('planCountB'),field=el?.closest('.cn6-field');
+      if(field)field.hidden=!active;
+      if(el){el.disabled=!active;el.value=$('replicationCount')?.value||'2';}
+    }
     if(engine==='special21'){
       const field=$('planB')?.closest('.cn6-field');
       if(field){field.hidden=!active;field.querySelector('input').disabled=!active;}
@@ -169,12 +188,12 @@
     // nBlocks and replicationCount. Keep that genuine input editable.
     $('nBlocks')?.removeAttribute('readonly');
   }
-  if(engine==='special12'||engine==='special21'){
+  if(engine==='special12'||engine==='special21'||engine==='special33'){
     document.addEventListener('change',event=>{
-      if(event.target.matches('input[name="operation"]'))queueMicrotask(syncBlocks);
+      if(event.target.matches('input[name="operation"],input[name="family"]'))queueMicrotask(syncBlocks);
     });
     $('replicationCount')?.addEventListener('input',()=>queueMicrotask(syncBlocks));
-    for(const id of ['loadSummary','loadSavedDesign'])$(id)?.addEventListener('click',()=>requestAnimationFrame(syncBlocks));
+    for(const id of ['loadSummary','loadSavedDesign', 'cn33LoadButton'])$(id)?.addEventListener('click',()=>requestAnimationFrame(syncBlocks));
     syncBlocks();
   }
   // Place the main comparison controls under their shared heading.
@@ -281,7 +300,7 @@
     }
     if(targetId && $(targetId))$(targetId).closest('.cn6-field, .inputWrap')?.classList.add('cn6-target-input');
   }
-  root.addEventListener('change',()=>{queueMicrotask(refresh);if(engine==='special12'||engine==='special21')queueMicrotask(syncBlocks);});
+  root.addEventListener('change',()=>{queueMicrotask(refresh);if(engine==='special12'||engine==='special21'||engine==='special33')queueMicrotask(syncBlocks);});
   root.addEventListener('input',()=>queueMicrotask(refresh));
   // Saved designs and dynamic planned-count fields are updated by the engines.
   for(const id of ['loadButton','loadSummary','loadSavedDesign','cn33LoadButton']){
