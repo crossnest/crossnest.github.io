@@ -1,0 +1,26 @@
+/* Anticipated Questions — matches CrossNest cards, headings and spacing. */
+.cn-faq-page{max-width:1080px;margin:32px auto 70px;padding:0 22px;width:100%;flex:1;color:#18324c}
+.cn-faq-hero{padding:32px clamp(23px,4vw,46px);background:#fff;border:1px solid #dce7f3;border-radius:18px;margin-bottom:18px}
+.cn-faq-hero .cn-kicker{color:#266eb5;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.cn-faq-hero h1{font-size:clamp(28px,4vw,39px);font-weight:800;line-height:1.25;margin:9px 0 14px}
+.cn-faq-hero p{color:#5b748e;font-size:15px;line-height:1.7;max-width:77ch;margin:0}
+.cn-faq-page a{color:#2168b5}
+.cn-faq-toc{display:flex;gap:12px 25px;flex-wrap:wrap;padding:17px 23px;border:1px solid #dae6f3;border-radius:13px;background:#f0f6ff;margin:0 0 15px}
+.cn-faq-toc a{font-size:14px;font-weight:650;text-decoration:none}
+.cn-faq-toc a:hover{text-decoration:underline}
+.cn-faq-actions{display:flex;justify-content:flex-end;gap:9px;margin-bottom:13px}
+.cn-faq-actions button{border:1px solid #cbdaed;border-radius:9px;background:#fff;color:#2467a8;padding:7px 12px;font-size:13px;font-weight:650}
+.cn-faq-actions button:hover{background:#eef6ff}
+.cn-faq-page section{margin-top:28px;scroll-margin-top:25px}
+.cn-faq-page section h2{font-size:21px;color:#194a77;font-weight:800;margin:0 0 13px}
+.cn-faq-questions{border:1px solid #dce7f3;background:#fff;border-radius:15px;overflow:hidden;box-shadow:0 3px 14px rgba(24,55,85,.035)}
+.cn-faq-questions details+details{border-top:1px solid #e2eaf3}
+.cn-faq-questions summary{padding:17px 22px;cursor:pointer;font-size:15px;color:#244563;font-weight:730;line-height:1.55}
+.cn-faq-questions summary:hover{background:#f4f8fd}
+.cn-faq-questions details[open] summary{color:#2368b1;background:#f7fbff}
+.cn-faq-questions summary:focus-visible,.cn-faq-actions button:focus-visible{outline:2px solid #276dc3;outline-offset:-2px}
+.cn-faq-answer{padding:5px 22px 20px;color:#455f78;font-size:14px;line-height:1.8}
+.cn-faq-answer p{margin:0 0 12px}.cn-faq-answer p:last-child{margin:0}
+.cn-faq-answer ul{padding-left:22px;margin:0 0 12px}.cn-faq-answer li+li{margin-top:5px}
+.cn-faq-back{margin-top:28px;font-size:14px}
+@media(max-width:600px){.cn-faq-page{padding:0 15px;margin-top:18px}.cn-faq-hero{padding:23px}.cn-faq-toc{padding:14px;gap:9px 15px}.cn-faq-questions summary{padding:15px}.cn-faq-answer{padding:0 15px 16px}}

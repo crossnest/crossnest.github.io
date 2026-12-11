@@ -1,0 +1,202 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CrossNest: design-first power analysis for crossed and nested linear mixed models.">
+  <meta name="author" content="CrossNest Project">
+  <meta name="theme-color" content="#f7f9fc">
+  <title>Anticipated Questions · CrossNest</title>
+  <link rel="icon" type="image/svg+xml" href="/static/crossnest/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/static/crossnest/img/icon-32.png">
+  <link rel="shortcut icon" href="/static/crossnest/img/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/static/crossnest/img/icon-180.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/docs.css">
+  <link rel="stylesheet" href="/static/css/personal.css">
+  <link rel="stylesheet" href="/static/crossnest/css/standalone.css?v=20261129-uni01">
+  <link rel="stylesheet" href="/static/crossnest/css/examples.css?v=20261203-01">
+  <link rel="stylesheet" href="/static/crossnest/css/calculator-shared.css?v=20261129-step1-02">
+  <script src="/static/crossnest/js/chart-axis.js?v=20261129-nice-ticks01"></script>
+  <script src="/static/crossnest/js/crossnest_common_design.js?v=20261129-js-refactor01"></script>
+  <script src="/static/crossnest/js/crossnest_1F.js?v=20261129-js-refactor01"></script>
+  <script src="/static/crossnest/js/crossnest_2F.js?v=20261129-js-refactor01"></script>
+  <script src="/static/crossnest/js/crossnest_3F.js?v=20261129-js-refactor01"></script>
+  <script src="/static/crossnest/js/rss-unified.js?v=20261129-rss01"></script>
+  <script src="/static/crossnest/js/crossnest_1R.js?v=20261129-js-refactor01"></script>
+  <script src="/static/crossnest/js/crossnest_2R.js?v=20261129-js-refactor01"></script>
+  <script src="/static/crossnest/js/crossnest_3R.js?v=20261129-js-refactor01"></script>
+</head>
+<body class="d-flex flex-column min-vh-100 crossnest-standalone">
+  <header class="crossnest-site-header" role="banner">
+    <div class="crossnest-site-nav">
+      <a class="crossnest-site-brand" href="/" aria-label="CrossNest home">
+        <img class="cn-brand-icon" src="/static/crossnest/img/favicon.svg" alt="" width="36" height="36">
+        <span class="cn-brand-name">CrossNest <span class="cn-brand-caption">Design &amp; power planning</span></span>
+      </a>
+      <nav class="crossnest-site-links" aria-label="Main navigation">
+        <details class="cn-nav-dropdown" id="cn-calculator-menu">
+          <summary aria-label="Open the nine CrossNest calculators">Calculators <span aria-hidden="true">⌄</span></summary>
+          <div class="cn-nav-menu" aria-label="Choose a design">
+            <a class="cn-nav-menu-home" href="/">Choose a design on the home page</a>
+            <div class="cn-nav-menu-grid">
+              <section><h2>One fixed factor</h2>
+                <a href="/one_fixed_one_random.html">1 fixed × 1 random</a>
+                <a href="/one_fixed_two_random.html">1 fixed × 2 random</a>
+                <a href="/one_fixed_three_random.html">1 fixed × 3 random</a>
+              </section>
+              <section><h2>Two fixed factors</h2>
+                <a href="/two_fixed_one_random.html">2 fixed × 1 random</a>
+                <a href="/two_fixed_two_random.html">2 fixed × 2 random</a>
+                <a href="/two_fixed_three_random.html">2 fixed × 3 random</a>
+              </section>
+              <section><h2>Three fixed factors</h2>
+                <a href="/three_fixed_one_random.html">3 fixed × 1 random</a>
+                <a href="/three_fixed_two_random.html">3 fixed × 2 random</a>
+                <a href="/three_fixed_three_random.html">3 fixed × 3 random</a>
+              </section>
+            </div>
+          </div>
+        </details>
+        <a href="/examples.html">Examples</a>
+        <a href="/anticipated_questions.html" aria-current="page">Questions</a>
+        <a href="/about.html">About</a>
+        <a href="https://github.com/crossnest/crossnest" target="_blank" rel="noopener noreferrer">Source code</a>
+      </nav>
+    </div>
+  </header>
+  
+<link rel="stylesheet" href="/static/crossnest/css/anticipated-questions.css?v=20261211-01">
+<main class="cn-faq-page" id="main-content">
+  <header class="cn-faq-hero">
+    <div class="cn-kicker">CrossNest help</div>
+    <h1>Anticipated Questions</h1>
+    <p>Practical questions about population parameters, study designs, and power analysis in CrossNest. See the <a href="/examples.html">worked examples</a> for illustrations of the approaches discussed here.</p>
+  </header>
+  <nav class="cn-faq-toc" aria-label="On this page">
+    <a href="#population-parameters">Population parameters</a>
+    <a href="#experimental-design">Experimental design</a>
+    <a href="#power-and-estimation">Power and model estimation</a>
+    <a href="#practical-considerations">Practical considerations</a>
+  </nav>
+  <div class="cn-faq-actions" aria-label="Question controls">
+    <button type="button" id="faq-expand-all">Expand all</button>
+    <button type="button" id="faq-collapse-all">Collapse all</button>
+  </div>
+  <section id="population-parameters">
+<h2>Population Parameters</h2><div class="cn-faq-questions">
+<details id="unknown-parameters"><summary>What if I do not know the population means or variance components?</summary><div class="cn-faq-answer">
+<p>I know this is painful. Finding a dataset that is as close as possible to your research question is probably your best starting point. Look for old datasets from your lab or publicly available datasets on the <a href="https://osf.io/">Open Science Framework (OSF)</a>. There is no universal rule of thumb for specifying variance components across different measurements and random sampling structures.</p>
+<p>Even if you have a reference dataset, there is no guarantee that the population parameters are the same in your planned study. For example, the reference population may consist of first-year psychology students, whereas your target population is the general adult population. The degree of experimental control may also differ. The reference study may use only abstract pictures, whereas your study also includes pictures of people. These differences can affect the variance components.</p>
+<p>I cannot give you a simple answer for a one-shot power analysis. Another option is to conduct a pilot study and use the resulting parameter estimates for sample size planning. However, estimates from small samples are subject to considerable sampling error, so be sure to conduct a sensitivity analysis. If you intend to retain the pilot observations in the final analysis and adapt the sample size, prespecify the adaptation procedure and consider its implications for statistical inference.</p>
+</div></details>
+<details id="standardized-effect-sizes"><summary>Can I use standardized effect sizes?</summary><div class="cn-faq-answer">
+<p>Yes. You can convert standardized effect sizes to unstandardized effect sizes for power analysis, as demonstrated in the example slides.</p>
+<p>Be mindful of which standard deviation you use for standardization, such as the within-person SD or total SD. Different approaches to standardization are available in the literature (e.g., Brysbaert &amp; Debeer, 2025).</p>
+<p>Alternatively, you can set a clearly defined reference variance (e.g., the average total variance across conditions) to 1, express the variance components on that scale, and enter the target effect in corresponding standardized units.</p>
+<p>Remember that a standardized effect size alone is not sufficient for power analysis in mixed models. You still need to specify how the variance is distributed across random-effect sources.</p>
+</div></details>
+<details id="meaningful-interaction"><summary>How do I define a minimally meaningful interaction effect?</summary><div class="cn-faq-answer">
+<p>If you know the expected cell means, go ahead and specify them in Step 4. Otherwise, I find it easier to specify the raw interaction effect directly.</p>
+<p>See the example slides for different approaches to defining minimally meaningful two-way and three-way interactions.</p>
+</div></details>
+<details id="unknown-slopes-correlations"><summary>What if I do not know the random slope variances or random-effect correlations?</summary><div class="cn-faq-answer">
+<p>Sensitivity analysis! Provide different values and see how power changes.</p>
+<p>From my experience with balanced designs, random-effect correlations often have little influence on analytical power, although they can influence model estimation and singular-fit rates. Make sure that your specified correlations form a valid covariance matrix.</p>
+<p>For random slopes, you may envision the range of effects that you expect across random sampling units. Convert this range into a plausible standard deviation and variance, taking predictor coding into account. Try several values and find a sample size combination that provides sufficient power across plausible scenarios.</p>
+<p>For example, suppose that approximately 95% of participant-specific differences between two conditions are expected to fall between 0.2 and 0.6. Under normality, the SD of these differences is approximately 0.1. With −1/+1 coding, the random slope SD is approximately 0.05 and the random slope variance is 0.0025.</p>
+</div></details>
+</div></section>
+  <section id="experimental-design"><h2>Experimental Design</h2><div class="cn-faq-questions">
+<details id="unbalanced-design"><summary>What if my design is unbalanced?</summary><div class="cn-faq-answer">
+<p>The current version of CrossNest is limited to balanced designs. You may modify the generated R code to accommodate unequal group sizes, unequal numbers of observations, or missing observations. You may also ask AI to help modify the code, but make sure to check the resulting design.</p>
+<p>Balanced allocation often provides higher power under comparable conditions. If your design is unbalanced, you may need more observations to achieve the same power.</p>
+</div></details>
+<details id="nonbinary-predictors"><summary>What if my predictor has more than two levels or is continuous?</summary><div class="cn-faq-answer">
+<p>For predictors with more than two levels, you may focus on two levels of particular interest to obtain a rough idea of the required sample size. However, this does not provide power for the overall effect involving all levels.</p>
+<p>For continuous predictors, categorization generally loses information. You may use a binary approximation for preliminary planning, but the resulting power depends on how you define the two levels and their expected difference.</p>
+<p>For a more accurate power analysis, modify the generated R code to reflect the actual predictor distribution and analysis model.</p>
+</div></details>
+<details id="which-sampling-factor"><summary>Which random sampling factor should I increase?</summary><div class="cn-faq-answer">
+<p>Ask the program! Change the sample size components in Step 6 and see how power changes.</p>
+<p>As demonstrated in the examples, the answer depends on the target effect and its associated variance components. Increasing the number of participants is not always the most effective solution.</p>
+</div></details>
+<details id="rotation-counterbalancing"><summary>What is the difference between rotation and counterbalancing?</summary><div class="cn-faq-answer">
+<p>The term counterbalancing has been used in the literature to describe designs similar to what CrossNest calls rotational designs.</p>
+<p>However, counterbalancing is also commonly used to refer to balancing the presentation order across participants. For example, one condition should not always precede the other condition.</p>
+<p>In CrossNest, rotation refers specifically to distributing conditions across combinations of two or more random sampling factors. It does not refer to balancing presentation order. That is why I use the term rotational design.</p>
+</div></details>
+</div></section>
+  <section id="power-and-estimation"><h2>Power and Model Estimation</h2><div class="cn-faq-questions">
+<details id="analytical-monte-carlo"><summary>Why are analytical and Monte Carlo power estimates different?</summary><div class="cn-faq-answer">
+<p>Monte Carlo power is obtained by generating and analyzing simulated datasets. The results are subject to Monte Carlo sampling error, and the analysis is not always successful. Singular fits, convergence problems, and differences in degrees-of-freedom approximations may contribute to discrepancies between analytical and Monte Carlo power.</p>
+<p>If the discrepancy is substantial relative to Monte Carlo sampling error, especially when there are no estimation problems, please report it on the <a href="https://github.com/crossnest/crossnest/issues">CrossNest GitHub Issues page</a> and let me check. Include your design summary and simulation settings if possible.</p>
+</div></details>
+<details id="degrees-of-freedom"><summary>Which degrees-of-freedom approximation should I use?</summary><div class="cn-faq-answer">
+<p>I recommend starting with the default option, the reduced-model approximation. It excludes inactive variance components from the degrees-of-freedom calculation and is intended to better reflect the model being fitted.</p>
+<p>The full-ANOVA approach retains the degrees-of-freedom structure associated with the full design, even when some variance components are specified as zero.</p>
+<p>The two approaches may provide different power estimates. I recommend checking analytical power against Monte Carlo power, particularly when the differences are substantial.</p>
+</div></details>
+<details id="singular-fits"><summary>What should I do if Monte Carlo simulations produce many singular fits or convergence warnings?</summary><div class="cn-faq-answer">
+<p>That is one reason why we need Monte Carlo simulations!</p>
+<p>Singular fits often occur when the random-effects structure is complex relative to the available information, especially when some random slope variances are small or random coefficients are highly correlated.</p>
+<ul><li>Conduct a sensitivity analysis using different plausible random slope variances and random-effect correlations.</li><li>Increase the number of relevant random sampling units or observations to improve parameter estimation.</li><li>Evaluate a simpler random-effects analysis model in Step 7.</li></ul>
+<p>However, do not remove random slopes simply to eliminate singular fits. Consider whether the simpler model provides valid statistical inference for your target effect.</p>
+</div></details>
+<details id="different-analysis-model"><summary>Can I specify a different analysis model from the population model?</summary><div class="cn-faq-answer">
+<p>Yes. Explore the optional analysis-model settings in Step 7.</p>
+<p>You can retain the population random-effects structure when generating data but exclude selected random effects from the fitted model. You may also modify the generated R code to compare alternative models.</p>
+<p>When evaluating a simpler analysis model, consider its Type I error rate as well as its power and estimation problems.</p>
+</div></details>
+</div></section>
+  <section id="practical-considerations"><h2>Practical Considerations</h2><div class="cn-faq-questions">
+<details id="reporting"><summary>How should I report a power analysis conducted using CrossNest?</summary><div class="cn-faq-answer">
+<p>Please cite CrossNest using the citation information on its <a href="https://github.com/crossnest/crossnest">GitHub page</a>.</p>
+<p>You should also report the study design, assumed population parameters and their justification, target effect, significance level, desired power, and selected sample size combination.</p>
+<p>If you conduct a Monte Carlo simulation, report the number of replications, empirical power, and frequency of estimation problems. I recommend saving the design summary and generated R code for reproducibility.</p>
+</div></details>
+<details id="nonexperimental"><summary>Can I use CrossNest for nonexperimental studies?</summary><div class="cn-faq-answer">
+<p>Yes and no. You may use CrossNest to obtain preliminary estimates of sample size requirements and explore alternative predictor levels, sample size allocations, or nesting structures.</p>
+<p>However, nonexperimental studies often involve correlated predictors and unbalanced allocations, which are not directly accommodated by CrossNest. Correlated predictors may reduce power for individual effects because of multicollinearity.</p>
+<p>For these studies, a customized Monte Carlo simulation that reflects the actual predictor distributions and correlations may be more appropriate (see Kumle et al., 2021).</p>
+</div></details>
+<details id="limitations"><summary>What are the current limitations of CrossNest?</summary><div class="cn-faq-answer">
+<p>The current version assumes:</p>
+<ul><li>Balanced allocation across predictor levels.</li><li>Equal numbers of nested sampling units within their parent sampling units.</li><li>Binary predictors.</li><li>Continuous outcomes with normally distributed random effects and residuals.</li><li>Independent residuals with constant variance (no residual autocorrelation).</li><li>No additional covariates.</li></ul>
+<p>If control variables are included in the intended analysis, the specified variance components should ideally reflect the variation remaining after controlling for those variables.</p>
+<p>More complex designs may require modifying the R code generated by CrossNest or conducting a customized Monte Carlo simulation.</p>
+</div></details>
+</div></section>
+  <p class="cn-faq-back"><a href="/examples.html">← Return to examples</a></p>
+</main>
+<script src="/static/crossnest/js/anticipated-questions.js?v=20261211-01" defer></script>
+
+  
+  <link rel="stylesheet" href="/static/crossnest/css/step1-unified.css?v=20261129-shared02">
+  <link rel="stylesheet" href="/static/crossnest/css/step2-unified.css?v=20261129-align04">
+  <link rel="stylesheet" href="/static/crossnest/css/schematic-unified.css?v=20261129-shared02">
+  <link rel="stylesheet" href="/static/crossnest/css/rss-unified.css?v=20261129-rss01">
+  <link rel="stylesheet" href="/static/crossnest/css/step3-unified.css?v=20261129-shared03">
+  <link rel="stylesheet" href="/static/crossnest/css/step4-unified.css?v=20261204-unified-legend01">
+  <link rel="stylesheet" href="/static/crossnest/css/step34-visual-contract.css?v=20261129-step34-canonical01">
+  <link rel="stylesheet" href="/static/crossnest/css/step5-unified.css?v=20261204-correlation-matrix01">
+  <link rel="stylesheet" href="/static/crossnest/css/step6-unified.css?v=20261129-step6-02">
+  <footer class="cn-site-bottom" aria-label="CrossNest site footer">
+    <div class="cn-site-footer-inner">
+      <div class="cn-site-footer-primary">
+        <span class="cn-dev-badge">Development version</span>
+        <span><strong>CrossNest v0.3</strong> · Updated 11 December 2026</span>
+      </div>
+      <a href="/about.html">About CrossNest</a>
+    </div>
+  </footer>
+  <script src="/static/crossnest/js/site-nav.js?v=20261129-nav02"></script>
+  <script src="/static/crossnest/js/variance-composition.js?v=20261129-uni01"></script>
+  <script src="/static/crossnest/js/calculator-unify.js?v=20261129-uni01"></script>
+  <script src="/static/crossnest/js/step5-unified.js?v=20261207-step5-source-summary01"></script>
+  <script src="/static/crossnest/js/step5-correlation-matrix.js?v=20261204-matrix01"></script>
+  <script src="/static/crossnest/js/step4-legend-unified.js?v=20261204-legend01"></script>
+  <script src="/static/crossnest/js/step6-unified.js?v=20261210-minimal02"></script>
+</body>
+</html>
